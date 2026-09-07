@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practice WFM knowledge with source-approved quizzes.">
+  <title>WFM Quiz</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/quiz.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">W</div>
+    <div><p class="eyebrow">Approved knowledge practice</p><h1>WFM Quiz</h1></div>
+    <a class="quiet-button nav-link" href="/">Ask WFM</a>
+    <a class="quiet-button" href="/questions">Question Bank</a>
+    <a class="quiet-button" href="/curation">Knowledge Curation</a>
+    <div class="approval-pill"><span class="status-dot"></span> Approved questions only</div>
+  </header>
+
+  <main class="quiz-layout">
+    <section id="start-panel" class="quiz-card">
+      <p class="eyebrow">Practice and track progress</p>
+      <h2>Start a quiz</h2>
+      <p class="intro-text">Choose a topic and difficulty. Your answers are scored securely after submission.</p>
+      <form id="start-form" class="quiz-form">
+        <input type="hidden" id="user-id" value="me">
+        <label for="quiz-topic">Topic <span class="field-hint">optional</span><input id="quiz-topic" aria-label="Quiz topic" list="topic-options" placeholder="All approved topics"><datalist id="topic-options"><option value="workload-and-contact-metrics"><option value="capacity-planning"><option value="staffing"><option value="scheduling"><option value="intraday-management"><option value="service-level"><option value="occupancy"><option value="adherence"></datalist></label>
+        <label for="quiz-difficulty">Difficulty<select id="quiz-difficulty" aria-label="Select quiz difficulty"><option value="">All difficulties</option><option>BEGINNER</option><option>INTERMEDIATE</option><option>ADVANCED</option><option>EXPERT</option></select></label>
+        <label for="quiz-number">Number of questions<select id="quiz-number" aria-label="Select number of questions"><option>5</option><option>10</option><option>15</option><option>20</option></select></label>
+        <button class="primary-button" type="submit">Start quiz <span aria-hidden="true">↗</span></button>
+      </form>
+      <p id="start-message" class="quiz-message" role="status" hidden></p>
+    </section>
+
+    <aside class="quiz-card history-card">
+      <div class="card-heading"><div><p class="eyebrow">Your progress</p><h2>History</h2></div><a class="quiet-button" href="/progress">Full Analytics ↗</a></div>
+      <div id="performance" class="performance-list"><p class="muted">Complete a quiz to see topic performance.</p></div>
+      <div class="history-divider"></div>
+      <div id="history" class="history-list"><p class="muted">Your completed quizzes will appear here.</p></div>
+    </aside>
+
+    <section id="quiz-panel" class="quiz-card quiz-panel" hidden>
+      <div class="quiz-heading"><div><p class="eyebrow">In progress</p><h2 id="quiz-title">Quiz</h2></div><span id="quiz-counter" class="workflow-status">0 questions</span></div>
+      <p class="quiz-instruction">Choose or enter one answer for each question, then submit once for server-side scoring.</p>
+      <form id="quiz-form" class="quiz-form questions-form"></form>
+      <p id="submit-message" class="quiz-message" role="status" hidden></p>
+      <button id="submit-quiz" class="primary-button" type="button">Submit answers</button>
+    </section>
+
+    <section id="results-panel" class="quiz-card results-panel" hidden>
+      <div class="quiz-heading"><div><p class="eyebrow">Completed</p><h2>Quiz results</h2></div><div style="display: flex; gap: 8px;"><button id="new-quiz" class="quiet-button" type="button">Start another</button><a class="action-btn practice" href="/progress">View Progress ↗</a></div></div>
+      <div id="score-summary" class="score-summary"></div>
+      <div id="topic-results" class="topic-results"></div>
+      <div id="incorrect-results" class="incorrect-results"></div>
+    </section>
+  </main>
+  <footer class="footer">WFM Quiz <span>•</span> Server-scored, source-approved practice</footer>
+  <script src="/static/auth_nav.js" defer></script>
+  <script src="/static/quiz.js" defer></script>
+</body>
+</html>

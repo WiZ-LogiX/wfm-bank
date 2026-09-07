@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review, curate, approve, and audit WFM knowledge base records.">
+  <title>Knowledge Curation — WFM Knowledge Bank</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/questions.css">
+  <link rel="stylesheet" href="/static/curation.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">W</div>
+    <div>
+      <p class="eyebrow">Governance &amp; Curation</p>
+      <h1>Knowledge Curation</h1>
+    </div>
+    <a class="quiet-button nav-link" href="/">Ask WFM</a>
+    <a class="quiet-button" href="/quiz">Take a quiz</a>
+    <a class="quiet-button" href="/questions">Question Bank</a>
+    <div class="approval-pill"><span class="status-dot"></span> Curation Gate</div>
+  </header>
+
+  <!-- Top Stats Bar -->
+  <section class="curation-stats-wrapper" aria-label="Curation statistics">
+    <div class="curation-stats-bar">
+      <div class="stat-card">
+        <span class="stat-number" id="stat-total">0</span>
+        <span class="stat-label">Total Records</span>
+      </div>
+      <div class="stat-card approved">
+        <span class="stat-number" id="stat-approved">0</span>
+        <span class="stat-label">Approved</span>
+      </div>
+      <div class="stat-card in-review">
+        <span class="stat-number" id="stat-in-review">0</span>
+        <span class="stat-label">In Review</span>
+      </div>
+      <div class="stat-card draft">
+        <span class="stat-number" id="stat-draft">0</span>
+        <span class="stat-label">Draft</span>
+      </div>
+      <div class="stat-card rejected">
+        <span class="stat-number" id="stat-rejected">0</span>
+        <span class="stat-label">Rejected</span>
+      </div>
+      <div class="stat-card archived">
+        <span class="stat-number" id="stat-archived">0</span>
+        <span class="stat-label">Archived</span>
+      </div>
+      <div class="stat-actions">
+        <button id="btn-open-bootstrap" class="action-btn bootstrap-btn" type="button">
+          <span class="btn-icon">&#x26A1;</span> Bootstrap Standards
+        </button>
+        <button id="btn-open-bulk" class="action-btn bulk-btn" type="button">
+          <span class="btn-icon">&#x2611;</span> Bulk Approve
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <main class="curation-layout">
+    <!-- Left Column: Search, Filter, and Records List -->
+    <section class="curation-list-panel" aria-labelledby="curation-list-title">
+      <div class="panel-heading compact-heading">
+        <div>
+          <p class="eyebrow">Repository index</p>
+          <h2 id="curation-list-title">Knowledge Records</h2>
+        </div>
+        <span id="records-counter" class="records-counter">0 records</span>
+      </div>
+
+      <div class="filters curation-filters" aria-label="Knowledge filters">
+        <label class="full-width">Search
+          <input id="filter-query" type="search" aria-label="Search records by text" placeholder="Search statements, formulas, topics, titles…">
+        </label>
+        <label>Status
+          <select id="filter-status" aria-label="Filter by approval status">
+            <option value="">All statuses</option>
+            <option value="DRAFT">DRAFT</option>
+            <option value="IN_REVIEW">IN_REVIEW</option>
+            <option value="APPROVED">APPROVED</option>
+            <option value="REJECTED">REJECTED</option>
+            <option value="ARCHIVED">ARCHIVED</option>
+          </select>
+        </label>
+        <label>Type
+          <select id="filter-type" aria-label="Filter by knowledge type">
+            <option value="">All types</option>
+            <option value="DEFINITION">Definition</option>
+            <option value="FORMULA">Formula</option>
+            <option value="CONCEPT">Concept</option>
+            <option value="PROCEDURE">Procedure</option>
+            <option value="WORKED_EXAMPLE">Worked Example</option>
+            <option value="DATASET">Dataset</option>
+            <option value="TABLE">Table</option>
+            <option value="CONSTRAINT">Constraint</option>
+            <option value="OPERATIONAL_GUIDE">Operational Guide</option>
+          </select>
+        </label>
+        <label>Authority
+          <select id="filter-authority" aria-label="Filter by authority level">
+            <option value="">All authorities</option>
+            <option value="GLOBAL_STANDARD">Global Standard</option>
+            <option value="LOCAL_POLICY">Local Policy</option>
+            <option value="SPREADSHEET_EMBEDDED">Spreadsheet Embedded</option>
+            <option value="UNVERIFIED">Unverified</option>
+          </select>
+        </label>
+        <label>Topic
+          <input id="filter-topic" type="text" aria-label="Filter by topic" placeholder="e.g. shrinkage, erlang">
+        </label>
+        <label class="full-width">Source File
+          <input id="filter-source" type="text" aria-label="Filter by source file" placeholder="Filter by source filename (e.g. wfm-reference-24.md)">
+        </label>
+      </div>
+
+      <div id="curation-list" class="curation-list" aria-live="polite"></div>
+      <p id="list-empty" class="empty-state" hidden>No knowledge records match the current filters.</p>
+
+      <!-- Pagination Footer -->
+      <div class="pagination-bar">
+        <button id="btn-prev-page" class="quiet-button" type="button" disabled>&larr; Previous</button>
+        <span id="page-indicator" class="page-indicator">Page 1</span>
+        <button id="btn-next-page" class="quiet-button" type="button" disabled>Next &rarr;</button>
+      </div>
+    </section>
+
+    <!-- Right Column: Detail & Provenance Inspector -->
+    <section class="curation-detail-panel" aria-labelledby="detail-title">
+      <div id="no-record-selected" class="empty-selection">
+        <div class="empty-icon">&#x1F50D;</div>
+        <h3>Select a knowledge record</h3>
+        <p>Choose any record from the left panel to inspect its provenance, formula evidence, and governance lifecycle.</p>
+      </div>
+
+      <div id="detail-content" class="detail-container" hidden>
+        <div class="editor-header">
+          <div>
+            <p class="eyebrow" id="detail-eyebrow">Knowledge Version</p>
+            <h2 id="detail-title">Record Details</h2>
+          </div>
+          <span id="detail-status" class="workflow-status">DRAFT</span>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="action-card">
+          <div class="action-card-header">
+            <h4>Lifecycle Transition</h4>
+            <span class="field-hint">Requires authorized actor &amp; notes</span>
+          </div>
+          <div class="action-inputs-grid">
+            <label>Actor
+              <input id="action-actor" type="text" aria-label="Curator actor ID" value="curator" placeholder="Actor username or ID">
+            </label>
+            <label>Notes / Justification
+              <input id="action-notes" type="text" aria-label="Curation review notes" placeholder="Reason for approval, rejection, or archival">
+            </label>
+          </div>
+          <div class="action-buttons-group">
+            <button id="btn-submit-review" class="quiet-button action-btn" type="button">Submit for Review</button>
+            <button id="btn-approve" class="primary-button action-btn approve-btn" type="button">&#x2714; Approve</button>
+            <button id="btn-reject" class="quiet-button action-btn reject-btn" type="button">&#x2716; Reject</button>
+            <button id="btn-archive" class="quiet-button action-btn archive-btn" type="button">&#x1F4E6; Archive</button>
+          </div>
+          <div id="action-feedback" class="action-feedback" hidden></div>
+        </div>
+
+        <!-- Core Knowledge Content -->
+        <div class="detail-section">
+          <h3>Core Content</h3>
+          <div class="content-meta-bar">
+            <span class="meta-tag" id="detail-type-tag">TYPE</span>
+            <span class="meta-tag" id="detail-authority-tag">AUTHORITY</span>
+            <span class="meta-tag" id="detail-sensitivity-tag">SENSITIVITY</span>
+          </div>
+
+          <div class="content-block">
+            <span class="field-label">Canonical Statement</span>
+            <div id="detail-statement" class="statement-box"></div>
+          </div>
+
+          <div id="detail-formula-block" class="content-block" hidden>
+            <span class="field-label">Mathematical Formula / Definition</span>
+            <pre id="detail-formula" class="formula-box"></pre>
+          </div>
+
+          <div id="detail-explanation-block" class="content-block" hidden>
+            <span class="field-label">Extended Context / Explanation</span>
+            <div id="detail-explanation" class="explanation-box"></div>
+          </div>
+        </div>
+
+        <!-- Full Provenance Inspector Card -->
+        <div class="detail-section provenance-panel">
+          <div class="section-title-with-icon">
+            <span class="icon-provenance">&#x1F5FA;</span>
+            <h3>Origin &amp; Provenance Audit</h3>
+          </div>
+          <p class="provenance-subtext">Verified origin traceable to ingested source document.</p>
+
+          <div class="provenance-grid">
+            <div class="prov-item full-row">
+              <span class="prov-label">Source Document</span>
+              <span id="prov-source-path" class="prov-value code-font">--</span>
+            </div>
+            <div class="prov-item">
+              <span class="prov-label">Source File Type</span>
+              <span id="prov-source-type" class="prov-value">--</span>
+            </div>
+            <div class="prov-item">
+              <span class="prov-label">Authority Level</span>
+              <span id="prov-authority" class="prov-value">--</span>
+            </div>
+
+            <!-- Markdown-specific provenance -->
+            <div id="prov-markdown-fields" class="prov-subgroup full-row" hidden>
+              <div class="prov-item">
+                <span class="prov-label">Heading / Section</span>
+                <span id="prov-heading" class="prov-value">--</span>
+              </div>
+              <div class="prov-item">
+                <span class="prov-label">Line Range</span>
+                <span id="prov-line-range" class="prov-value code-font">--</span>
+              </div>
+            </div>
+
+            <!-- Excel-specific provenance -->
+            <div id="prov-excel-fields" class="prov-subgroup full-row" hidden>
+              <div class="prov-item">
+                <span class="prov-label">Sheet Name</span>
+                <span id="prov-sheet" class="prov-value">--</span>
+              </div>
+              <div class="prov-item">
+                <span class="prov-label">Cell Location / Range</span>
+                <span id="prov-cell-range" class="prov-value code-font">--</span>
+              </div>
+            </div>
+
+            <div class="prov-item full-row">
+              <span class="prov-label">Content Hash</span>
+              <span id="prov-hash" class="prov-value code-font">--</span>
+            </div>
+          </div>
+
+          <!-- Quality Flags / Warnings -->
+          <div id="detail-quality-flags" class="quality-flags-card" hidden>
+            <span class="flags-title">&#x26A0; Quality Flags &amp; Ingestion Warnings:</span>
+            <ul id="quality-flags-list" class="flags-list"></ul>
+          </div>
+        </div>
+
+        <!-- Audit History -->
+        <div class="detail-section">
+          <h3>Governance Audit Log</h3>
+          <div id="audit-timeline" class="audit-timeline">
+            <p class="empty-state">No governance transitions recorded yet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Bootstrap Foundational Standards -->
+  <div id="modal-bootstrap" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-bootstrap-title">
+      <div class="modal-header">
+        <h3 id="modal-bootstrap-title">&#x26A1; Bootstrap Foundational Standards</h3>
+        <button id="btn-close-bootstrap" class="modal-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert-box alert-info">
+          <p><strong>Deterministic Foundational Seed:</strong> This operation strictly identifies records extracted from official Global WFM Standards (<code>wfm-reference-24.md</code>) that meet all three safety criteria:</p>
+          <ul>
+            <li><code>authority_class: GLOBAL_STANDARD</code></li>
+            <li><code>sensitivity: NORMAL_USER</code></li>
+            <li><code>source_quality_flags: []</code> (Zero cached formula errors or extraction flags)</li>
+          </ul>
+          <p>Raw operational spreadsheets and ambiguous draft records will <strong>remain unapproved</strong>.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="bootstrap-actor">Curator Actor ID</label>
+          <input id="bootstrap-actor" type="text" value="bootstrap_admin">
+        </div>
+
+        <div class="form-group">
+          <label for="bootstrap-notes">Audit Notes</label>
+          <input id="bootstrap-notes" type="text" value="Bootstrap foundational WFM global standard procedures (v24.0.0)">
+        </div>
+
+        <div class="form-group confirmation-group">
+          <label class="checkbox-label">
+            <input id="bootstrap-confirm-check" type="checkbox" aria-label="Confirm foundational standards bootstrap">
+            <span>I confirm the deterministic bootstrap of foundational WFM global standards.</span>
+          </label>
+        </div>
+
+        <div id="bootstrap-feedback" class="action-feedback" hidden></div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-cancel-bootstrap" class="quiet-button" type="button">Cancel</button>
+        <button id="btn-confirm-bootstrap" class="primary-button" type="button" disabled>Execute Bootstrap</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Bulk Approve Records -->
+  <div id="modal-bulk" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-bulk-title">
+      <div class="modal-header">
+        <h3 id="modal-bulk-title">&#x2611; Controlled Bulk Approval</h3>
+        <button id="btn-close-bulk" class="modal-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">Specify explicit criteria to bulk-approve records. A preview must be evaluated before approval is executed.</p>
+
+        <div class="filters-bulk-grid">
+          <div class="form-group">
+            <label for="bulk-source">Source Document (substring or exact)</label>
+            <input id="bulk-source" type="text" placeholder="e.g. wfm-reference-24.md">
+          </div>
+          <div class="form-group">
+            <label for="bulk-authority">Authority Class</label>
+            <select id="bulk-authority">
+              <option value="">Any authority</option>
+              <option value="GLOBAL_STANDARD">GLOBAL_STANDARD</option>
+              <option value="LOCAL_POLICY">LOCAL_POLICY</option>
+              <option value="SPREADSHEET_EMBEDDED">SPREADSHEET_EMBEDDED</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="bulk-type">Knowledge Type</label>
+            <select id="bulk-type">
+              <option value="">Any type</option>
+              <option value="DEFINITION">DEFINITION</option>
+              <option value="FORMULA">FORMULA</option>
+              <option value="CONCEPT">CONCEPT</option>
+              <option value="PROCEDURE">PROCEDURE</option>
+              <option value="WORKED_EXAMPLE">WORKED_EXAMPLE</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="bulk-topic">Topic</label>
+            <input id="bulk-topic" type="text" placeholder="e.g. Erlang">
+          </div>
+        </div>
+
+        <button id="btn-bulk-preview" class="quiet-button" type="button" style="margin-top: 10px;">
+          Preview Matching Records
+        </button>
+
+        <div id="bulk-preview-results" class="preview-results-box" hidden>
+          <p id="bulk-preview-summary" class="preview-summary"></p>
+          <ul id="bulk-preview-sample" class="preview-sample-list"></ul>
+        </div>
+
+        <div class="form-group" style="margin-top: 15px;">
+          <label for="bulk-actor">Curator Actor ID</label>
+          <input id="bulk-actor" type="text" value="admin">
+        </div>
+
+        <div class="form-group">
+          <label for="bulk-notes">Audit Notes</label>
+          <input id="bulk-notes" type="text" value="Bulk approved verified standard records">
+        </div>
+
+        <div class="form-group confirmation-group">
+          <label class="checkbox-label">
+            <input id="bulk-confirm-check" type="checkbox" aria-label="Confirm bulk approval of records">
+            <span>I have verified the preview and explicitly confirm bulk approval for these records.</span>
+          </label>
+        </div>
+
+        <div id="bulk-feedback" class="action-feedback" hidden></div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-cancel-bulk" class="quiet-button" type="button">Cancel</button>
+        <button id="btn-confirm-bulk" class="primary-button" type="button" disabled>Execute Bulk Approval</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>WFM Knowledge Bank &bull; <span>Curation &amp; Provenance Console</span> &bull; Source-grounded internal reference</p>
+  </footer>
+
+  <script src="/static/auth_nav.js" defer></script>
+  <script src="/static/curation.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ask WFM questions using approved internal knowledge.">
+  <title>Ask WFM</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">W</div>
+    <div>
+      <p class="eyebrow">Internal knowledge assistant</p>
+      <h1>Ask WFM</h1>
+    </div>
+    <a class="quiet-button nav-link" href="/quiz">Take a quiz</a>
+    <a class="quiet-button" href="/questions">Question Bank</a>
+    <a class="quiet-button" href="/curation">Knowledge Curation</a>
+    <div class="approval-pill"><span class="status-dot"></span> Approved knowledge only</div>
+  </header>
+
+  <main class="layout">
+    <section class="conversation-panel" aria-labelledby="conversation-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">WFM knowledge bank</p>
+          <h2 id="conversation-title">What would you like to know?</h2>
+        </div>
+        <button class="quiet-button" id="new-conversation" type="button">New conversation</button>
+      </div>
+
+      <div id="messages" class="messages" aria-live="polite" aria-label="Conversation">
+        <article class="message assistant-message welcome-message">
+          <div class="avatar assistant-avatar" aria-hidden="true">W</div>
+          <div class="message-body">
+            <p class="message-label">Ask WFM</p>
+            <p>I can answer from approved internal WFM knowledge, show source citations, and run supported calculations with validated inputs.</p>
+            <p class="muted">Try one of the examples below, or ask your own question.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="suggestions" aria-label="Suggested questions">
+        <button type="button" class="suggestion">What is shrinkage?</button>
+        <button type="button" class="suggestion">What is the difference between occupancy and utilization?</button>
+        <button type="button" class="suggestion">How many FTE do I need if workload is 1000, AHT is 300 seconds, interval is 60 minutes, and shrinkage is 30%?</button>
+      </div>
+
+      <form id="ask-form" class="composer">
+        <label class="sr-only" for="question">Ask a WFM question</label>
+        <textarea id="question" name="question" rows="2" maxlength="4000" placeholder="Ask a WFM question…" required></textarea>
+        <div class="composer-footer">
+          <span class="input-hint">Answers are grounded in approved internal sources.</span>
+          <button id="send-button" class="primary-button" type="submit"><span>Ask question</span><span aria-hidden="true">↗</span></button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="info-panel">
+      <div class="info-card highlighted-card">
+        <div class="info-icon" aria-hidden="true">✓</div>
+        <h3>Grounded by design</h3>
+        <p>Every answer is checked against approved WFM records. If the evidence is not sufficient, Ask WFM says so instead of guessing.</p>
+      </div>
+      <div class="info-card">
+        <p class="eyebrow">What you’ll see</p>
+        <ul class="feature-list">
+          <li><span>01</span><div><strong>Clear answer</strong><small>Direct explanations in plain language.</small></div></li>
+          <li><span>02</span><div><strong>Working shown</strong><small>Validated steps for supported calculations.</small></div></li>
+          <li><span>03</span><div><strong>Traceable sources</strong><small>Workbook sheets, ranges, sections, and lines.</small></div></li>
+        </ul>
+      </div>
+      <div class="info-card scope-card">
+        <p class="eyebrow">Scope</p>
+        <p>Ask WFM does not use generic internet search. It answers from the internal knowledge base only.</p>
+      </div>
+    </aside>
+  <footer class="footer">Internal WFM knowledge assistant <span>•</span> Source-backed responses</footer>
+  <script src="/static/auth_nav.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

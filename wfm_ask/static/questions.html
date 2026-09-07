@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manage approved WFM question-bank content and source links.">
+  <title>Question Bank</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/questions.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">W</div>
+    <div>
+      <p class="eyebrow">Internal knowledge platform</p>
+      <h1>Question Bank</h1>
+    </div>
+    <a class="quiet-button nav-link" href="/quiz">Take a quiz</a>
+    <a class="quiet-button" href="/">Ask WFM</a>
+    <a class="quiet-button" href="/curation">Knowledge Curation</a>
+    <div class="approval-pill"><span class="status-dot"></span> Management view</div>
+  </header>
+
+  <main class="question-layout">
+    <section class="question-list-panel" aria-labelledby="question-list-title">
+      <div class="panel-heading compact-heading">
+        <div>
+          <p class="eyebrow">Authoring and review</p>
+          <h2 id="question-list-title">Question bank</h2>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button id="coverage-btn" class="quiet-button" type="button">Coverage Analytics</button>
+          <button id="new-question" class="primary-button" type="button">New question</button>
+        </div>
+      </div>
+      <div class="filters" aria-label="Question filters">
+        <label>Search<input id="filter-query" type="search" aria-label="Search questions by text" placeholder="Search questions…"></label>
+        <label>Status<select id="filter-status" aria-label="Filter by approval status"><option value="">All statuses</option><option>DRAFT</option><option>IN_REVIEW</option><option>APPROVED</option><option>REJECTED</option><option>ARCHIVED</option></select></label>
+        <label>Type<select id="filter-type" aria-label="Filter by question type"><option value="">All types</option><option value="MULTIPLE_CHOICE">Multiple choice</option><option value="TRUE_FALSE">True / false</option><option value="SCENARIO">Scenario</option><option value="CALCULATION">Calculation</option><option value="SHORT_ANSWER">Short answer</option></select></label>
+        <label>Cognitive<select id="filter-cognitive-level" aria-label="Filter by cognitive level"><option value="">All levels</option><option>RECALL</option><option>UNDERSTAND</option><option>APPLY</option><option>ANALYZE</option><option>DECIDE</option></select></label>
+        <label>Difficulty<select id="filter-difficulty" aria-label="Filter by difficulty"><option value="">All difficulties</option><option>BEGINNER</option><option>INTERMEDIATE</option><option>ADVANCED</option><option>EXPERT</option></select></label>
+        <label>Topic<input id="filter-topic" type="text" aria-label="Filter by topic" placeholder="Topic"></label>
+      </div>
+      <div class="generation-box">
+        <div class="source-box-heading"><div><p class="eyebrow">Approved knowledge only</p><h3>Generate draft questions</h3></div><span class="field-hint">Human review required</span></div>
+        <div class="generation-grid">
+          <label>Topic <span class="field-hint">optional</span><input id="generation-topic" type="text" aria-label="Generation topic" placeholder="e.g. capacity planning"></label>
+          <label>Difficulty<select id="generation-difficulty" aria-label="Generation difficulty"><option>BEGINNER</option><option selected>INTERMEDIATE</option><option>ADVANCED</option><option>EXPERT</option></select></label>
+          <label>Question type<select id="generation-type" aria-label="Generation question type"><option value="SHORT_ANSWER">Short answer</option><option value="MULTIPLE_CHOICE">Multiple choice</option><option value="TRUE_FALSE">True / false</option><option value="SCENARIO">Scenario</option><option value="CALCULATION">Calculation</option></select></label>
+          <label>Number<select id="generation-number" aria-label="Number of questions to generate"><option>1</option><option>2</option><option>3</option><option>5</option><option>10</option></select></label>
+        </div>
+        <button id="generate-questions" class="primary-button" type="button">Generate drafts</button>
+        <p class="field-hint generation-note">Questions are created as DRAFT and can never be published automatically.</p>
+      </div>
+      <div id="question-list" class="question-list" aria-live="polite"></div>
+      <p id="list-empty" class="empty-state" hidden>No questions match these filters.</p>
+    </section>
+
+    <section class="question-editor-panel" aria-labelledby="editor-title">
+      <div class="editor-header">
+        <div>
+          <p class="eyebrow">Source-linked authoring</p>
+          <h2 id="editor-title">New question</h2>
+        </div>
+        <span id="editor-status" class="workflow-status">DRAFT</span>
+      </div>
+      <div id="editor-message" class="editor-message" role="status" hidden></div>
+      <form id="question-form" class="question-form">
+        <div class="form-grid two-column">
+          <label>Question type<select id="question-type" aria-label="Question type" required><option value="MULTIPLE_CHOICE">Multiple choice</option><option value="TRUE_FALSE">True / false</option><option value="SCENARIO">Scenario</option><option value="CALCULATION">Calculation</option><option value="SHORT_ANSWER">Short answer</option></select></label>
+          <label>Difficulty<select id="difficulty" aria-label="Difficulty" required><option value="BEGINNER">Beginner</option><option value="INTERMEDIATE">Intermediate</option><option value="ADVANCED">Advanced</option><option value="EXPERT">Expert</option></select></label>
+          <label>Topic<input id="topic" aria-label="Question topic" required maxlength="160" placeholder="e.g. Capacity Planning"></label>
+          <label>Subtopic<input id="subtopic" aria-label="Question subtopic" required maxlength="160" placeholder="e.g. FTE requirement"></label>
+        </div>
+        <label>Question text<textarea id="question-text" aria-label="Question text" required maxlength="4000" rows="3" placeholder="Write a clear WFM question…"></textarea></label>
+        <div class="form-grid two-column">
+          <label>Correct answer<textarea id="correct-answer" aria-label="Correct answer" required rows="3" placeholder="Enter the correct answer"></textarea></label>
+          <label>Distractors <span class="field-hint">one per line; MC only</span><textarea id="distractors" aria-label="Distractors" rows="3" placeholder="One incorrect option per line"></textarea></label>
+        </div>
+        <label>Explanation<textarea id="explanation" aria-label="Explanation" required rows="4" placeholder="Explain why this answer is correct…"></textarea></label>
+        <label>Tags <span class="field-hint">comma separated</span><input id="tags" aria-label="Tags" type="text" placeholder="forecasting, staffing"></label>
+
+        <div class="source-box">
+          <div class="source-box-heading"><div><p class="eyebrow">Required before approval</p><h3>Source references</h3></div><button id="find-sources" class="quiet-button" type="button">Find sources</button></div>
+          <p class="field-hint source-help">Link the exact approved knowledge version and source location. Drafts may be saved without sources; approval cannot proceed without valid, approved links.</p>
+          <div class="form-grid two-column">
+            <label>Knowledge version ID<input id="source-version-id" aria-label="Source knowledge version ID" type="text" placeholder="knowledge_version_…"></label>
+            <label>Source location ID<input id="source-location-id" aria-label="Source location ID" type="text" placeholder="source_location_…"></label>
+          </div>
+          <div id="source-results" class="source-results" hidden></div>
+        </div>
+
+        <div class="form-grid two-column">
+          <label>Created by<input id="created-by" aria-label="Author name or ID" required maxlength="200" placeholder="Your name or ID"></label>
+          <label>Review comment<input id="review-comment" aria-label="Review comment" maxlength="1000" placeholder="Optional review context"></label>
+        </div>
+        <div class="editor-actions">
+          <button class="primary-button" type="submit">Save draft / version</button>
+          <button id="submit-review" class="quiet-button" type="button">Submit for review</button>
+          <button id="approve-question" class="quiet-button approve-button" type="button">Approve</button>
+          <button id="reject-question" class="quiet-button reject-button" type="button">Reject</button>
+          <button id="archive-question" class="quiet-button" type="button">Archive</button>
+        </div>
+      </form>
+
+      <div class="preview-box">
+        <div class="source-box-heading"><div><p class="eyebrow">Preview</p><h3 id="preview-title">Question preview</h3></div><span id="preview-version" class="field-hint"></span></div>
+        <div id="preview-content" class="preview-content"><p class="muted">Select a question or start writing to preview it.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Coverage Analytics Modal -->
+  <dialog id="coverage-modal" style="border: 1px solid var(--line); border-radius: 16px; padding: 24px; max-width: 800px; width: 90%; background: var(--panel); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+      <div>
+        <p class="eyebrow">Taxonomy &amp; Gaps</p>
+        <h2 style="margin: 0; font-size: 20px;">Question Bank Coverage Analytics</h2>
+      </div>
+      <button id="close-coverage-modal" class="quiet-button" type="button">Close ✕</button>
+    </div>
+    <div id="coverage-modal-content">
+      <p class="muted">Loading coverage analytics…</p>
+    </div>
+  </dialog>
+
+  <footer class="footer">Question Bank <span>•</span> Source-linked review workflow</footer>
+  <script src="/static/auth_nav.js" defer></script>
+  <script src="/static/questions.js" defer></script>
+</body>
+</html>

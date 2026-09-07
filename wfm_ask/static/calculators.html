@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Deterministic WFM calculation engine with zero LLM hallucinations.">
+  <title>Calculators · WFM Platform</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <style>
+    .calc-layout { display: grid; grid-template-columns: 340px 1fr; gap: 24px; width: min(1240px, calc(100% - 48px)); margin: 30px auto; }
+    @media (max-width: 960px) { .calc-layout { grid-template-columns: 1fr; } }
+
+    .domain-nav-box { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+    .domain-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .domain-tab { background: #f1f5f9; border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .domain-tab.active { background: var(--teal); color: #fff; border-color: var(--teal-dark); }
+
+    .calc-card-list { display: flex; flex-direction: column; gap: 10px; max-height: calc(100vh - 280px); overflow-y: auto; padding-right: 4px; }
+    .calc-select-card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; cursor: pointer; transition: all 0.15s; }
+    .calc-select-card:hover { border-color: var(--teal); background: var(--teal-soft); }
+    .calc-select-card.active { border-color: var(--teal); background: #f0fdfa; box-shadow: 0 0 0 2px var(--teal); }
+    .calc-select-card h4 { margin: 0 0 4px; font-size: 13px; color: var(--ink); }
+    .calc-select-card p { margin: 0; font-size: 11px; color: var(--muted); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+    /* Runner Panel */
+    .runner-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 28px 32px; box-shadow: var(--shadow); }
+    .runner-header { border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 20px; }
+    .runner-header h2 { margin: 6px 0 8px; font-size: 22px; }
+    .runner-desc { color: var(--muted); font-size: 13px; line-height: 1.5; margin-bottom: 10px; }
+
+    .inputs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 20px 0; }
+    .input-field-group { display: flex; flex-direction: column; gap: 6px; }
+    .input-field-group label { font-size: 12px; font-weight: 700; color: var(--ink); }
+    .input-wrap { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 9px; background: #fff; overflow: hidden; }
+    .input-wrap input { flex: 1; border: 0; padding: 10px 12px; font-size: 13px; outline: 0; font-family: inherit; }
+    .input-unit { background: #f8fafc; border-left: 1px solid var(--line); padding: 10px 12px; font-size: 11px; font-weight: 700; color: var(--muted); }
+
+    /* Results section */
+    .result-banner { background: #f0fdf4; border: 1px solid #86efac; border-radius: 12px; padding: 20px; margin-top: 24px; text-align: center; }
+    .result-number { font-size: 32px; font-weight: 900; color: #15803d; letter-spacing: -0.02em; }
+    .result-unit-label { font-size: 14px; font-weight: 700; color: #166534; text-transform: uppercase; margin-top: 4px; }
+
+    .trace-section { margin-top: 20px; background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+    .trace-section h4 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .trace-list { margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.6; color: var(--ink); }
+    .trace-list li { margin-bottom: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    .assumptions-box { margin-top: 16px; padding: 12px 14px; border: 1px solid #fef08a; background: #fefce8; border-radius: 9px; font-size: 12px; color: #854d0e; }
+    .assumptions-box ul { margin: 6px 0 0; padding-left: 18px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">W</div>
+    <div>
+      <p class="eyebrow">Deterministic Math Engine</p>
+      <h1>WFM Calculators</h1>
+    </div>
+  </header>
+
+  <main class="calc-layout">
+    <!-- Left Navigation: Domain Selector & Calculator List -->
+    <aside>
+      <div class="domain-nav-box">
+        <p class="eyebrow" style="margin-bottom: 8px;">Domain Filter</p>
+        <div class="domain-tabs" id="domain-tabs">
+          <button type="button" class="domain-tab active" data-domain="">All</button>
+          <button type="button" class="domain-tab" data-domain="STAFFING">Staffing</button>
+          <button type="button" class="domain-tab" data-domain="PERFORMANCE">Performance</button>
+          <button type="button" class="domain-tab" data-domain="WORKLOAD">Workload</button>
+          <button type="button" class="domain-tab" data-domain="FINANCE">Finance</button>
+        </div>
+      </div>
+
+      <div class="calc-card-list" id="calc-card-list" role="listbox" aria-label="Available Calculators">
+        <!-- Injected by calculators.js -->
+      </div>
+    </aside>
+
+    <!-- Right: Interactive Calculator Runner -->
+    <section class="runner-panel" id="runner-panel" aria-live="polite">
+      <div class="runner-header">
+        <span class="kb-type-badge" id="runner-domain">STAFFING</span>
+        <h2 id="runner-title">Select a Calculator</h2>
+        <p class="runner-desc" id="runner-desc">Choose a deterministic calculation from the left panel to execute verified formulas.</p>
+        <code class="formula-line" id="runner-formula">Formula will appear here</code>
+      </div>
+
+      <form id="calc-form">
+        <div class="inputs-grid" id="inputs-grid">
+          <!-- Dynamic Input Fields injected here -->
+        </div>
+
+        <div style="display: flex; gap: 12px; align-items: center; margin-top: 20px;">
+          <button type="submit" class="primary-button" id="btn-run-calc">
+            <span>Calculate Result</span> <span aria-hidden="true">↗</span>
+          </button>
+          <span id="calc-status-msg" class="muted" style="font-size: 12px;"></span>
+        </div>
+      </form>
+
+      <!-- Results Container -->
+      <div id="results-wrapper" hidden>
+        <div class="result-banner">
+          <div class="result-number" id="res-val">0</div>
+          <div class="result-unit-label" id="res-unit">Result</div>
+        </div>
+
+        <!-- Step-by-Step Calculation Trace -->
+        <div class="trace-section" id="res-trace-section">
+          <h4>Calculation Steps (Mathematical Trace)</h4>
+          <ol class="trace-list" id="res-steps-list"></ol>
+        </div>
+
+        <!-- Assumptions & Standards -->
+        <div class="assumptions-box" id="res-assumptions-box">
+          <strong>Assumptions &amp; Methodological Notes:</strong>
+          <ul id="res-assumptions-list"></ul>
+        </div>
+
+        <!-- Source Provenance -->
+        <div class="provenance-box" style="margin-top: 16px;">
+          <p class="eyebrow" style="color: #166534;">Verified Institutional Citations</p>
+          <div id="res-citations-list" style="font-size: 12px; margin-top: 6px; color: #1e293b;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">WFM Knowledge Bank Platform <span>•</span> Rigorous Zero-LLM Deterministic Calculation Core</footer>
+
+  <script src="/static/auth_nav.js" defer></script>
+  <script src="/static/calculators.js" defer></script>
+</body>
+</html>

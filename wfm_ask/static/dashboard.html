@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Unified WFM platform dashboard for learning, operational tools, and governance.">
+  <title>Dashboard · WFM Platform</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">W</div>
+    <div>
+      <p class="eyebrow">Workforce Management CoE</p>
+      <h1>WFM Dashboard</h1>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="page-heading">
+      <h1 id="greeting-title">Welcome to WFM Platform</h1>
+      <p id="greeting-subtitle">Your personalized learning progress, operational shortcuts, and CoE governance center.</p>
+    </div>
+
+    <!-- Learner Metrics Strip -->
+    <section class="metrics-strip" aria-label="Learning metrics summary">
+      <div class="metric-box">
+        <div class="metric-label">Quizzes Completed</div>
+        <div class="metric-value" id="stat-quizzes-completed">0</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">Average Accuracy</div>
+        <div class="metric-value" id="stat-avg-score">0%</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">Weakest Topic</div>
+        <div class="metric-value" style="font-size: 16px; margin-top: 10px;" id="stat-weakest-topic">None yet</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">Strongest Topic</div>
+        <div class="metric-value" style="font-size: 16px; margin-top: 10px;" id="stat-strongest-topic">None yet</div>
+      </div>
+    </section>
+
+    <!-- 2-Column Dashboard Grid -->
+    <div class="dashboard-grid">
+      <!-- Main Column -->
+      <section class="dashboard-main">
+        <!-- Next Action Recommendation Card -->
+        <article class="recommendation-card" id="recommendation-card">
+          <p class="eyebrow" style="color: #99f6e4;">What Should I Do Next?</p>
+          <h2 id="rec-title">Establish Your WFM Baseline</h2>
+          <p id="rec-message">Take your first practice quiz in Workload & Contact Metrics to identify knowledge strengths and gaps.</p>
+          <a class="cta-btn" id="rec-btn" href="/quiz?topic=workload-and-contact-metrics">Start Practice Quiz ↗</a>
+        </article>
+
+        <!-- Quick Ask WFM Box -->
+        <section class="info-card" style="margin-bottom: 24px;">
+          <p class="eyebrow">Quick Grounded Search</p>
+          <h3 style="margin-top: 4px;">Ask WFM Assistant</h3>
+          <p class="muted">Search 1,000+ approved WFM definitions, formulas, and operational policies with instant source citations.</p>
+          <form id="quick-ask-form" action="/" method="GET" style="display: flex; gap: 10px; margin-top: 14px;">
+            <input type="text" id="quick-query" name="q" aria-label="Search WFM knowledge base" placeholder="e.g. How to calculate shrinkage, Erlang C staffing, occupancy vs utilization…" style="flex: 1; padding: 10px 14px; border: 1px solid var(--line); border-radius: 9px; font-size: 13px;" required>
+            <button type="submit" class="primary-button"><span>Ask</span> <span aria-hidden="true">↗</span></button>
+          </form>
+          <div class="suggestions" style="padding: 14px 0 0; margin: 0;">
+            <button type="button" class="suggestion" onclick="document.getElementById('quick-query').value='What is shrinkage?';">What is shrinkage?</button>
+            <button type="button" class="suggestion" onclick="document.getElementById('quick-query').value='Difference between occupancy and utilization';">Occupancy vs Utilization</button>
+            <button type="button" class="suggestion" onclick="document.getElementById('quick-query').value='Erlang C staffing formula';">Erlang C Formula</button>
+          </div>
+        </section>
+
+        <!-- Recent Quizzes Card -->
+        <section class="info-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div>
+              <p class="eyebrow">Recent Activity</p>
+              <h3>Recent Quizzes</h3>
+            </div>
+            <a class="quiet-button" href="/progress">View all progress ↗</a>
+          </div>
+          <div id="recent-quizzes-list">
+            <p class="muted">No quiz attempts recorded yet. Start a quiz to track your knowledge retention!</p>
+          </div>
+        </section>
+      </section>
+
+      <!-- Sidebar Column -->
+      <aside class="dashboard-sidebar">
+        <!-- Calculator Shortcuts -->
+        <section class="info-card" style="margin-bottom: 20px;">
+          <p class="eyebrow">CoE Calculators</p>
+          <h3 style="margin-top: 4px;">Verified Math Tools</h3>
+          <p class="muted" style="margin-bottom: 14px;">Deterministic formulas with zero LLM hallucinations.</p>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <a class="action-btn calculator" style="justify-content: space-between; padding: 10px 14px;" href="/calculators?calc=fte_with_shrinkage">
+              <span>FTE with Shrinkage</span> <span>↗</span>
+            </a>
+            <a class="action-btn calculator" style="justify-content: space-between; padding: 10px 14px;" href="/calculators?calc=calculate_occupancy">
+              <span>Agent Occupancy</span> <span>↗</span>
+            </a>
+            <a class="action-btn calculator" style="justify-content: space-between; padding: 10px 14px;" href="/calculators?calc=erlang_c_staffing">
+              <span>Erlang C Staffing Solver</span> <span>↗</span>
+            </a>
+            <a class="action-btn calculator" style="justify-content: space-between; padding: 10px 14px;" href="/calculators?calc=calculate_estimated_gross_margin">
+              <span>Estimated Gross Margin</span> <span>↗</span>
+            </a>
+            <a class="quiet-button" style="text-align: center; margin-top: 4px;" href="/calculators">Browse all 21 calculators</a>
+          </div>
+        </section>
+
+        <!-- Admin Queue Card (Admin only) -->
+        <section class="info-card scope-card" id="admin-queue-card" hidden>
+          <p class="eyebrow">Governance &amp; Review</p>
+          <h3 style="margin-top: 4px;">Admin Review Queues</h3>
+          <p class="muted">Items awaiting SME verification before publication.</p>
+          <ul class="feature-list" style="padding-top: 10px;">
+            <li>
+              <span>KNOWLEDGE</span>
+              <div>
+                <strong id="admin-pending-curation">0 pending</strong>
+                <small><a href="/curation">Review draft records in Curation ↗</a></small>
+              </div>
+            </li>
+            <li>
+              <span>QUESTIONS</span>
+              <div>
+                <strong id="admin-pending-questions">0 pending</strong>
+                <small><a href="/questions">Review Question Bank submissions ↗</a></small>
+              </div>
+            </li>
+            <li>
+              <span>USERS</span>
+              <div>
+                <strong id="admin-total-users">0 users</strong>
+                <small><a href="/admin">Manage roles and security ↗</a></small>
+              </div>
+            </li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">WFM Knowledge Bank Platform <span>•</span> CoE Learning &amp; Operational System</footer>
+
+  <script src="/static/auth_nav.js" defer></script>
+  <script src="/static/dashboard.js" defer></script>
+</body>
+</html>

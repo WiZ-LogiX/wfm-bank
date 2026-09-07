@@ -1,0 +1,257 @@
+[
+  {
+    "index": 1,
+    "vid": "knowledge_version_aa96171225176e9f0558e519891eb2d5",
+    "category": "C",
+    "decision": "APPROVE",
+    "new_title": "Customer Experts Satisfaction and Shift Preference Optimization Standard",
+    "new_topic": "scheduling-and-employee-convenience",
+    "new_content": "Maximize Customer Experts\u2019 satisfaction (e.g. by maximizing the fulfillment of their availabilities and preferences, or by scheduling consistent shifts on consecutive days, etc.).",
+    "parent_master": "3.3.2 Scheduling Process - Shift Scheduling Rules",
+    "evidence": "wfm-reference-24.md lines 3548-3549 (verbatim operational guideline)",
+    "locators": [
+      {
+        "line_start": 3548,
+        "line_end": 3549
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "vid": "knowledge_version_1c388b889adbd998f7044de58b72a432",
+    "category": "A",
+    "decision": "CONSOLIDATE_INTO_APPROVED",
+    "target_approved_id": "knowledge_version_974237e3c2fad34e97a88f27f91e7c1a",
+    "target_new_title": "Production Hours Definition and Formula",
+    "target_new_content": "Production Hours = Transaction Hours + Available Hours. The sum of the time spent either on handling transactions or being available for handling transactions.",
+    "parent_master": "2.2.1 Hourly Breakdown Model - Line I Production Hours",
+    "evidence": "wfm-reference-24.md lines 1057-1064 (combines formula line and text definition line)",
+    "locators": [
+      {
+        "line_start": 1057,
+        "line_end": 1059
+      },
+      {
+        "line_start": 1061,
+        "line_end": 1064
+      }
+    ]
+  },
+  {
+    "index": 3,
+    "vid": "knowledge_version_893e4e05c5360c844052e04cc0085f01",
+    "category": "D",
+    "decision": "KEEP_IN_REVIEW",
+    "parent_master": "2.2.1 Hourly Breakdown Model - Line 8 Lost Time",
+    "evidence": "wfm-reference-24.md lines 1347-1348. Refers to \"all identified above statuses\" which is incomplete without full prior status definitions. Per Rule 5, formula ambiguity must remain in review.",
+    "locators": [
+      {
+        "line_start": 1347,
+        "line_end": 1348
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "vid": "knowledge_version_3783f9ebd25ff0014873d878a6e67a54",
+    "category": "B",
+    "decision": "APPROVE",
+    "new_title": "WAHA Temporary BCP (Work-at-Home Business Continuity Plan) Definition",
+    "new_topic": "wfm-foundations",
+    "new_content": "WAHA Temporary BCP: The employees temporarily work from home due to some incident or temporary situation forcing them to work from home.",
+    "parent_master": "2.1.2 Location Types - Cloud Campus and WAHA Models",
+    "evidence": "wfm-reference-24.md lines 831-834 (attaches headword WAHA Temporary BCP from line 831 to definition on lines 833-834)",
+    "locators": [
+      {
+        "line_start": 831,
+        "line_end": 834
+      }
+    ]
+  },
+  {
+    "index": 5,
+    "vid": "knowledge_version_fdbccd691a4c97de409d015eefcdf57a",
+    "category": "D",
+    "decision": "KEEP_IN_REVIEW",
+    "parent_master": "2.2 Hourly Breakdown Model Section Header",
+    "evidence": "wfm-reference-24.md lines 952-954. Pure introductory sentence referencing an upcoming table. Contains no operational rules or metrics. Per Rule 3D, source fails to provide enough information in this snippet.",
+    "locators": [
+      {
+        "line_start": 952,
+        "line_end": 954
+      }
+    ]
+  },
+  {
+    "index": 6,
+    "vid": "knowledge_version_4351e8bb54e2ae5de78d3095a07417ef",
+    "category": "A",
+    "decision": "CONSOLIDATE_INTO_APPROVED",
+    "target_approved_id": "knowledge_version_8d9ae1d1aa805ddd863e526fdbe33266",
+    "target_new_title": "Operational Efficiency Improvement (OEI) Toolkit: Jedox Web App & Power BI Reporting",
+    "target_new_content": "2.5.3 OEI Toolkit: Several tools will be available to ensure ease of use: Jedox Web App: This tool provides the baseline to suit specific regional needs, ensuring compliance with the global approach. Power BI Reporting: Will replicate all data from Jedox, enabling broader access for Operational and Client Services teams.",
+    "parent_master": "2.5.3 OEI Toolkit",
+    "evidence": "wfm-reference-24.md lines 1871-1877 (combines Jedox Web App and Power BI Reporting into single complete OEI tools standard)",
+    "locators": [
+      {
+        "line_start": 1871,
+        "line_end": 1874
+      },
+      {
+        "line_start": 1876,
+        "line_end": 1877
+      }
+    ]
+  },
+  {
+    "index": 7,
+    "vid": "knowledge_version_c60cc9c14eb88503983fb86a139baf6b",
+    "category": "B",
+    "decision": "APPROVE",
+    "new_title": "Concurrency Rate Definition & Multi-Channel Contact Handling",
+    "new_topic": "workload-and-contact-metrics",
+    "new_content": "Concurrency Rate: The rate at which transactions are handled concurrently. Applicable for transactions possibly handled at the same time (e.g. chats). This is an average.",
+    "parent_master": "2.2.1 Hourly Breakdown Model - Line E Concurrency Rate",
+    "evidence": "wfm-reference-24.md lines 1018-1025 (reconstructs table row by un-mangling OCR interleaved columns into canonical definition)",
+    "locators": [
+      {
+        "line_start": 1018,
+        "line_end": 1025
+      }
+    ]
+  },
+  {
+    "index": 8,
+    "vid": "knowledge_version_3be851ade5c05ea0bdc988c047ddb45e",
+    "category": "B",
+    "decision": "APPROVE",
+    "new_title": "Real-Time Management Daily Plan Review and Re-Updating Cadence",
+    "new_topic": "real-time-management",
+    "new_content": "Real-Time Management Daily Plan Review Cadence:\n1. Beginning of the day -> updating the plan for the day.\n2. During the day -> re-updating the plan for the rest of the day if necessary.\n3. End of the day -> presenting current full-day review.",
+    "parent_master": "3.4.1 RTM Daily Rolling Cadence",
+    "evidence": "wfm-reference-24.md lines 4558-4566 (consolidates the 3 sequential intraday review cadence bullets)",
+    "locators": [
+      {
+        "line_start": 4558,
+        "line_end": 4566
+      }
+    ]
+  },
+  {
+    "index": 9,
+    "vid": "knowledge_version_300e8c19d0fea961b3883d05b18ddef2",
+    "category": "B",
+    "decision": "CONSOLIDATE_INTO_RECORD",
+    "target_id": "knowledge_version_977ee34b9d8399db0f5f6e3fbf65f272",
+    "parent_master": "Schedule Adherence Infraction Reporting Specifications",
+    "evidence": "wfm-reference-24.md lines 6257-6258 (consolidated into knowledge_version_977ee34b9d8399db0f5f6e3fbf65f272, lines 6248-6262)",
+    "locators": [
+      {
+        "line_start": 6257,
+        "line_end": 6258
+      }
+    ]
+  },
+  {
+    "index": 10,
+    "vid": "knowledge_version_845509c0b573c5d3d9586629922a4fc2",
+    "category": "B",
+    "decision": "APPROVE",
+    "new_title": "Unplanned Personal Leave Category Definition",
+    "new_topic": "vacation-and-timeoff",
+    "new_content": "Unplanned Personal Leave: Leave taken for personal reasons such as emergencies, appointments, legal obligations, etc.",
+    "parent_master": "2.2.1 Hourly Breakdown Model - Line 5 Unplanned Personal Leave",
+    "evidence": "wfm-reference-24.md lines 1375-1379 (prepends category header from line 1375 to definition on lines 1378-1379)",
+    "locators": [
+      {
+        "line_start": 1375,
+        "line_end": 1379
+      }
+    ]
+  },
+  {
+    "index": 11,
+    "vid": "knowledge_version_79e6744370ab36ec025be76fb3351342",
+    "category": "B",
+    "decision": "APPROVE",
+    "new_title": "Training Logistics & Trainee Class Batch Sizing Constraints",
+    "new_topic": "staffing-and-training",
+    "new_content": "Training Logistics & Capacity Constraints:\n1. Maximizing the utilization of training rooms and trainers.\n2. Aligning with trainers to plan optimal, minimum, and maximum numbers of trainees per class.\n3. Planning training sessions by following projects\u2019 hours of operations and possibly conducting training based on multiple, not overlapping shifts.",
+    "parent_master": "3.2 Capacity Planning - Training Logistics",
+    "evidence": "wfm-reference-24.md lines 3871-3882 (consolidates the 3 training logistics and batch sizing constraint bullets)",
+    "locators": [
+      {
+        "line_start": 3871,
+        "line_end": 3882
+      }
+    ]
+  },
+  {
+    "index": 12,
+    "vid": "knowledge_version_7939ecea2eae95ebce9c43257c2fdfe7",
+    "category": "B",
+    "decision": "APPROVE",
+    "new_title": "Customer Expert (CE) Job Profile & Role Definition",
+    "new_topic": "wfm-foundations",
+    "new_content": "Customer Expert (CE): Official Teleperformance name for an employee handling transactions (synonym of agent, CSR, or Representative).",
+    "parent_master": "2.1.3 Position Names - Operations Job Profiles",
+    "evidence": "wfm-reference-24.md lines 858-861 (prepends Customer Expert (CE) from line 858 to definition on lines 860-861)",
+    "locators": [
+      {
+        "line_start": 858,
+        "line_end": 861
+      }
+    ]
+  },
+  {
+    "index": 13,
+    "vid": "knowledge_version_67d8a6f01e9663b81a1edf7d4e6d917b",
+    "category": "B",
+    "decision": "APPROVE",
+    "new_title": "Subject Matter Expert (SME) Role Definition & Operational Scope",
+    "new_topic": "wfm-foundations",
+    "new_content": "Subject Matter Expert (SME): A highly knowledgeable individual with specialized expertise in a specific area, providing valuable insights, guidance, and solutions within that domain.",
+    "parent_master": "2.1.3 Position Names - Operations Job Profiles",
+    "evidence": "wfm-reference-24.md lines 875-879 (prepends Subject Matter Expert (SME) from line 875 to definition on lines 877-879)",
+    "locators": [
+      {
+        "line_start": 875,
+        "line_end": 879
+      }
+    ]
+  },
+  {
+    "index": 14,
+    "vid": "knowledge_version_977ee34b9d8399db0f5f6e3fbf65f272",
+    "category": "B",
+    "decision": "APPROVE",
+    "new_title": "Schedule Adherence Infractions Reporting Specifications",
+    "new_topic": "scheduling-and-employee-convenience",
+    "new_content": "Schedule Adherence Infractions Reporting: Tracking initial infractions and adjusted infractions:\n1. Measured in hours, percentages, and number of events (when the infraction exceeds the defined threshold: e.g. 5 minutes).\n2. Breakdown by total, per infraction reason (e.g. late arrival, early departure, missing intra-shift), and per adjustment explanation (e.g. sickness, technical issue).\n3. Reporting hierarchy: Per Supervisor, Client, Operations Manager (OM), and Operations Assistant Manager (OAM).",
+    "parent_master": "Schedule Adherence Infraction Reporting Specifications",
+    "evidence": "wfm-reference-24.md lines 6248-6262 (consolidates measurement units, infraction reasons from record 9, and management hierarchy)",
+    "locators": [
+      {
+        "line_start": 6248,
+        "line_end": 6262
+      }
+    ]
+  },
+  {
+    "index": 15,
+    "vid": "knowledge_version_1e86eece80e8b563dad6a9a6c344bfbe",
+    "category": "B",
+    "decision": "APPROVE",
+    "new_title": "Other Planned Time Off Category Definition",
+    "new_topic": "vacation-and-timeoff",
+    "new_content": "Other Planned Time Off: Any other planned time off such as planned unpaid time off, planned medical leave, etc.",
+    "parent_master": "2.2.1 Hourly Breakdown Model - Line 2 Other Planned Time Off",
+    "evidence": "wfm-reference-24.md lines 1397-1400 (prepends category header from line 1397 to definition on lines 1399-1400)",
+    "locators": [
+      {
+        "line_start": 1397,
+        "line_end": 1400
+      }
+    ]
+  }
+]

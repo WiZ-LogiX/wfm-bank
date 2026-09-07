@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="WFM Platform User Administration & Security Controls">
+  <title>User Administration · WFM Platform</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <style>
+    .admin-layout {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 24px;
+    }
+    @media (max-width: 900px) {
+      .admin-layout { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--surface-card, #1e293b);
+      border: 1px solid var(--border-color, #334155);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .user-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+    .user-table th, .user-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color, #334155);
+      font-size: 0.9rem;
+    }
+    .user-table th {
+      background: rgba(15, 23, 42, 0.6);
+      color: #94a3b8;
+      font-weight: 600;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .badge-admin { background: rgba(99, 102, 241, 0.2); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.4); }
+    .badge-practitioner { background: rgba(14, 165, 233, 0.2); color: #38bdf8; border: 1px solid rgba(14, 165, 233, 0.4); }
+    .badge-learner { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.4); }
+    .badge-active { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+    .badge-disabled { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+    .action-btn {
+      padding: 4px 8px;
+      font-size: 0.8rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-color, #334155);
+      background: #0f172a;
+      color: #cbd5e1;
+      cursor: pointer;
+      margin-right: 4px;
+    }
+    .action-btn:hover { background: #1e293b; color: #fff; }
+    .action-btn.danger { color: #f87171; border-color: rgba(239, 68, 68, 0.4); }
+    .action-btn.danger:hover { background: rgba(239, 68, 68, 0.2); }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      color: #fff;
+      box-sizing: border-box;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 10px;
+      background: #4f46e5;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .submit-btn:hover { background: #4338ca; }
+    .status-msg {
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      display: none;
+    }
+    .status-msg.error { display: block; background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .status-msg.success { display: block; background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">W</div>
+    <div>
+      <p class="eyebrow">Administration Console</p>
+      <h1>User & Access Management</h1>
+    </div>
+    <a class="quiet-button" href="/">Ask WFM</a>
+    <a class="quiet-button" href="/curation">Curation</a>
+    <a class="quiet-button" href="/questions">Questions</a>
+    <a class="quiet-button" href="/quiz">Quiz</a>
+    <button id="logout-btn" class="quiet-button" type="button">Sign Out</button>
+  </header>
+
+  <main class="admin-layout">
+    <section class="panel">
+      <h2>Registered Platform Users</h2>
+      <p class="muted">Manage user roles, account activation, and view audit states.</p>
+
+      <table class="user-table">
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Display Name</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Last Active</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="user-list">
+          <tr><td colspan="6" class="muted">Loading users…</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <aside class="panel">
+      <h3>Create New User</h3>
+      <form id="create-user-form">
+        <div class="form-group">
+          <label for="new-username">Username</label>
+          <input type="text" id="new-username" required placeholder="e.g. jdoe">
+        </div>
+        <div class="form-group">
+          <label for="new-displayname">Display Name</label>
+          <input type="text" id="new-displayname" required placeholder="e.g. Jane Doe">
+        </div>
+        <div class="form-group">
+          <label for="new-password">Password (min 8 chars)</label>
+          <input type="password" id="new-password" required placeholder="Password">
+        </div>
+        <div class="form-group">
+          <label for="new-role">Assigned Role</label>
+          <select id="new-role">
+            <option value="LEARNER">LEARNER</option>
+            <option value="PRACTITIONER">PRACTITIONER</option>
+            <option value="ADMIN">ADMIN</option>
+          </select>
+        </div>
+        <button type="submit" id="create-btn" class="submit-btn">Create User</button>
+        <div id="create-status" class="status-msg"></div>
+      </form>
+    </aside>
+  </main>
+
+  <script>
+    let csrfToken = '';
+
+    async function checkAuth() {
+      try {
+        const res = await fetch('/api/auth/me');
+        const data = await res.json();
+        if (!data.authenticated || data.role !== 'ADMIN') {
+          alert('Access denied. Administrator privileges required.');
+          window.location.href = '/login?next=/admin';
+          return false;
+        }
+        csrfToken = data.csrf_token;
+        return true;
+      } catch (err) {
+        window.location.href = '/login?next=/admin';
+        return false;
+      }
+    }
+
+    async function loadUsers() {
+      const tbody = document.getElementById('user-list');
+      try {
+        const res = await fetch('/api/admin/users');
+        if (!res.ok) throw new Error('Failed to fetch users');
+        const data = await res.json();
+        tbody.innerHTML = '';
+        if (!data.items || data.items.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" class="muted">No users found.</td></tr>';
+          return;
+        }
+        data.items.forEach(u => {
+          const tr = document.createElement('tr');
+          const roleClass = 'badge badge-' + u.role.toLowerCase();
+          const statusClass = 'badge badge-' + u.status.toLowerCase();
+          const nextStatus = u.status === 'ACTIVE' ? 'DISABLED' : 'ACTIVE';
+          const nextStatusLabel = u.status === 'ACTIVE' ? 'Disable' : 'Enable';
+          const nextStatusClass = u.status === 'ACTIVE' ? 'action-btn danger' : 'action-btn';
+
+          tr.innerHTML = `
+            <td><strong>\${u.username}</strong></td>
+            <td>\${u.display_name}</td>
+            <td><span class="\${roleClass}">\${u.role}</span></td>
+            <td><span class="\${statusClass}">\${u.status}</span></td>
+            <td>\${u.last_login_at ? u.last_login_at.substring(0, 16).replace('T', ' ') : 'Never'}</td>
+            <td>
+              <button class="action-btn" onclick="changeRole('\${u.id}', '\${u.role}')">Role</button>
+              <button class="\${nextStatusClass}" onclick="toggleStatus('\${u.id}', '\${nextStatus}')">\${nextStatusLabel}</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="6" class="muted">Error: \${err.message}</td></tr>`;
+      }
+    }
+
+    async function toggleStatus(userId, targetStatus) {
+      if (!confirm(`Are you sure you want to set status to \${targetStatus}?`)) return;
+      try {
+        const res = await fetch(`/api/admin/users/\${userId}/status`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-Token': csrfToken
+          },
+          body: JSON.stringify({ status: targetStatus })
+        });
+        const body = await res.json();
+        if (!res.ok) throw new Error(body.message || body.error || 'Failed to update user status');
+        loadUsers();
+      } catch (err) {
+        alert('Error: ' + err.message);
+      }
+    }
+
+    async function changeRole(userId, currentRole) {
+      const newRole = prompt('Enter new role (LEARNER, PRACTITIONER, ADMIN):', currentRole);
+      if (!newRole || newRole === currentRole) return;
+      const upperRole = newRole.trim().toUpperCase();
+      if (!['LEARNER', 'PRACTITIONER', 'ADMIN'].includes(upperRole)) {
+        alert('Invalid role. Must be LEARNER, PRACTITIONER, or ADMIN.');
+        return;
+      }
+      try {
+        const res = await fetch(`/api/admin/users/\${userId}/role`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-Token': csrfToken
+          },
+          body: JSON.stringify({ role: upperRole })
+        });
+        const body = await res.json();
+        if (!res.ok) throw new Error(body.message || body.error || 'Failed to update user role');
+        loadUsers();
+      } catch (err) {
+        alert('Error: ' + err.message);
+      }
+    }
+
+    document.getElementById('create-user-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusDiv = document.getElementById('create-status');
+      statusDiv.className = 'status-msg';
+      statusDiv.style.display = 'none';
+
+      const username = document.getElementById('new-username').value.trim();
+      const displayName = document.getElementById('new-displayname').value.trim();
+      const password = document.getElementById('new-password').value;
+      const role = document.getElementById('new-role').value;
+
+      try {
+        const res = await fetch('/api/admin/users', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-Token': csrfToken
+          },
+          body: JSON.stringify({ username, display_name: displayName, password, role })
+        });
+        const body = await res.json();
+        if (!res.ok) throw new Error(body.message || body.error || 'Failed to create user');
+
+        statusDiv.className = 'status-msg success';
+        statusDiv.textContent = `User \${body.username} created successfully!`;
+        statusDiv.style.display = 'block';
+        document.getElementById('create-user-form').reset();
+        loadUsers();
+      } catch (err) {
+        statusDiv.className = 'status-msg error';
+        statusDiv.textContent = 'Error: ' + err.message;
+        statusDiv.style.display = 'block';
+      }
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', async () => {
+      await fetch('/api/auth/logout', { method: 'POST', headers: { 'X-CSRF-Token': csrfToken } });
+      window.location.href = '/login';
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const ok = await checkAuth();
+      if (ok) loadUsers();
+    });
+  </script>
+</body>
+</html>

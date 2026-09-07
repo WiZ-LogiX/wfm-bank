@@ -1,0 +1,123 @@
+[
+  {
+    "index": 1,
+    "topic": "financial-and-commercial-wfm",
+    "cognitive_level": "UNDERSTAND",
+    "question_id": "question_6ff346892bff4ba1ad16c27231ee5165",
+    "question_version_id": "question_version_277a8d5605964a47835486a78edd9fd4",
+    "status": "APPROVED",
+    "reviewed_by": "curator_human",
+    "source_version_id": "knowledge_version_fe1871c31d4527a7ae6ead2a222dc0b3",
+    "title": "In operational financial reconciliation and hourly breakdown"
+  },
+  {
+    "index": 2,
+    "topic": "forecasting",
+    "cognitive_level": "ANALYZE",
+    "question_id": "question_7f1ef9dbb2954d73841f868234f0b40e",
+    "question_version_id": "question_version_307c82960a36402da0c23846867fcc29",
+    "status": "APPROVED",
+    "reviewed_by": "curator_human",
+    "source_version_id": "knowledge_version_7383dc04b7cfa0ff97d2c145363d5b3a",
+    "title": "Operational Scenario: An enterprise BPO engagement completes"
+  },
+  {
+    "index": 3,
+    "topic": "governance-reporting-and-audit",
+    "cognitive_level": "UNDERSTAND",
+    "question_id": "question_17da5dca28204d75a85fb97851dd27bf",
+    "question_version_id": "question_version_0b6bb560b60c44e985a1db26dd3e2da0",
+    "status": "APPROVED",
+    "reviewed_by": "curator_human",
+    "source_version_id": "knowledge_version_2aa07db4da40c46b9518ea9e87a7db6d",
+    "title": "In enterprise WFM governance architecture, what is the core "
+  },
+  {
+    "index": 4,
+    "topic": "operational-data-and-tools",
+    "cognitive_level": "UNDERSTAND",
+    "question_id": "question_0a15030fa11a4d0fb0558064e63dbf57",
+    "question_version_id": "question_version_4989247acb1e41a8a5dd233de221fae7",
+    "status": "APPROVED",
+    "reviewed_by": "curator_human",
+    "source_version_id": "knowledge_version_7122c36ec5ea8dc063122754d321a73e",
+    "title": "When preparing historical raw transaction time-series data ("
+  },
+  {
+    "index": 5,
+    "topic": "real-time-management",
+    "cognitive_level": "UNDERSTAND",
+    "question_id": "question_fe6face3ca7c4d32a158350bb6553e82",
+    "question_version_id": "question_version_6aa9ac199a904242b981ae1bf78b0466",
+    "status": "APPROVED",
+    "reviewed_by": "curator_human",
+    "source_version_id": "knowledge_version_7f54cfd68f28a124863655da2dbf268b",
+    "title": "What is the primary operational objective of establishing a "
+  },
+  {
+    "index": 6,
+    "topic": "routing-and-multiskill",
+    "cognitive_level": "ANALYZE",
+    "question_id": "question_4b8fab20b5974f6da7b006037687df99",
+    "question_version_id": "question_version_f5a230682bac4f3783a865cdec6844fa",
+    "status": "APPROVED",
+    "reviewed_by": "curator_human",
+    "source_version_id": "knowledge_version_c106d15d6267ca8acc0809ad468f839a",
+    "title": "Operational Scenario: An intraday operations floor operates "
+  },
+  {
+    "index": 7,
+    "topic": "scheduling-and-employee-convenience",
+    "cognitive_level": "UNDERSTAND",
+    "question_id": "question_ebe689c03e254ad5b9e3df2af393c939",
+    "question_version_id": "question_version_08cd28a6c88848159d128b7e1a7a7aaf",
+    "status": "APPROVED",
+    "reviewed_by": "curator_human",
+    "source_version_id": "knowledge_version_1d9fe65e8f5db87728312fddbf46be3e",
+    "title": "In workforce scheduling practice, what fundamental operation"
+  },
+  {
+    "index": 8,
+    "topic": "staffing-and-training",
+    "cognitive_level": "UNDERSTAND",
+    "question_id": "question_2042ee178ebb4642974da9931958cbb7",
+    "question_version_id": "question_version_031f578b18c7471999509a991bd1c888",
+    "status": "APPROVED",
+    "reviewed_by": "curator_human",
+    "source_version_id": "knowledge_version_79e6744370ab36ec025be76fb3351342",
+    "title": "In new hire wave planning and training logistics, why must c"
+  },
+  {
+    "index": 9,
+    "topic": "vacation-and-timeoff",
+    "cognitive_level": "UNDERSTAND",
+    "question_id": "question_ba33af079ea34130ab73b9cb1c7965c3",
+    "question_version_id": "question_version_4f744fb14a04435e87dec5c3a6c48889",
+    "status": "APPROVED",
+    "reviewed_by": "curator_human",
+    "source_version_id": "knowledge_version_1caaf6f19ca74759587a8998713ac41b",
+    "title": "Why must workforce planning continuously reconcile both accr"
+  },
+  {
+    "index": 10,
+    "topic": "wfm-foundations",
+    "cognitive_level": "ANALYZE",
+    "question_id": "question_bb5ae61c928c4755b48e93a644af1206",
+    "question_version_id": "question_version_b8fdf21719714d17bc6f77464ea1083a",
+    "status": "APPROVED",
+    "reviewed_by": "curator_human",
+    "source_version_id": "knowledge_version_39d3cffca051a911718368313311802a",
+    "title": "Operational Scenario: A contact center queue encounters seve"
+  },
+  {
+    "index": 11,
+    "topic": "workload-and-contact-metrics",
+    "cognitive_level": "UNDERSTAND",
+    "question_id": "question_0b54fad4a3184d56a5b79d7ee65a6ca1",
+    "question_version_id": "question_version_af85cac560e24942b41635256fa82012",
+    "status": "APPROVED",
+    "reviewed_by": "curator_human",
+    "source_version_id": "knowledge_version_c60cc9c14eb88503983fb86a139baf6b",
+    "title": "When planning workload requirements for asynchronous digital"
+  }
+]

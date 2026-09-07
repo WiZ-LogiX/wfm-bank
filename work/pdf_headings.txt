@@ -1,0 +1,745 @@
+p1: BEST WFM
+p1: BEST
+p1: Global Standards & Process Office
+p2: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 2
+p2: Ownership Roles Read Write Delete
+p2: Global Standards & Process Office ☒ ☒ ☒
+p2: 24.0.0 Tomasz Andrzejewski
+p2: Cédric Tam
+p2: - Manish Bishnoi
+p2: Russ Fletcher
+p2: Edwin Villegas Ramirez
+p2: Imane Raqi
+p2: George Stylianou
+p2: Stephan Lipzick
+p2: Marcel Zager
+p2: Stefan Perales
+p2: Fernando Tobias
+p2: Pablo Sacerdote
+p2: Filipe Madeira
+p2: Christian Buschmeier
+p2: João Cardoso
+p2: 15/11/2024
+p2: Owner Global Standards & Process Office
+p2: Document Type Procedure
+p2: Version 24.0.0
+p2: Status Released
+p2: Effective Date 15/11/2024
+p2: Classification Internal Use Only
+p3: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 3
+p3: 1 INTRODUCTION TO BEST WFM ................................................................................ 5
+p3: 1.1 Mission Statement ......................................................................................................... 6
+p3: 1.2 Documentation Purpose ................................................................................................ 6
+p3: 1.3 Responsibilities .............................................................................................................. 6
+p3: 1.4 Role: WFM at the Heart of the Economic Model .......................................................... 7
+p3: 1.5 WFM Organizations at TP and POCs .............................................................................. 8
+p3: 2 WFM ESSENTIALS ................................................................................................. 11
+p3: 2.1 Reference Document Core Terminology ..................................................................... 12
+p3: 2.2 Hourly Breakdown Model ............................................................................................ 15
+p3: 2.3 Billing Models ............................................................................................................... 19
+p3: 2.4 Financial Model ............................................................................................................ 22
+p3: 2.5 Operational Efficiency Improvement (OEI) .................................................................. 26
+p3: 3 WFM RESPONSIBILITIES ........................................................................................ 28
+p3: 3.1 Forecasting ................................................................................................................... 29
+p3: 3.2 Capacity Planning ......................................................................................................... 39
+p3: 3.3 Scheduling .................................................................................................................... 49
+p3: 3.4 Real-time Management (RTM) .................................................................................... 60
+p3: 3.5 Routing (Queues & Skills) ............................................................................................. 68
+p3: 3.6 Vacation Planning ........................................................................................................ 72
+p3: 3.7 Estimating the Optimized GM ..................................................................................... 75
+p3: 4 WFM GOVERNANCE .............................................................................................. 80
+p3: 4.1 Reports & Analysis ....................................................................................................... 81
+p3: 4.2 WFM Team Structure Setup ........................................................................................ 90
+p3: 4.3 Meetings Cadence and Communication ...................................................................... 95
+p3: 4.4 Governance Diagram ................................................................................................... 99
+p3: 5 AUDIT ................................................................................................................. 101
+p3: 5.1 Introduction ............................................................................................................... 102
+p3: 5.2 BEST WFM Audit Grid ................................................................................................ 102
+p4: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 4
+p4: 5.3 BEST WFM Audit KPIs ................................................................................................. 105
+p4: 6 NEXT VERSIONS HIGHLIGHTS .............................................................................. 106
+p5: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 5
+p5: 1 INTRODUCTION TO BEST WFM
+p6: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 6
+p6: 1.1 Mission Statement
+p6: 1.2 Documentation Purpose
+p6: 1.3 Responsibilities
+p6: 1. Forecasting
+p6: 2. Capacity planning
+p6: 3. Scheduling
+p6: 4. Real-time management (RTM)
+p6: 5. Routing (queues & skills)
+p6: 6. Vacation planning
+p6: 7. Estimating the optimized gross margin (GM)
+p7: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 7
+p7: ● Reports & Analysis
+p7: 1.4 Role: WFM at the Heart of the Economic Model
+p8: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 8
+p8: 1. Trustworthy forecasting: ensures stability and predictability in revenue and costs.
+p8: 2. Capacity and company resources planning: aligns staffing levels with project needs, reducing
+p8: 3. Scheduling: optimizes costs and revenue by preventing unnecessary shift overlaps, managing
+p8: 4. Real-time management: enhances cost and revenue optimization through immediate corrective
+p8: 5. Effective routing (queues and skills management): combined with a multi-skilling strategy, ensures
+p8: 6. Vacation planning: boosts employee satisfaction by providing predictable schedules, fairness, and
+p8: 7. Estimating the optimized gross margin (GM): ensures that the assumptions utilized at different
+p8: 1.5 WFM Organizations at TP and POCs
+p8: 1.5.1 Global WFM Standards & Tools
+p8: Name Email Scope
+p9: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 9
+p9: 1.5.2 Best WFM Reference Document Steering Team
+p9: 1.5.3 TP WFM Community
+p9: Nordics
+p9: Name Email Country
+p10: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 10
+p10: 1.5.4 WFM POCs per Country and Client
+p10: A complete list of local POCs and multi-country Client POCs (when identified) can be found here:
+p11: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 11
+p11: 2 WFM ESSENTIALS
+p12: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 12
+p12: 2.1 Reference Document Core Terminology
+p12: 2.1.1 General Terms
+p12: Term Description
+p12: Contractual
+p12: MSA
+p12: Sizing
+p12: FTE
+p13: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 13
+p13: Productivity
+p13: Utilization
+p13: A metric typically calculated as Production Hours / Present Hours
+p13: Efficiency
+p13: Leavers
+p13: Attrition
+p13: 2.1.2 Location Types
+p13: Term Description
+p13: Cloud Campus Hybrid
+p14: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 14
+p14: 2.1.3 Position Names
+p14: Operations
+p14: Job Profile Name Description
+p14: A highly knowledgeable individual with specialized
+p14: WFM
+p15: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 15
+p15: 2.1.4 Project Breakdown Model
+p15: 2.2 Hourly Breakdown Model
+p15: 2.2.1 Hourly Breakdown Model Detailed Table
+p15: Item Formula Definition Additional Remarks
+p15: A. Offered volume Incoming transactions
+p15: B. Abandoned
+p15: IVR)
+p15: C. Handled volume = offered volume -
+p15: D. Single AHT
+p16: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 16
+p16: E. Concurrency rate The rate at which transactions
+p16: F. AHT = single AHT /
+p16: G. Transaction
+p16: H. Available hours
+p16: I. Production hours = transaction hours +
+p16: J. In-office
+p16: K. Present hours
+p16: L.
+p16: M. Scheduled hours
+p16: N.
+p16: O. Scheduled hours
+p17: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 17
+p17: Paid Hours.
+p17: Controlling Team.
+p17: 2.2.2 Rates Calculation
+p17: Item Formula
+p17: A. Handled volume rate = handled volume / offered volume
+p17: B. Abandon rate = abandoned transactions / offered volume
+p17: C. Availability rate = available hours / production hours
+p17: D. Occupancy = transaction hours / production hours
+p17: E. In-office shrinkage rate = in-office shrinkage hours / present hours (excl. NHT)
+p17: F. Unplanned out-office shrinkage
+p18: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 18
+p18: G. Planned out-office shrinkage rate = planned out-office shrinkage hours / scheduled hours
+p18: H. Efficiency = transaction hours / present hours (excl. NHT)
+p18: 2.2.3 Alternative Useful Formulas
+p18: Item Formula
+p18: A. Production hours = transaction hours / (1 - availability rate)
+p18: B. Present hours (excl. NHT) = production hours / (1 - in-office shrinkage rate)
+p18: C. Scheduled hours net = present hours (excl. NHT) / (1 - unplanned out-office
+p18: D. Scheduled hours gross = scheduled hours net / (1 - planned out-office
+p18: 2.2.4 In-office and Out-office Shrinkage Categories
+p18: Item Category Definition
+p18: IN-OFFICE
+p18: SHRINKAGE
+p18: 1. Break (paid) Scheduled or unscheduled breaks paid by the
+p18: 2. Break (Personal time) Scheduled or unscheduled breaks not paid by the
+p18: 3. Meeting Team meetings, briefings
+p18: 4. Coaching Coaching session, feedback delivery, development
+p18: 5. Production Training Training conducted for Customer Experts in
+p18: 6. Technical Issue Downtime due to technical or system problems
+p19: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 19
+p19: 7. Administrative task Non-project related tasks
+p19: 8. Lost Time Calculated as the remaining time between the sum of
+p19: UNPLANNED
+p19: OUT-OFFICE
+p19: SHRINKAGE
+p19: 1. Sickness Time taken off due to illness
+p19: 2. No call no show Not showing up for the shift without prior notice
+p19: 3. Lateness and early
+p19: 4. Lost leavers hours Time lost due to leavers
+p19: 5. Unplanned personal
+p19: 6. Unplanned vacation The sum of approved vacation after schedules are
+p19: PLANNED
+p19: OUT-OFFICE
+p19: SHRINKAGE
+p19: 1. Planned vacation The sum of approved vacation before schedules are
+p19: 2. Other planned time off Any other such as planned unpaid time off, planned
+p19: 2.3 Billing Models
+p19: Billing Model Calculation Components Possible Contract Scenarios
+p19: A. Per Transaction
+p20: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 20
+p20: B.
+p20: Per Transaction
+p20: Hour
+p20: Handled
+p20: C.
+p20: Per Production
+p20: Hour
+p20: Handled
+p20: D. Per Present
+p20: Hour
+p20: Handled
+p20: Shrinkage
+p20: E. Per Employed
+p20: FTE
+p20: FTE
+p20: Handled
+p20: F. Per Sale # of billable sales
+p20: G. Per amount
+p21: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 21
+p21: H. Per
+p21: Workstation
+p21: I. Per Project Monthly Fee
+p21: J. Per Portfolio
+p21: K. A mix of the
+p21: Rate
+p21: Shrinkage
+p21: Shrinkage
+p21: PER TRANSACTION YES YES YES YES
+p21: PER TRANSACTION
+p21: HOURS YES YES YES
+p21: PER PRODUCTION HOUR YES YES
+p21: PER PRESENT HOUR YES
+p21: PER EMPLOYED FTE
+p21: Rate
+p21: Shrinkage
+p21: Shrinkage
+p21: PER TRANSACTION YES YES YES IF PAID
+p21: PER TRANSACTION
+p21: HOURS YES YES IF PAID
+p21: PER PRODUCTION HOUR YES IF PAID
+p21: PER PRESENT HOUR IF PAID
+p21: PER EMPLOYED FTE
+p22: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 22
+p22: Example
+p22: 2.4 Financial Model
+p22: 2.4.1 P&L Simplified Model
+p22: A simplified overview of the TP P&L (profit & loss) model is provided below to clarify its general
+p22: Item Formula Remarks
+p23: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 23
+p23: Administrative)
+p23: EBITDA
+p23: Tax
+p23: 2.4.2 GM and EBITDA Optimization Mechanisms
+p24: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 24
+p25: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 25
+p26: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 26
+p26: 2.5 Operational Efficiency Improvement (OEI)
+p26: 2.5.1 Mission Statement
+p26: 2.5.2 Project Purpose
+p26: A standardized approach has been adopted to define common concepts and a unified calculation
+p27: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 27
+p27: 2.5.3 OEI Toolkit
+p28: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 28
+p28: 3 WFM RESPONSIBILITIES
+p29: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 29
+p29: 3.1 Forecasting
+p29: 3.1.1 Introduction
+p29: Purpose
+p29: Responsibility
+p29: ● AHT
+p29: ● Leavers
+p29: 1. Regular forecast
+p29: 1. LONG-TERM
+p29: 2. GUIDANCE (INDICATIVE) +2-3 months Prepared to define the capacity planning
+p30: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 30
+p30: 3. LOCKED (BINDING) +1 month (usually) Official, contractual obligation to be
+p30: 4. INTERNALLY AGREED
+p30: 5. ADVISORY (NON-
+p30: Example
+p30: A. Client shares a locked forecast for March.
+p30: Month
+p30: Client Locked
+p30: Internally Agreed
+p30: Forecast (Offered
+p30: Actuals
+p30: (Offered
+p30: 9 13 202 9 784 74%
+p30: 10 11 690 10 053 86%
+p30: 11 25 545 16 331 64%
+p30: 12 27 235 23 425 86%
+p30: 1 13 367 12 030 90%
+p30: 2 11 595 // //
+p30: 3 12 285 to be defined
+p30: B. Historical trend shows that Client Locked Forecast Accuracy is always lower than 100% -
+p31: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 31
+p31: 2. Forecast for finance
+p31: 3.1.2 Process Description
+p31: CLIENT TELEPERFORMANCE
+p31: SITUATION: A B C A/B/C
+p31: STEP 1
+p31: STEP 2
+p31: STEP 3
+p31: Client
+p31: Situation A
+p32: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 32
+p32: Situation B
+p32: Situation C
+p32: 3.1.3 Creating an Internal Forecast
+p33: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 33
+p33: 1. Prepare raw historical data with the required granularity for the longest possible period
+p33: 2. Identify all the events with their start/end time, and quantified impact, that influenced the
+p33: 3. Normalize anomalies presented above to understand the regular, raw volume flow.
+p33: 4. Calculate in percentages the historical:
+p34: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 34
+p34: 5. Create a regular forecast for the period you are working on by using the previously calculated
+p34: 6. Identify all the events listed in point 2, occurring in the forecasting period with a clearly defined
+p34: 7. Create a forecast review meeting as described in section 4.3.1
+p34: AI/RPA | FORECAST GENERATION
+p35: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 35
+p35: 1. Identify and update regularly the weekly AHT learning curve based on Customer Expert s'
+p35: 2. Create a matrix to determine the distribution of FTEs across different AHT Groups based on the
+p35: Current
+p35: WEEK: 0 1 2 3 4
+p35: GROUP 1 [#FTE] 6 6 6 6 6
+p35: AHT [S]
+p35: (WEEK OF THE LEARNING CURVE)
+p35: 626
+p35: (W5)
+p35: 595
+p35: (W6)
+p35: 509
+p35: (W7)
+p35: 475
+p35: (W8)
+p35: 459
+p35: (W9)
+p35: GROUP 2 [#FTE] 4 4 4 4 4
+p35: AHT [S]
+p35: (WEEK OF THE LEARNING CURVE)
+p35: 450
+p35: (W12)
+p35: 450
+p35: (W13)
+p35: 450
+p35: (W14)
+p35: 450
+p35: (W15)
+p35: 450
+p35: (W16)
+p35: GROUP 3 FTE / NEW HIRES 0 2 2 2 2
+p35: AHT [S]
+p35: (WEEK OF THE LEARNING CURVE) 0 1200
+p35: (W1)
+p35: 1020
+p35: (W2)
+p35: 867
+p35: (W3)
+p35: 737
+p35: (W4)
+p35: TOTAL AHT FORECAST 556 648 575 532 502
+p35: 3. Validate the final forecast with all relevant stakeholders, identify all potential events happening
+p36: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 36
+p37: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 37
+p37: 1. Analyze historical data, and legal regulations (e.g. breaks). Identify all the planned actions and
+p37: 2. Understand and include the impact of new hires on the In-office shrinkage (e.g. more meetings,
+p37: 3. Validate the final forecast with all relevant stakeholders, and make necessary corrections.
+p37: 1. Analyze historical data, and identify seasonality trends (e.g. sickness, vacation).
+p37: 2. Create the forecast and validate it with all relevant stakeholders. Make necessary corrections.
+p37: 1. Understand legal regulations (e.g. vacation limits).
+p37: 2. Integrate vacation plans for the forecasting period. Analyze historical data and identify
+p37: 3. Create the forecast and validate it with all relevant stakeholders. Make necessary corrections.
+p38: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 38
+p38: AI/RPA | LEAVES PREDICTION
+p38: 1. Analyze voluntary leavers' historical data to identify trends and patterns. Remember that
+p38: 2. Consider critical leavers periods in the forecast: understand what the contract end dates are, and
+p38: 3. Collect information from operations about all the planned leaves, as well as any
+p38: 4. Create and validate with all relevant stakeholders the leavers forecast, and make necessary
+p38: 3.1.4 Tools
+p38: 1. Global WFM Tool – NICE IEX.
+p38: A manual describing the functionality can be found here:
+p38: 2. Excel: file supporting the breakdown of the monthly volume forecast into intervals can be found
+p38: 3. Excel: forecasting the AHT
+p38: 4. Global Leavers Prediction Tool to be created and shared
+p39: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 39
+p39: 3.2 Capacity Planning
+p39: 3.2.1 Introduction
+p39: Purpose
+p39: Responsibility
+p40: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 40
+p40: Past Current Locked Locked Locked Locked Open Open Open Open
+p41: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 41
+p41: Past Past Current Locked Locked Locked Locked Open Open Open
+p41: 3.2.2 Process Description
+p41: 1. Identify key stakeholders and decision -makers. Include individuals from HR, Recruitment,
+p41: 2. Understand critical items for Capacity Planning:
+p41: 3. Create a capacity planning file to correctly reflect the project structure including Sites, LOB view,
+p41: 1. Update the file with the most recent assumptions and forecasts.
+p41: 2. Provide initial recommendations based on the results of the initial analysis to the OM.
+p41: 3. Review initial results with the OM to understand the initial strategy.
+p41: 4. Conduct the capacity planning meeting with all the mandatory participants.
+p42: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 42
+p42: 5. Discuss recommendations with all the stakeholders in detail. Reach a consensus on the actions to
+p42: 6. Make necessary updates in the plan, based on the agreed strategy on the capacity planning call
+p42: 7. Share meeting minutes and recruitment tracker file with all the stakeholders.
+p42: 8. Optionally, schedule a follow-up meeting in case significant changes were made to the plan.
+p42: 3.2.3 Creating a Capacity Planning
+p42: 1. Building the requirement*, based on:
+p42: 2. Building the capacity, based on:
+p42: 3. Analyzing and optimizing the plan to achieve 100% requirement coverage rate weekly and
+p43: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 43
+p43: A step-by-step (A to G) requirement calculation starts with the internally agreed forecast (offered)
+p43: A. REQ INTERNAL AGREED FORECAST (OFFERED)
+p43: B. REQ VOLUME TO HANDLE
+p43: C. REQ TRANSACTION HOURS
+p43: D. REQ PRODUCTION HOURS
+p43: E. REQ PRESENT HOURS (EXCL. NHT)
+p43: F. REQ SCHEDULED HOURS NET
+p43: G. REQ SCHEDULED HOURS GROSS
+p44: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 44
+p44: Capacity Breakdown Formula
+p44: A. CAP SCHEDULED HOURS GROSS = Number of Gross FTE x Contractual hours per
+p44: B. CAP SCHEDULED HOURS NET
+p44: C. CAP PRESENT HOURS (EXCL. NHT)
+p44: D. CAP PRODUCTION HOURS
+p44: E. CAP TRANSACTION HOURS
+p44: F. CAP VOLUME TO HANDLE
+p44: G. CAP VOLUME (OFFERED)
+p44: 1. Headcount to FTE conversion
+p45: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 45
+p45: 2. Number of gross FTE calculation
+p45: 3. Location setup
+p45: Situation Description
+p45: A. Voluntary Contract
+p45: B. Involuntary Contract
+p45: C. End of the contract The end of the contract (incl. temporary, fixed-term employees)
+p45: D. Promotion Promotion of a Customer Expert to another role
+p45: E. Contractual hours change The Customer Expert's contractual hours change (in plus or in
+p45: F. Definitive transfer The Customer Expert is transferred from or to the project
+p45: G. Weekly transfer The Customer Expert is transferred from or to the project for
+p45: H. New hirings entering
+p46: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 46
+p46: A metric representing the capacity/requirement (CAP/REQ) ratio.
+p46: A. Req Internal Agreed Forecast
+p46: (Offered) G. Cap Volume (Offered)
+p46: B. Req Volume to Handle F. Cap Volume to Handle
+p46: C. Req Transaction Hours E. Cap Transaction Hours
+p46: D. Req Production Hours D. Cap Production Hours
+p46: E. Req Present Hours (Excl.
+p46: F. Req Scheduled Hours Net B. Cap Scheduled Hours Net
+p46: G. Req Scheduled Hours Gross A. Cap Scheduled Hours Gross
+p46: 1. Recruitment plan
+p47: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 47
+p47: • Project
+p47: AI/RPA | RECRUITMENT STRATEGY
+p48: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 48
+p48: 3.2.4 Tools
+p48: 1. Global WFM capacity planning tool – TPS.
+p48: 2. Recruitment tracker.
+p49: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 49
+p49: 3.3 Scheduling
+p49: 3.3.1 Introduction
+p49: Purpose
+p49: Responsibility
+p50: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 50
+p50: 1. Employee work availability
+p50: Examples:
+p50: 2. Employee work preference
+p50: AI/RPA | EMPLOYEES INFORMATION
+p51: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 51
+p51: 3. Scheduling rolling periods
+p51: 3.3.2 Scheduling Methods
+p52: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 52
+p52: 3.3.3 Building and Modifying Schedules
+p52: 1. Generating tentative schedules
+p52: ◦ …
+p52: ◦ …
+p53: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 53
+p53: AI/RPA | GENERATING SCHEDULES
+p53: AI/RPA | TRANSPORTATION
+p53: AI/RPA | SCHEDULES VS. LOGIN CONNECTION
+p54: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 54
+p54: 2. Modifying schedules
+p54: A continuous online process for modifying both published and locked schedules. Depending on
+p54: 3. Scheduling new hires and Supervisors
+p54: A. New hires' production schedules
+p54: AI/RPA | SCHEDULE REQUESTS
+p55: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 55
+p55: B. New hires’ training schedules
+p55: C. WFM Real-Time Analysts’ and Supervisors’ scheduling
+p56: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 56
+p56: 8-23 8-23 8-23 8-23 8-23 8-23 8-23
+p56: Schedule
+p56: WFM RTA WFM RTA POC
+p56: WFM RTA 1 8-17 8-17 8-17 8-17 8-17 WFM RTA 1 8-13 8-13 8-11 8-13 8-13
+p56: WFM RTA 2 11-20 11-20 11-20 8-17 8-17 WFM RTA 2 13-18 13-18 15-19 8-15 8-15
+p56: WFM RTA 3 14-23 14-23 14-23 14-23 14-23 WFM RTA 3 18-23 18-23 19-23 17-23 17-23
+p56: WFM RTA 4 8-17 8-17 8-17 14-23 14-23 WFM RTA 4 11-15 13-17 13-17 15-23 15-23
+p56: Sups.5 8-17 8-17 8-17 8-17 8-17 Sups.5
+p56: Sups.6 8-17 8-17 8-17 8-17 8-17 Sups.6 13-18 13-18
+p56: 4. Scheduling Metrics
+p56: A. Scheduling efficiency:
+p57: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 57
+p58: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 58
+p58: B. Scheduling over/under
+p58: 9:00 50 45 5 -10%
+p58: 10:00 70 63 7 -10%
+p58: 11:00 80 88 8 10%
+p58: 12:00 80 88 8 10%
+p58: 13:00 80 88 8 10%
+p58: 14:00 80 88 8 10%
+p58: 15:00 80 100 20 25%
+p58: 16:00 80 100 20 25%
+p58: 17:00 70 77 7 10%
+p58: 18:00 50 55 5 10%
+p58: Sum 720 792 84 12 11.7% -1.7%
+p58: C. Employees’ work availability/preferences fulfillment rate
+p58: D. Change requests and swaps requests approval rate
+p58: E. Weekly schedule changes rate
+p59: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 59
+p59: F. Average shift variance on consecutive days
+p59: 3.3.4 Tools
+p59: 1. NICE IEX: The preferred, standard global WFM Teleperformance scheduling tool.
+p59: A manual describing the functionality can be found here:
+p59: 2. NICE IEX: Supervisors scheduling
+p59: A manual describing the functionality can be found here:
+p59: 3. NICE IEX: Webstation
+p59: A manual describing the NIC IEX Webstation functionalities in regards to: schedule preferences,
+p60: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 60
+p60: 3.4 Real-time Management (RTM)
+p60: 3.4.1 Introduction
+p60: Purpose
+p60: Responsibility
+p61: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 61
+p61: 3.4.2 Real-time Management Process
+p61: A. RTM setup checklist
+p61: 1. Technical setup checklist:
+p61: 2. Real-time/near-time reports checklist:
+p61: 3. General setup checklist:
+p62: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 62
+p62: B. Communication scheme
+p63: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 63
+p63: AI/RPA | NOTIFICATIONS
+p64: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 64
+p64: C. RTM action matrix
+p64: Example
+p64: Group Threshold Action Communication
+p64: White
+p64: 1. Initiate voluntary time-off collection
+p64: 1. OM | check with the Client if more volumes can be
+p64: 2. Supervisors | request an increase of in-office shrinkage
+p64: Green 80%-85%
+p64: Amber
+p64: 2
+p64: 1. Monitor closely adherence
+p64: 2. Refuse additional in-office shrinkages
+p64: 3. Prioritize the channel with lower SL
+p64: 4. Dedicate multiskilled Customer Experts
+p64: 1. Supervisors | ask to finish quality activities, to help
+p64: 1. Prioritize the channel with lower SL
+p64: 2. Redistribute breaks and cancel quality
+p64: 3. Refuse in-office shrinkages
+p64: 1. Supervisors | ask to handle transactions, ask to collect
+p64: 2. OM | communicate to the Client
+p64: ● Service Level / Handling Rate
+p64: ● AHT / ACW
+p64: ● Absenteeism / Adherence
+p64: ● …
+p65: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 65
+p65: Cumulative
+p65: Postponing
+p65: Yes
+p65: Postponing
+p65: No
+p65: AI/RPA | PERFORMANCE ALERTS
+p65: AI/RPA | IN-OFFICE SHRINKAGE OPTIMIZATION
+p66: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 66
+p66: D. Outage management process
+p66: ● Outage Duration
+p66: AI/RPA | HOURS OPTIMIZATION
+p66: AI/RPA | OUT-OFFICE SHRINKAGE AUTOMATION
+p67: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 67
+p67: ● Hours / Minutes Lost
+p67: ● Outage Type
+p67: 3.4.3 Tools
+p67: 1. The ACD console specific to the project.
+p67: 2. NICE IEX RTM adherence presentation can be found here:
+p67: 3. Action matrix template
+p67: 4. Outage tracker template
+p67: AI/RPA | OUTAGE MANAGEMENT
+p68: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 68
+p68: 3.5 Routing (Queues & Skills)
+p68: 3.5.1 Introduction
+p68: A simple graph is outlined below to present the mechanism:
+p69: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 69
+p69: Purpose
+p69: Responsibility
+p69: ● Blended Customer Experts
+p69: ● Multi-Skilled Customer Expert
+p69: AI/RPA | SKILL MANAGEMENT
+p70: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 70
+p70: 3.5.2 Setting up a Routing Configuration
+p70: 1. Technical setup:
+p70: 2. Reports:
+p70: 3. General setup:
+p70: 3.5.3 Routing Strategies
+p71: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 71
+p72: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 72
+p72: 3.6 Vacation Planning
+p72: 3.6.1 Introduction
+p72: Purpose
+p72: Responsibility
+p72: Example:
+p72: 1. Existing team: quarterly rolling vacation available slots update for +3 quarters for example:
+p73: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 73
+p73: 2. Future new hires : q uarterly vacation plans forecast for new hires based on the vacation plan
+p73: 3.6.2 Vacation Planning Process
+p73: Preparation
+p73: 1. Understand how vacation days are accrued and be aware of any legal restrictions regarding
+p73: 2. Understand the costs and mechanisms of unused vacation.
+p73: 3. Calculate the available vacation slots per day based on the capacity plan.
+p73: 4. Identify critical business periods for which vacations are very limited due to the high season.
+p73: 5. Understand the prioritization strategy, and ensure Customer Experts are grouped into priority
+p73: Communication
+p73: 1. Notify employees about extremely demanding vacation periods such as Client high season, public
+p73: 1. Enable Customer Expert s to book their vacations from available slots with online, real -time
+p73: 2. Monitor the use of vacation days to ensure sufficient vacation slots are available for all Customer
+p73: Experts.
+p73: 3.6.3 Vacation Prioritization Models
+p74: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 74
+p74: 1. Local regulations
+p74: 2. Family situation (e.g. single mothers, single fathers, couples with children)
+p74: 3. Absenteeism
+p74: 4. …
+p74: 3.6.4 Tools
+p74: 1. NICE IEX built-in module Time-off Management is available and ready to be used globally, even
+p74: 2. A more complete Global Vacation Planning Tool is under development.
+p74: AI/RPA | VACATION REQUESTS VALIDATION TOOL
+p75: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 75
+p75: 3.7 Estimating the Optimized GM
+p75: 3.7.1 Introduction
+p75: Purpose
+p75: Responsibility
+p76: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 76
+p76: 3.7.2 Estimating the Optimized GM
+p76: 1. Consider the billing model of the project.
+p76: 2. Model the revenue and direct cost mechanisms and sources for the project by analysing the
+p76: 3. Model each WFM assumption’s impact on revenue and direct costs . The list of assumptions
+p76: 4. Calculate the estimation of the gross margin (GM).
+p76: 5. Compare GM along with all WFM assumptions at different stages (pricing, financial commitment,
+p77: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 77
+p77: 6. Communicate insights regarding the optimized GM to key decision -makers, ensuring alignment
+p77: Operations.
+p78: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 78
+p78: Price Per Transaction € 9.00
+p78: Situation 1 Situation 2 Deviation
+p78: € 155,581 € 160,262 +€ 4,681
+p79: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 79
+p79: 1. Pricing
+p79: 2. Forecasting (Financial commitment and financial re-forecast)
+p79: 3. Capacity planning
+p79: 4. Scheduling
+p79: 5. Real-time management
+p80: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 80
+p80: 4 WFM GOVERNANCE
+p81: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 81
+p81: 4.1 Reports & Analysis
+p81: 4.1.1 Capacity Planning Dashboard
+p81: A report supporting the capacity planning area. It supports the process by enabling the analysis of
+p82: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 82
+p82: 4.1.2 Short-term Plan
+p82: ● Metrics:
+p82: ● Stages:
+p83: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 83
+p84: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 84
+p84: 4.1.3 Schedules Convenience
+p84: A report designed to support the scheduling area by providing insights into employee convenience
+p84: ● Metrics:
+p84: 4.1.4 RTM Plan vs. Actual
+p84: A dashboard supporting the RTM area, enabling the team to analy ze the day and explain results per
+p85: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 85
+p86: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 86
+p87: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 87
+p87: 4.1.5 WFM Gaps Monitoring
+p87: A high-level executive dashboard for analysing discrepancies in assumptions across different project
+p87: ● Metrics:
+p88: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 88
+p89: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 89
+p89: 4.1.6 Adherence Dashboard
+p89: ● Specifications:
+p89: A global report will be proposed at a later stage.
+p90: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 90
+p90: 4.2 WFM Team Structure Setup
+p90: 4.2.1 WFM Team Organization
+p90: ● Organizational Scope:
+p90: Job Profile Name
+p91: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 91
+p91: ● Operational Considerations:
+p91: Example:
+p91: 4.2.2 WFM Team Sizing
+p92: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 92
+p92: 22.0%
+p93: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 93
+p93: 4.2.3 WFM Team Skills & Competencies
+p93: Area Pre-Requisite Trained
+p93: 4.2.4 Game Plan and RACI
+p93: ● Frequency
+p93: ● Deadline
+p94: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 94
+p94: RACI
+p94: ● Responsible
+p94: ● Accountable
+p94: ● Consulted
+p94: ● Informed
+p94: BEST WFM_4.2.4 RACI
+p94: 4.2.5 WFM Team Learning Plan
+p95: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 95
+p95: 4.3 Meetings Cadence and Communication
+p95: 4.3.1 Volume/hours Forecast Review
+p95: A strategic, high-level meeting on volume or hourly forecast analysis , that is held whenever a new
+p95: Cadence:
+p96: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 96
+p96: ● Account Manager
+p96: 4.3.2 Capacity Planning Review
+p96: A strategic, cross-functional meeting focused on the requirement coverage rate analysis where the
+p96: Cadence:
+p97: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 97
+p97: ● Account Manager/Financial Controller
+p97: 4.3.3 Schedules Review
+p97: Cadence:
+p97: ● Weekly.
+p98: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 98
+p98: 4.3.4 RTM Routine
+p98: Cadence:
+p99: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 99
+p99: 4.4 Governance Diagram
+p99: ● Cadence: Monthly.
+p99: ● Cadence: Weekly.
+p100: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 100
+p101: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 101
+p101: 5 AUDIT
+p102: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 102
+p102: 5.1 Introduction
+p102: 5.2 BEST WFM Audit Grid
+p103: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 103
+p104: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 104
+p105: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 105
+p105: 5.3 BEST WFM Audit KPIs
+p106: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 106
+p106: 6 NEXT VERSIONS HIGHLIGHTS
+p107: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 107
+p108: Version 24.0.0 15/11/2024 Teleperformance Internal Use Only 108

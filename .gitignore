@@ -1,0 +1,31 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Temporary / Session data
+*_cookies.txt
+*.cookie
+
+# SQLite runtime artifacts
+*.sqlite3-shm
+*.sqlite3-wal
+
+# Local scratch backups
+*.bak*
+scratch/*.bak*
+
+# Environment and IDE
+.venv/
+env/
+venv/
+.env
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Log in to WFM Knowledge Bank & Question Platform">
+  <title>Login · WFM Knowledge Bank</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <style>
+    .login-container {
+      max-width: 440px;
+      margin: 60px auto;
+      padding: 32px;
+      background: var(--surface-card, #1e293b);
+      border: 1px solid var(--border-color, #334155);
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+    .login-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .login-header .brand-mark {
+      margin: 0 auto 12px;
+    }
+    .login-form .form-group {
+      margin-bottom: 20px;
+    }
+    .login-form label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #94a3b8;
+    }
+    .login-form input {
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--surface-input, #0f172a);
+      border: 1px solid var(--border-color, #334155);
+      border-radius: 8px;
+      color: #f8fafc;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    .login-form input:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      background: #4f46e5;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .login-btn:hover {
+      background: #4338ca;
+    }
+    .login-feedback {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .login-feedback.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+    .login-feedback.success {
+      display: block;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+    .demo-accounts {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color, #334155);
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+    .demo-accounts table {
+      width: 100%;
+      margin-top: 8px;
+      border-collapse: collapse;
+    }
+    .demo-accounts td {
+      padding: 4px 0;
+    }
+    .demo-badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: #334155;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">W</div>
+    <div>
+      <p class="eyebrow">WFM Knowledge Bank</p>
+      <h1>Authentication</h1>
+    </div>
+    <a class="quiet-button" href="/">Ask WFM</a>
+    <a class="quiet-button" href="/quiz">Quiz</a>
+  </header>
+
+  <main>
+    <div class="login-container">
+      <div class="login-header">
+        <div class="brand-mark" aria-hidden="true">W</div>
+        <h2>Sign In</h2>
+        <p class="muted">Access the WFM Knowledge Platform</p>
+      </div>
+
+      <form id="login-form" class="login-form">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" required autocomplete="username" autofocus placeholder="Enter your username">
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="Enter your password">
+        </div>
+
+        <button type="submit" id="submit-btn" class="login-btn">Sign In</button>
+
+        <div id="feedback" class="login-feedback" role="alert"></div>
+      </form>
+
+      <div class="demo-accounts">
+        <strong>Administrator Access:</strong>
+        <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 4px;">Initial administrator credentials are configured securely via the <code>WFM_ADMIN_INITIAL_PASSWORD</code> environment variable.</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('login-form');
+      const feedback = document.getElementById('feedback');
+      const submitBtn = document.getElementById('submit-btn');
+
+      // If already logged in, redirect to home
+      fetch('/api/auth/me')
+        .then(res => res.json())
+        .then(data => {
+          if (data.authenticated) {
+            window.location.href = '/';
+          }
+        })
+        .catch(() => {});
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        feedback.className = 'login-feedback';
+        feedback.style.display = 'none';
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Signing in…';
+
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value;
+
+        try {
+          const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+          });
+
+          const body = await res.json().catch(() => ({}));
+
+          if (!res.ok) {
+            feedback.textContent = body.message || body.error || 'Authentication failed.';
+            feedback.className = 'login-feedback error';
+            feedback.style.display = 'block';
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Sign In';
+            return;
+          }
+
+          feedback.textContent = 'Signed in successfully. Redirecting…';
+          feedback.className = 'login-feedback success';
+          feedback.style.display = 'block';
+
+          setTimeout(() => {
+            const redirectUrl = new URLSearchParams(window.location.search).get('next') || '/';
+            window.location.href = redirectUrl;
+          }, 400);
+
+        } catch (err) {
+          feedback.textContent = 'Network or server error during login: ' + err.message;
+          feedback.className = 'login-feedback error';
+          feedback.style.display = 'block';
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Sign In';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,2757 @@
+# WFM Ingestion Report
+
+- Run ID: `ingestion_run_3bcc0e14bc91b9ed0a15dd5bfb784e03`
+- Pipeline: `wfm-ingestion-1.0`
+- Deterministic: `True`
+- Status: **REVIEW_REQUIRED**
+
+## Summary
+
+- source_count: `74`
+- source_types: `{"CSV": 2, "MARKDOWN": 66, "XLSX": 6}`
+- sheet_count: `68`
+- visible_sheet_count: `54`
+- hidden_sheet_count: `14`
+- table_count: `123`
+- formula_count: `526517`
+- candidate_count: `32415`
+- knowledge_record_count: `30085`
+- duplicate_count: `1282`
+- conflict_count: `636`
+- parser_error_count: `0`
+- quality_flag_count: `40968`
+- unsupported_source_like_count: `1`
+
+## Supported sources
+
+### 202508 FedEx Capacity Plan - Locked CAP 1.xlsx
+
+- Path: `/home/wiz/Desktop/ss/202508 FedEx Capacity Plan - Locked CAP 1.xlsx`
+- Type: `XLSX`; status: `QUARANTINED`
+- Revision: `d0e07cd4096d9766067d654196496a7a6577de332ba6fe47081869c0aace2a66`; extraction: `PARTIAL`
+- Stats: `{"candidate_count": 394, "defined_name_count": 0, "formula_count": 10323, "formula_group_count": 99, "hidden_sheet_count": 0, "nonempty_cell_count": 12354, "row_count": 322, "sheet_count": 4, "table_count": 0, "visible_sheet_count": 4}`
+- Sheets:
+  - `FedEx Shipper ALX` (visible, WFM_MODEL): 3897 non-empty cells, 3238 formulas
+  - `FedEx GPRT ALX` (visible, WFM_MODEL): 3872 non-empty cells, 3235 formulas
+  - `FedEx Digital ALX` (visible, WFM_MODEL): 3869 non-empty cells, 3235 formulas
+  - `FTE Distributor` (visible, WFM_MODEL): 716 non-empty cells, 615 formulas
+- Quality flags:
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #VALUE!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #VALUE!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #VALUE!
+
+### CAP Booking TTT.xlsx
+
+- Path: `/home/wiz/Desktop/ss/CAP Booking TTT.xlsx`
+- Type: `XLSX`; status: `QUARANTINED`
+- Revision: `4ece51684a13126b8f13e901182448ad9eaf674f75f3b4816d367877fbc64466`; extraction: `PARTIAL`
+- Stats: `{"candidate_count": 27096, "defined_name_count": 9, "formula_count": 493497, "formula_group_count": 983, "hidden_sheet_count": 14, "nonempty_cell_count": 1135060, "row_count": 46918, "sheet_count": 37, "table_count": 10, "visible_sheet_count": 23}`
+- Sheets:
+  - `Summary Old` (hidden, RESTRICTED_HIDDEN): 817 non-empty cells, 605 formulas
+  - `OpsDashSheet RU` (hidden, RESTRICTED_HIDDEN): 506 non-empty cells, 475 formulas
+  - `Query1` (hidden, RESTRICTED_HIDDEN): 147520 non-empty cells, 0 formulas
+  - `Global cap plan` (hidden, RESTRICTED_HIDDEN): 141345 non-empty cells, 31408 formulas
+  - `NH Original Commitment` (hidden, RESTRICTED_HIDDEN): 652 non-empty cells, 25 formulas
+  - `PEGA CSP Trainings_1-DAY` (hidden, RESTRICTED_HIDDEN): 1671 non-empty cells, 1342 formulas
+  - `PEGA Senior CS Trainings_7-DAYs` (hidden, RESTRICTED_HIDDEN): 1661 non-empty cells, 1342 formulas
+  - `PEGA Senior AS Trainings_1-DAY` (hidden, RESTRICTED_HIDDEN): 1661 non-empty cells, 1342 formulas
+  - `PEGA CSG Trainings` (hidden, RESTRICTED_HIDDEN): 1602 non-empty cells, 1112 formulas
+  - `PEGA CSG Trainings_7-DAYS` (hidden, RESTRICTED_HIDDEN): 1572 non-empty cells, 1112 formulas
+  - `CSG Trainings` (visible, TRAINING_MODEL): 5494 non-empty cells, 3832 formulas
+  - `CSP Trainings` (visible, TRAINING_MODEL): 3298 non-empty cells, 2103 formulas
+  - `Changelog` (visible, RAW_OR_ADMIN): 68 non-empty cells, 0 formulas
+  - `Monthly` (hidden, RESTRICTED_HIDDEN): 100 non-empty cells, 60 formulas
+  - `Aspect scheduled hours` (hidden, RESTRICTED_HIDDEN): 0 non-empty cells, 0 formulas
+  - `Assumptions` (visible, WFM_MODEL): 367 non-empty cells, 140 formulas
+  - `Gap` (visible, WORKBOOK_SHEET): 138074 non-empty cells, 75450 formulas
+  - `Summary` (visible, WORKBOOK_SHEET): 23686 non-empty cells, 22271 formulas
+  - `Requirement TBS3_DE_CS` (visible, WFM_MODEL): 35296 non-empty cells, 13377 formulas
+  - `Staffing TBS3_DE_CS` (visible, WFM_MODEL): 29807 non-empty cells, 13373 formulas
+  - `Requirement TBS3_RU_CS` (visible, WFM_MODEL): 35707 non-empty cells, 13586 formulas
+  - `Staffing TBS3_RU_CS` (visible, WFM_MODEL): 28647 non-empty cells, 12902 formulas
+  - `Requirement TBS3_RU_AS` (visible, WFM_MODEL): 30922 non-empty cells, 13558 formulas
+  - `Staffing TBS3_RU_AS` (visible, WFM_MODEL): 24896 non-empty cells, 12648 formulas
+  - `Requirement TBS3_TR` (visible, WFM_MODEL): 35596 non-empty cells, 13589 formulas
+  - `Staffing TBS3_TR` (visible, WFM_MODEL): 28258 non-empty cells, 12623 formulas
+  - `Requirement TBS3_TR_AS` (visible, WFM_MODEL): 32215 non-empty cells, 13672 formulas
+  - `Staffing TBS3_TR_AS` (visible, WFM_MODEL): 24010 non-empty cells, 12337 formulas
+  - `Requirement TBS3_KYPTR_AS` (visible, WFM_MODEL): 32126 non-empty cells, 13671 formulas
+  - `Staffing TBS3_KYPTR_AS` (visible, WFM_MODEL): 23264 non-empty cells, 12275 formulas
+  - `PBI` (visible, RAW_OR_ADMIN): 181167 non-empty cells, 173977 formulas
+  - `OpsDashSheet` (visible, DEFINITION_SET): 9676 non-empty cells, 8724 formulas
+  - `Definitions` (visible, DEFINITION_SET): 582 non-empty cells, 0 formulas
+  - `EPS Financial Export ` (visible, RAW_OR_ADMIN): 31287 non-empty cells, 9885 formulas
+  - `EPS2024` (visible, RAW_OR_ADMIN): 8323 non-empty cells, 681 formulas
+  - `Historical Data` (hidden, RESTRICTED_HIDDEN): 73184 non-empty cells, 0 formulas
+  - `Reference` (hidden, RESTRICTED_HIDDEN): 3 non-empty cells, 0 formulas
+- Tables extracted: 10
+- Quality flags:
+  - `WARNING` PARSER_WARNING: Data Validation extension is not supported and will be removed
+  - `WARNING` PARSER_WARNING: Slicer List extension is not supported and will be removed
+  - `WARNING` PARSER_WARNING: Data Validation extension is not supported and will be removed
+  - `WARNING` PARSER_WARNING: Slicer List extension is not supported and will be removed
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #REF!
+
+### Definations Sheet BCOM WFM.xlsx
+
+- Path: `/home/wiz/Desktop/ss/Definations Sheet BCOM WFM.xlsx`
+- Type: `XLSX`; status: `ACTIVE`
+- Revision: `d632ef078b63d1d6d9fcf6191f9173e4a1c4092e8ae0c88f55e349c8364a2ea2`; extraction: `EXTRACTED`
+- Stats: `{"candidate_count": 187, "defined_name_count": 5, "formula_count": 0, "formula_group_count": 0, "hidden_sheet_count": 0, "nonempty_cell_count": 582, "row_count": 196, "sheet_count": 1, "table_count": 0, "visible_sheet_count": 1}`
+- Sheets:
+  - `Definitions` (visible, DEFINITION_SET): 582 non-empty cells, 0 formulas
+
+### FedEx Initial Staff Plan 2.0.xlsx
+
+- Path: `/home/wiz/Desktop/ss/FedEx Initial Staff Plan 2.0.xlsx`
+- Type: `XLSX`; status: `ACTIVE`
+- Revision: `39c9b237205bf11cf4d3ec988f4561e7d972c13f808895ab0a24eb8540b98362`; extraction: `EXTRACTED`
+- Stats: `{"candidate_count": 442, "defined_name_count": 0, "formula_count": 6187, "formula_group_count": 76, "hidden_sheet_count": 0, "nonempty_cell_count": 7738, "row_count": 374, "sheet_count": 11, "table_count": 0, "visible_sheet_count": 11}`
+- Sheets:
+  - `Amin` (visible, WORKBOOK_SHEET): 7 non-empty cells, 0 formulas
+  - `Assumptions` (visible, RAW_OR_ADMIN): 563 non-empty cells, 243 formulas
+  - `Analysis Draft` (visible, WFM_MODEL): 916 non-empty cells, 508 formulas
+  - `Monday` (visible, WORKBOOK_SHEET): 816 non-empty cells, 711 formulas
+  - `Tuesday` (visible, WORKBOOK_SHEET): 816 non-empty cells, 711 formulas
+  - `Wednesday` (visible, WORKBOOK_SHEET): 816 non-empty cells, 711 formulas
+  - `Thursday` (visible, WORKBOOK_SHEET): 816 non-empty cells, 711 formulas
+  - `Friday` (visible, WORKBOOK_SHEET): 816 non-empty cells, 711 formulas
+  - `Saturday` (visible, WORKBOOK_SHEET): 815 non-empty cells, 711 formulas
+  - `Sunday` (visible, WORKBOOK_SHEET): 813 non-empty cells, 711 formulas
+  - `Schedule` (visible, WFM_MODEL): 544 non-empty cells, 459 formulas
+
+### 202508 FedEx Capacity Plan - Locked CAP 1.xlsx
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/202508 FedEx Capacity Plan - Locked CAP 1.xlsx`
+- Type: `XLSX`; status: `QUARANTINED`
+- Revision: `d0e07cd4096d9766067d654196496a7a6577de332ba6fe47081869c0aace2a66`; extraction: `PARTIAL`
+- Stats: `{"candidate_count": 394, "defined_name_count": 0, "formula_count": 10323, "formula_group_count": 99, "hidden_sheet_count": 0, "nonempty_cell_count": 12354, "row_count": 322, "sheet_count": 4, "table_count": 0, "visible_sheet_count": 4}`
+- Sheets:
+  - `FedEx Shipper ALX` (visible, WFM_MODEL): 3897 non-empty cells, 3238 formulas
+  - `FedEx GPRT ALX` (visible, WFM_MODEL): 3872 non-empty cells, 3235 formulas
+  - `FedEx Digital ALX` (visible, WFM_MODEL): 3869 non-empty cells, 3235 formulas
+  - `FTE Distributor` (visible, WFM_MODEL): 716 non-empty cells, 615 formulas
+- Quality flags:
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #VALUE!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #VALUE!
+  - `BLOCKING` CACHED_FORMULA_ERROR: Cached formula value is #VALUE!
+
+### A1 — Verify Staff Plan is data-linked (not mock lo e20b93ff61184b409dde05147ff71b60.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/A1 — Verify Staff Plan is data-linked (not mock lo e20b93ff61184b409dde05147ff71b60.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `6f79c444f489de98b0380e97e2ea2c118f34f19f078855a124c4283c7d9c81d2`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 278, "heading_count": 1, "injection_match_count": 0, "line_count": 8, "table_count": 0}`
+- Headings extracted: 1
+
+### A10 — Refactor shrinkage to two factors across the d893b90d56ca47d69fbe5657bbb78059.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/A10 — Refactor shrinkage to two factors across the d893b90d56ca47d69fbe5657bbb78059.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `19d07b3008338144be1053f9504e003aa98cb1141d456e5ea95264cd7308408e`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 323, "heading_count": 1, "injection_match_count": 0, "line_count": 8, "table_count": 0}`
+- Headings extracted: 1
+
+### A2 — Wire support-roles constraints distributor in dcb2a250e8424e13af31de00987c5ffa.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/A2 — Wire support-roles constraints distributor in dcb2a250e8424e13af31de00987c5ffa.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `12bd7947a9afbb3a6f6615d7e4348395dca7b6bec075bdabb1d2edbeca577e8a`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 253, "heading_count": 1, "injection_match_count": 0, "line_count": 8, "table_count": 0}`
+- Headings extracted: 1
+
+### A3 — Hiring phase must use hiring-ramp (effective  8183d6f30192434e907c5d76de99d688.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/A3 — Hiring phase must use hiring-ramp (effective  8183d6f30192434e907c5d76de99d688.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `fcae28b2c86cd331796adee7ebb2f69f4865427ad5b89cd57fa8a9b7b98c6e35`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 243, "heading_count": 1, "injection_match_count": 0, "line_count": 8, "table_count": 0}`
+- Headings extracted: 1
+
+### A4 — Overrides survive recompute + visible in UI 1ba9d061ebee4213a5e107675e5b7174.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/A4 — Overrides survive recompute + visible in UI 1ba9d061ebee4213a5e107675e5b7174.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `6551914e08135fee5c69d4b786ccf7aea71ec353a2cd6f4e43825e8cab07abf1`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 224, "heading_count": 1, "injection_match_count": 0, "line_count": 8, "table_count": 0}`
+- Headings extracted: 1
+
+### A5 — Recompute on forecast edits across all depend b04deb7f84904a0d8a8fd291cb0f0a21.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/A5 — Recompute on forecast edits across all depend b04deb7f84904a0d8a8fd291cb0f0a21.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `1318686fa49dc438d5e97803a7613b8341f9e98b658a8dca3c321b1d11d2c5e9`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 228, "heading_count": 1, "injection_match_count": 0, "line_count": 8, "table_count": 0}`
+- Headings extracted: 1
+
+### A6 — Golden-plan validation harness (Adam + FedEx) 7b9730cda057482fadfe9dd357d0a523.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/A6 — Golden-plan validation harness (Adam + FedEx) 7b9730cda057482fadfe9dd357d0a523.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `2791f41397d5f29ab7e2dacec064afd817ff4da740238ba158a96df9adff1f72`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 224, "heading_count": 1, "injection_match_count": 0, "line_count": 8, "table_count": 0}`
+- Headings extracted: 1
+
+### A7 — Resolve maxOccupancy unit mismatch end-to-end a2507531400048398f2c9d6f745f2df9.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/A7 — Resolve maxOccupancy unit mismatch end-to-end a2507531400048398f2c9d6f745f2df9.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `d82c02987f9014523ccddb5d6a38bf7cb2285bf7d1a4e28064ec12066d9dcaad`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 209, "heading_count": 1, "injection_match_count": 0, "line_count": 8, "table_count": 0}`
+- Headings extracted: 1
+
+### A8 — Make rate limiting + recompute Vercel-safe 3551fd71f6814667a77de4ee0943c22e.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/A8 — Make rate limiting + recompute Vercel-safe 3551fd71f6814667a77de4ee0943c22e.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `f9ae08e56904cdf7efdabd5227a261a76a3778e73590dda9d18b571540a323fc`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 220, "heading_count": 1, "injection_match_count": 0, "line_count": 8, "table_count": 0}`
+- Headings extracted: 1
+
+### A9 — New-user onboarding seeds the whole pipeline dd73de34e6ec4b9e8296b5455b0fb863.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/A9 — New-user onboarding seeds the whole pipeline dd73de34e6ec4b9e8296b5455b0fb863.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `44fcbd3eed94e86452d851582275252f308fa624e8b6e9b9e15641572d2a40f2`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 227, "heading_count": 1, "injection_match_count": 0, "line_count": 8, "table_count": 0}`
+- Headings extracted: 1
+
+### AI insights (NVIDIA GPT-OSS-120B) + fallback 1c9c574f106d409e94befaef2f3094a0.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/AI insights (NVIDIA GPT-OSS-120B) + fallback 1c9c574f106d409e94befaef2f3094a0.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `0b2e854706ef3765239bfafc6b56453964388e665978d478459a176b6d2e43ed`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 197, "heading_count": 1, "injection_match_count": 0, "line_count": 7, "table_count": 0}`
+- Headings extracted: 1
+
+### AI insights for forecast & capacity engines (Promp 0bdb0b27a66a4aea9367574141d2f3cb.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/AI insights for forecast & capacity engines (Promp 0bdb0b27a66a4aea9367574141d2f3cb.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `92ef683650e0ac0030f4b32140d47a6b0a05bc7bb759e83900d37674f00ac1b7`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 200, "heading_count": 1, "injection_match_count": 0, "line_count": 7, "table_count": 0}`
+- Headings extracted: 1
+
+### Add user_id filtering to copilot DB queries 7b3ee3e94fc74db8b44ff8adcf18faa7.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Add user_id filtering to copilot DB queries 7b3ee3e94fc74db8b44ff8adcf18faa7.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `b8a0e6e367c6a81b991cc7b5ba2c6fa486213c01a7ce68728a7bf96aeff0331d`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 204, "heading_count": 1, "injection_match_count": 0, "line_count": 7, "table_count": 0}`
+- Headings extracted: 1
+
+### Align copilot page types with shared @ types a0a5b599bcf54928a52acba48e4e49ca.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Align copilot page types with shared @ types a0a5b599bcf54928a52acba48e4e49ca.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `4d461451f209ab903a2b2c570a6ec9b39c46272b216b5ddc4bf0c17cf21b5a0c`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 184, "heading_count": 1, "injection_match_count": 0, "line_count": 7, "table_count": 0}`
+- Headings extracted: 1
+
+### B1 — Shift roster generator ef7130ce93f24fdf8f6743e1f59ac2a1.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/B1 — Shift roster generator ef7130ce93f24fdf8f6743e1f59ac2a1.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `b8a44d126f41970bf86ddfa89701726f8d0c41db6627da60f91306c95a2b956d`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 216, "heading_count": 1, "injection_match_count": 0, "line_count": 8, "table_count": 0}`
+- Headings extracted: 1
+
+### B2 — Excel round-trip (import + export) 5ac9f177bb2441178a5abbefd4602a31.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/B2 — Excel round-trip (import + export) 5ac9f177bb2441178a5abbefd4602a31.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `3f5fb3c0a4d90e67eb707c1a8a7450c3d53628c82a5bed46b4f307eac945b002`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 229, "heading_count": 1, "injection_match_count": 0, "line_count": 8, "table_count": 0}`
+- Headings extracted: 1
+
+### B3 — Multi-channel staffing (Erlang A + chat + bac d04ac8fda9a2455a98299b367719a9ac.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/B3 — Multi-channel staffing (Erlang A + chat + bac d04ac8fda9a2455a98299b367719a9ac.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `139ff7dc7abae67968b9e59dbf57be4d0f29b17290dc7de951f1ee09f7a02883`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 247, "heading_count": 1, "injection_match_count": 0, "line_count": 8, "table_count": 0}`
+- Headings extracted: 1
+
+### B4 — Intraday RTA module 16f388789cd84eed976a8ea4d26636ce.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/B4 — Intraday RTA module 16f388789cd84eed976a8ea4d26636ce.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `661268d331f96bc02156a51ad7d3881b3d3eb06932021a458ec02dfb4feb2f04`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 210, "heading_count": 1, "injection_match_count": 0, "line_count": 8, "table_count": 0}`
+- Headings extracted: 1
+
+### B5 — Projected-vs-actual variance alerting 6c6e4c1d745541f0bd9772a132700b4b.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/B5 — Projected-vs-actual variance alerting 6c6e4c1d745541f0bd9772a132700b4b.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `07276c4006ae7ac7a79603951957223b6a262902f812a7243198c12db172d2b2`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 203, "heading_count": 1, "injection_match_count": 0, "line_count": 8, "table_count": 0}`
+- Headings extracted: 1
+
+### B6 — Plan versioning, lock & approval workflow cf806020205b45ab814cb106e12cf367.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/B6 — Plan versioning, lock & approval workflow cf806020205b45ab814cb106e12cf367.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `7da655fc3a5212fac8af19a3945681cd8aed3b1a64488c524ad1743b92c5c362`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 222, "heading_count": 1, "injection_match_count": 0, "line_count": 8, "table_count": 0}`
+- Headings extracted: 1
+
+### B7 — Forecasting upgrades (holidays, multi-seasona 72b4666c4bd3484d99078bd1129fcf09.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/B7 — Forecasting upgrades (holidays, multi-seasona 72b4666c4bd3484d99078bd1129fcf09.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `d8f1c434a949473e38437f48d10096464fb433da44264f602aaa51016f9f8ddf`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 251, "heading_count": 1, "injection_match_count": 0, "line_count": 8, "table_count": 0}`
+- Headings extracted: 1
+
+### Benchmarking engine (percentiles, radar, peer subm cf5454cc9f244e6ab3160c729ccab760.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Benchmarking engine (percentiles, radar, peer subm cf5454cc9f244e6ab3160c729ccab760.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `2f5d289c8b57ea262f7920ed7b0923c81741761335286e567a77aec7ce8c73b7`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 201, "heading_count": 1, "injection_match_count": 0, "line_count": 7, "table_count": 0}`
+- Headings extracted: 1
+
+### Budget Capacity Planner module b609f1449c0f4dbcb74a600df1fa384e.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Budget Capacity Planner module b609f1449c0f4dbcb74a600df1fa384e.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `6ed488f6e16c76543a5a1f7402d7244c0292a1ffd0a6cd0e30795e52bb56db34`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 168, "heading_count": 1, "injection_match_count": 0, "line_count": 7, "table_count": 0}`
+- Headings extracted: 1
+
+### Build Roadmap 4cd7b5b138bb42ac86cd35173dfdc4de.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Build Roadmap 4cd7b5b138bb42ac86cd35173dfdc4de.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `65bae865a3ece7a5be5bd85a4cf8600f9d480e8ee68ff7984f17e5563733c047`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 29, "candidate_count": 29, "character_count": 3351, "heading_count": 6, "injection_match_count": 0, "line_count": 96, "table_count": 1}`
+- Headings extracted: 6
+- Tables extracted: 1
+
+### CSV upload paste → store interval data 4c164eb338e445998687b2699a6acee4.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/CSV upload paste → store interval data 4c164eb338e445998687b2699a6acee4.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `a3755a85a30d8a3707f2b0b0fc08e8b9eec802d8c799323794bd4c1d2c61bffd`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 177, "heading_count": 1, "injection_match_count": 0, "line_count": 8, "table_count": 0}`
+- Headings extracted: 1
+
+### Capacity plan output (required vs planned) b1b135d6c22e40c69565a2d579409290.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Capacity plan output (required vs planned) b1b135d6c22e40c69565a2d579409290.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `ca7d022f69cfec23518c82b2f2770433f0fc22b258055cf9fbcd71ede8079709`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 166, "heading_count": 1, "injection_match_count": 0, "line_count": 8, "table_count": 0}`
+- Headings extracted: 1
+
+### Erlang C module + unit tests 71d79ddeb6a344daafa473110ef3cf85.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Erlang C module + unit tests 71d79ddeb6a344daafa473110ef3cf85.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `17e15244e1337fe9be4b19cb2dc84110a7977e1c21d90718c454880f69007491`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 177, "heading_count": 1, "injection_match_count": 0, "line_count": 8, "table_count": 0}`
+- Headings extracted: 1
+
+### Erlang C numerical stability + 219x perf optimizat 75096389ad8e4cdd8809027ab672f8ef.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Erlang C numerical stability + 219x perf optimizat 75096389ad8e4cdd8809027ab672f8ef.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `13c7d75ee87ef75f3a890589592e2ead9eee5fd8b5524a7d3d1919f934b2671d`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 200, "heading_count": 1, "injection_match_count": 0, "line_count": 7, "table_count": 0}`
+- Headings extracted: 1
+
+### Executive Dashboard module 58c7f56458b4407db1b2a978968e7de8.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Executive Dashboard module 58c7f56458b4407db1b2a978968e7de8.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `cd6283140a7b8103361a53a8893f501a208e76ef917ab0cb170995172cd21745`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 183, "heading_count": 1, "injection_match_count": 0, "line_count": 7, "table_count": 0}`
+- Headings extracted: 1
+
+### Feature & Task Tracker 1f2b08ceb5b94a12995631ce77221ecf.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Feature & Task Tracker 1f2b08ceb5b94a12995631ce77221ecf.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `24512c9fa3ce3a215c254001bc7db690335821d8b5d8290250f60991fe406a2b`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 4, "candidate_count": 4, "character_count": 298, "heading_count": 1, "injection_match_count": 0, "line_count": 10, "table_count": 0}`
+- Headings extracted: 1
+
+### Feature & Task Tracker d0a14d5f691544e59c080e6856014093.csv
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Feature & Task Tracker d0a14d5f691544e59c080e6856014093.csv`
+- Type: `CSV`; status: `ACTIVE`
+- Revision: `4ac57f87a9570155f8b1e4c066751448f2a41422ba5a70eec677aa56c177731d`; extraction: `EXTRACTED`
+- Stats: `{"candidate_count": 30, "column_count": 7, "row_count": 47, "table_count": 1}`
+- Headings extracted: 1
+- Tables extracted: 1
+
+### Feature & Task Tracker d0a14d5f691544e59c080e6856014093_all.csv
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Feature & Task Tracker d0a14d5f691544e59c080e6856014093_all.csv`
+- Type: `CSV`; status: `ACTIVE`
+- Revision: `bbd143a904a9f7243efa009ca5301532b260c5dafe8cc3992e78773e2b14fd18`; extraction: `EXTRACTED`
+- Stats: `{"candidate_count": 30, "column_count": 7, "row_count": 47, "table_count": 1}`
+- Headings extracted: 1
+- Tables extracted: 1
+
+### FedEx Initial Staff Plan 2.0.xlsx
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/FedEx Initial Staff Plan 2.0.xlsx`
+- Type: `XLSX`; status: `ACTIVE`
+- Revision: `39c9b237205bf11cf4d3ec988f4561e7d972c13f808895ab0a24eb8540b98362`; extraction: `EXTRACTED`
+- Stats: `{"candidate_count": 442, "defined_name_count": 0, "formula_count": 6187, "formula_group_count": 76, "hidden_sheet_count": 0, "nonempty_cell_count": 7738, "row_count": 374, "sheet_count": 11, "table_count": 0, "visible_sheet_count": 11}`
+- Sheets:
+  - `Amin` (visible, WORKBOOK_SHEET): 7 non-empty cells, 0 formulas
+  - `Assumptions` (visible, RAW_OR_ADMIN): 563 non-empty cells, 243 formulas
+  - `Analysis Draft` (visible, WFM_MODEL): 916 non-empty cells, 508 formulas
+  - `Monday` (visible, WORKBOOK_SHEET): 816 non-empty cells, 711 formulas
+  - `Tuesday` (visible, WORKBOOK_SHEET): 816 non-empty cells, 711 formulas
+  - `Wednesday` (visible, WORKBOOK_SHEET): 816 non-empty cells, 711 formulas
+  - `Thursday` (visible, WORKBOOK_SHEET): 816 non-empty cells, 711 formulas
+  - `Friday` (visible, WORKBOOK_SHEET): 816 non-empty cells, 711 formulas
+  - `Saturday` (visible, WORKBOOK_SHEET): 815 non-empty cells, 711 formulas
+  - `Sunday` (visible, WORKBOOK_SHEET): 813 non-empty cells, 711 formulas
+  - `Schedule` (visible, WFM_MODEL): 544 non-empty cells, 459 formulas
+
+### Flagship Differentiators — Beyond Verint 12b13655caa0416da8e5f7a633a6412a.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Flagship Differentiators — Beyond Verint 12b13655caa0416da8e5f7a633a6412a.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `a5ae3a734698090c3bed025dffd2b61c2427f87133ef3c9fa4ab9e46db0e2373`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 29, "candidate_count": 29, "character_count": 5955, "heading_count": 10, "injection_match_count": 0, "line_count": 90, "table_count": 1}`
+- Headings extracted: 10
+- Tables extracted: 1
+
+### Forecast Accuracy module (MAPE bias) 496f9b1cd4f34828b082f75ba129a357.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Forecast Accuracy module (MAPE bias) 496f9b1cd4f34828b082f75ba129a357.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `3dd7126e0914d457a9e351921ef01942f6d3adb86f933e6037094b8618b3f173`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 152, "heading_count": 1, "injection_match_count": 0, "line_count": 7, "table_count": 0}`
+- Headings extracted: 1
+
+### Forecast engine (trend + seasonality) 477f19b3e2dd4ea79eef1be6970e4a1f.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Forecast engine (trend + seasonality) 477f19b3e2dd4ea79eef1be6970e4a1f.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `32a9a9f795e941ee3d3284130a1f565b86e3ad139114450cadfca76f5675b359`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 172, "heading_count": 1, "injection_match_count": 0, "line_count": 8, "table_count": 0}`
+- Headings extracted: 1
+
+### Hiring Planner module 742b6ba7e5c54a029f9d1b4f964501cb.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Hiring Planner module 742b6ba7e5c54a029f9d1b4f964501cb.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `5447c4743c537ce09b972198ac3a7588ab6e94be152d47e83b8ade706d36a558`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 161, "heading_count": 1, "injection_match_count": 0, "line_count": 7, "table_count": 0}`
+- Headings extracted: 1
+
+### KPI report generator + export d232f5c24e4e4a118e2e6f978f864466.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/KPI report generator + export d232f5c24e4e4a118e2e6f978f864466.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `78ea3bf91499b36c4ee09470de718909ef235f174a78f7de1fe249bd4f9b711c`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 163, "heading_count": 1, "injection_match_count": 0, "line_count": 8, "table_count": 0}`
+- Headings extracted: 1
+
+### Landing & Gumroad Copy 840a7ce748d9421cad0ad9eb9c99c74e.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Landing & Gumroad Copy 840a7ce748d9421cad0ad9eb9c99c74e.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `fde77e1af9a17feecb89947ef347fab9c7c8a079e413241a60e02c888eb6e415`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 28, "candidate_count": 28, "character_count": 3533, "heading_count": 10, "injection_match_count": 0, "line_count": 93, "table_count": 0}`
+- Headings extracted: 10
+
+### Landing page + free Erlang C lead magnet 332facc2c61d480680884b742c282da5.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Landing page + free Erlang C lead magnet 332facc2c61d480680884b742c282da5.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `7187ff41e7e5703ac8f6aa938707e3f456e9d01d31a70452366c30fab6a56a4a`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 189, "heading_count": 1, "injection_match_count": 0, "line_count": 8, "table_count": 0}`
+- Headings extracted: 1
+
+### Linked Planning Pipeline — Feature Recs & Architec c1bf7951531e44a18003f541ee54850b.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Linked Planning Pipeline — Feature Recs & Architec c1bf7951531e44a18003f541ee54850b.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `93199e36a245a9355464d338127be20d6c36d8c607449f7e9267a43cbb16f7dc`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 67, "candidate_count": 67, "character_count": 32926, "heading_count": 18, "injection_match_count": 0, "line_count": 338, "table_count": 4}`
+- Headings extracted: 18
+- Tables extracted: 4
+
+### Minova Command Center — UI UX Overhaul Prompts (Gr 91fb6fef963f41ffa9d42bc546d3acd3.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Minova Command Center — UI UX Overhaul Prompts (Gr 91fb6fef963f41ffa9d42bc546d3acd3.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `a2281625a48b4fdc4182e63545e0d702732cafc06d7804f6a7d892bb86cbc710`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 29, "candidate_count": 29, "character_count": 18779, "heading_count": 12, "injection_match_count": 0, "line_count": 202, "table_count": 0}`
+- Headings extracted: 12
+
+### Monte Carlo probabilistic staffing (P50 P90) 4a3e7a9a4ede4d71a95ecc0edac9d852.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Monte Carlo probabilistic staffing (P50 P90) 4a3e7a9a4ede4d71a95ecc0edac9d852.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `43ca15bba1412ad8e47ac1c2cfa262b86758a89b158554404850522cbfb4b2de`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 195, "heading_count": 1, "injection_match_count": 0, "line_count": 7, "table_count": 0}`
+- Headings extracted: 1
+
+### Multi-Skill Planning module 6c3910b5c15d4743afc303ba3a2d2109.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Multi-Skill Planning module 6c3910b5c15d4743afc303ba3a2d2109.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `f23dfc42881e46ad126938ac71c1c753e22ef5926f7f348d45cc265f1111acd2`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 180, "heading_count": 1, "injection_match_count": 0, "line_count": 7, "table_count": 0}`
+- Headings extracted: 1
+
+### Outcome-based staffing (response curve fit) 0c746ead27d346c7bb142a7eca6bb473.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Outcome-based staffing (response curve fit) 0c746ead27d346c7bb142a7eca6bb473.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `1bb30156a8c000880272cfaea9db29d48b05d99caa6b2a269aad781cb0ff4500`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 177, "heading_count": 1, "injection_match_count": 0, "line_count": 7, "table_count": 0}`
+- Headings extracted: 1
+
+### Planner scenarios persistence + compare (Prompt 5) c50dbdb0b7e8452d87eb7345c7e22d83.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Planner scenarios persistence + compare (Prompt 5) c50dbdb0b7e8452d87eb7345c7e22d83.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `47f49d8b9409f39f0d8ab7f98351866ef061b8b288bb4a97156a39ad2490918f`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 216, "heading_count": 1, "injection_match_count": 0, "line_count": 7, "table_count": 0}`
+- Headings extracted: 1
+
+### Planning copilot + exec narrative (markdown render 845431f3b219472db9727f79e0b7511e.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Planning copilot + exec narrative (markdown render 845431f3b219472db9727f79e0b7511e.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `4c578ca92b61df175291bbd81cbd50ce8ffa1c554aa1b61292ada21a49cbb21d`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 193, "heading_count": 1, "injection_match_count": 0, "line_count": 7, "table_count": 0}`
+- Headings extracted: 1
+
+### Product Spec 09ff2344d59142ef828e6abd5838d721.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Product Spec 09ff2344d59142ef828e6abd5838d721.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `ca4fc692e545d9891900fb4093cc68069e22b9e237971e9832dd82fecfce50ae`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 20, "candidate_count": 20, "character_count": 4454, "heading_count": 7, "injection_match_count": 0, "line_count": 92, "table_count": 1}`
+- Headings extracted: 7
+- Tables extracted: 1
+
+### Project scaffold + auth (Next js + Supabase) 5e77fd346da44ccbaa78ce868a1369b2.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Project scaffold + auth (Next js + Supabase) 5e77fd346da44ccbaa78ce868a1369b2.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `370e8b0eff8ee39f1f9c8510f24015fedbf08c43ed3dc6069a1ebc2e1c85a592`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 180, "heading_count": 1, "injection_match_count": 0, "line_count": 8, "table_count": 0}`
+- Headings extracted: 1
+
+### Rate-limit peer submissions 3cef022094a34523ab239093411b647b.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Rate-limit peer submissions 3cef022094a34523ab239093411b647b.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `d2340031df19576c20d67a6cdf2fde9163c8c8fc993c0966c929d280ee837caf`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 236, "heading_count": 1, "injection_match_count": 0, "line_count": 7, "table_count": 0}`
+- Headings extracted: 1
+
+### Rotate exposed NVIDIA API key a2e60de0c30e4c34bfc0097c2a848877.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Rotate exposed NVIDIA API key a2e60de0c30e4c34bfc0097c2a848877.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `bebf07964a6618c7f35408e11abfa4f0e60ca14b618463104d5d84322c356370`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 149, "heading_count": 1, "injection_match_count": 0, "line_count": 7, "table_count": 0}`
+- Headings extracted: 1
+
+### Scenario Planning module ef7fd24a2f184a99b88524c669e2677b.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Scenario Planning module ef7fd24a2f184a99b88524c669e2677b.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `a20d657c1ff41be8dfa19ae1c538ffc2af53e1f35a2e14455092cd4e05284147`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 134, "heading_count": 1, "injection_match_count": 0, "line_count": 7, "table_count": 0}`
+- Headings extracted: 1
+
+### Security audit pass 2 (IDOR + auth scoping) 9cba3638506142cfa93310ee9858f1fa.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Security audit pass 2 (IDOR + auth scoping) 9cba3638506142cfa93310ee9858f1fa.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `8e5965f0fa885a097dc6d378e517c660f1ffc3baa40e2944131ed4de879441d4`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 205, "heading_count": 1, "injection_match_count": 0, "line_count": 7, "table_count": 0}`
+- Headings extracted: 1
+
+### Shrinkage profiles → net FTE 73bc15d001c74930868f1da6844ccf59.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Shrinkage profiles → net FTE 73bc15d001c74930868f1da6844ccf59.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `496b690169323a42ef94f74005b5cb8cb1e77084181e95ae3b0c2a8402ad901a`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 155, "heading_count": 1, "injection_match_count": 0, "line_count": 8, "table_count": 0}`
+- Headings extracted: 1
+
+### Spec — Risk-Aware Outcome-Based Planning Copilot 0c6c27d1aee74dcc9da6e9ced3e4afe4.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Spec — Risk-Aware Outcome-Based Planning Copilot 0c6c27d1aee74dcc9da6e9ced3e4afe4.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `4f058f82681a8d846ed4471196138dd28898db9739a51e0e3e3aa6623d3e970d`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 49, "candidate_count": 49, "character_count": 10486, "heading_count": 18, "injection_match_count": 0, "line_count": 200, "table_count": 1}`
+- Headings extracted: 18
+- Tables extracted: 1
+
+### Strategix — Brand & Product Identity 98e0b1b7a91a48e0acae69101db09512.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Strategix — Brand & Product Identity 98e0b1b7a91a48e0acae69101db09512.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `6dd43e2fb4a22fcfbbd5eaff4f54f194d4396add2a465984bfc8f76dcc11161a`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 51, "candidate_count": 51, "character_count": 14677, "heading_count": 20, "injection_match_count": 0, "line_count": 228, "table_count": 5}`
+- Headings extracted: 20
+- Tables extracted: 5
+
+### Stripe $79 mo checkout + trial gate 2f11e075503340da992afd33fefce34a.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Stripe $79 mo checkout + trial gate 2f11e075503340da992afd33fefce34a.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `05e06deac175c0355b9673122e675795a5fcff6cd239a34f2adea250cc43c88b`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 160, "heading_count": 1, "injection_match_count": 0, "line_count": 8, "table_count": 0}`
+- Headings extracted: 1
+
+### WFM Capacity Planner — Product Hub 5e3563d19a2246008e6496d3022191ba.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/WFM Capacity Planner — Product Hub 5e3563d19a2246008e6496d3022191ba.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `6f30b10de813d105f030d623cf976ca4e1d5583b42e4740ab2646c83c5ace972`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 32, "candidate_count": 32, "character_count": 3827, "heading_count": 4, "injection_match_count": 0, "line_count": 79, "table_count": 0}`
+- Headings extracted: 4
+
+### WFM Feature Catalog — Full Hub Research 299a32f418a84a138340041a4c6d5923.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/WFM Feature Catalog — Full Hub Research 299a32f418a84a138340041a4c6d5923.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `727225f0d474e68fa5716a9cfed0e6221bbc906f96cd24d8490cb3fb56a10abf`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 33, "candidate_count": 33, "character_count": 8222, "heading_count": 14, "injection_match_count": 0, "line_count": 157, "table_count": 1}`
+- Headings extracted: 14
+- Tables extracted: 1
+
+### Wedge plan assembly + LLM narrative wired (Prompt  7555585899fd471083918fd286a97859.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/Full SaaS Plan/Wedge plan assembly + LLM narrative wired (Prompt  7555585899fd471083918fd286a97859.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `b2a5a54a487e0e7e3cfdff1e1ccb94c66d073437572d59d3e446e0af4d12fecf`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 1, "candidate_count": 1, "character_count": 260, "heading_count": 1, "injection_match_count": 0, "line_count": 7, "table_count": 0}`
+- Headings extracted: 1
+
+### conformance-map.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/conformance-map.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `40ebedaea6f1a2b52b05802d5b672c4818ca18b8a1ac5e686b783d6d1a224980`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 57, "candidate_count": 57, "character_count": 15102, "heading_count": 33, "injection_match_count": 0, "line_count": 301, "table_count": 19}`
+- Headings extracted: 33
+- Tables extracted: 19
+
+### fedex-capacity-plan.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/fedex-capacity-plan.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `f262f45b121012da9fbd62b053b06c2b61f976483c2ccfb9d3f5016f94aa3b61`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 8, "candidate_count": 8, "character_count": 518448, "heading_count": 5, "injection_match_count": 0, "line_count": 12387, "table_count": 4}`
+- Headings extracted: 5
+- Tables extracted: 4
+
+### fedex-staff-plan-formulas-old.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/fedex-staff-plan-formulas-old.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `de186903f29dafae455750b3e3cbd5658e5bcd190b4aeb4c256738b15cf35063`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 46, "candidate_count": 46, "character_count": 203530, "heading_count": 12, "injection_match_count": 0, "line_count": 8215, "table_count": 21}`
+- Headings extracted: 12
+- Tables extracted: 21
+
+### fedex-staff-plan.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/fedex-staff-plan.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `075e0b2eaf9c596f2d259c41d73ec0c52355830ebcc03eec969cf23dba65a2c6`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 15, "candidate_count": 15, "character_count": 295126, "heading_count": 12, "injection_match_count": 0, "line_count": 7813, "table_count": 11}`
+- Headings extracted: 12
+- Tables extracted: 11
+
+### formula_dump.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/formula_dump.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `d6d33448e04df4c0b69bee7b7476be81867adf652a073eb533b39264718a3d3a`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 23, "candidate_count": 23, "character_count": 4142, "heading_count": 18, "injection_match_count": 0, "line_count": 115, "table_count": 5}`
+- Headings extracted: 18
+- Tables extracted: 5
+
+### group-c-audit.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/group-c-audit.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `5da8f8afd0c00f20819d8c872a349bf7f45e616c037f86c98ae76414d4b5c69e`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 16, "candidate_count": 16, "character_count": 2967, "heading_count": 13, "injection_match_count": 0, "line_count": 96, "table_count": 9}`
+- Headings extracted: 13
+- Tables extracted: 9
+
+### wfm-assessment-adam-formulas-old.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/wfm-assessment-adam-formulas-old.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `a79dbeee474fc1841135cd1460b3f627daf8f90711d48287b5291d64e9bca68e`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 45, "candidate_count": 45, "character_count": 494703, "heading_count": 12, "injection_match_count": 0, "line_count": 17651, "table_count": 20}`
+- Headings extracted: 12
+- Tables extracted: 20
+
+### wfm-assessment-adam.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/wfm-assessment-adam.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `ec435a7899a63db3a14ff100fb05a44580b6bd355fcae8baab7a1f0b850214ad`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 12, "candidate_count": 12, "character_count": 421445, "heading_count": 9, "injection_match_count": 0, "line_count": 9411, "table_count": 8}`
+- Headings extracted: 9
+- Tables extracted: 8
+
+### wfm-reference-24.md
+
+- Path: `/home/wiz/Desktop/ss/source-workbooks/wfm-reference-24.md`
+- Type: `MARKDOWN`; status: `ACTIVE`
+- Revision: `257a32292d6fe0aa5d36b1580344f3de53ff4d8aec8916c7f9e373f90411991d`; extraction: `EXTRACTED`
+- Stats: `{"block_count": 2761, "candidate_count": 2761, "character_count": 162930, "heading_count": 8, "injection_match_count": 0, "line_count": 7079, "table_count": 0}`
+- Headings extracted: 8
+
+## Extracted knowledge records
+
+- `ARTICLE`: 897
+- `CONCEPT`: 3394
+- `DEFINITION`: 408
+- `FAQ`: 5
+- `FORMULA`: 25171
+- `PROCEDURE`: 118
+- `SCENARIO`: 5
+- `WORKED_EXAMPLE`: 87
+
+## Duplicates
+
+- `DUPLICATE_SOURCE_FILE`: Multiple source files have the same content hash; preserve both source identities and choose a canonical owner during review.
+- `DUPLICATE_SOURCE_FILE`: Multiple source files have the same content hash; preserve both source identities and choose a canonical owner during review.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+- `DUPLICATE_KNOWLEDGE_CONTENT`: Equivalent normalized content occurs at multiple source locations; retain all evidence and review canonical ownership.
+
+## Conflicts requiring review
+
+- `MEDIUM` `article.1`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `article.2`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `article.3`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `article.4`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `article.5`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `article.5_tech_stack_recommendation_vibe_coding`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `article.6`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `article.7`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `article.8`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `article.c8_brand_it_as_strategix_polish_the_ui`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `article.canada`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `article.direct`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `article.donald_fletcher_teleperformance_com`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `article.extra_feature_recommendations_from_fedex`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `article.india`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `article.o`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `article.of_billable`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `article.of_customers_in_the`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `article.of_sales`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `article.of_workstations`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `article.part_1_recommended_features_grounded_in_the_workbook`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `article.paste_ready_vibe_coding_prompts`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `article.per_transaction`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `article.the_wedge_i_d_build`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `article.three_ways_forward`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `article.transaction`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `article.uk_group`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `article.untitled`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.2021_10_21t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.2021_10_22t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.2021_10_26t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.2021_11_01t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.2021_11_05t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.2021_11_23t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.2021_11_24t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.2021_12_09t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.2021_12_22t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.2022_03_07t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.a10_refactor_shrinkage_to_two_factors_across_the_whole_app`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.a1_verify_staff_plan_is_data_linked_not_mock_local`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.a2_wire_support_roles_constraints_distributor_into_dag`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.a3_hiring_phase_must_use_hiring_ramp_effective_fte`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.a5_recompute_on_forecast_edits_across_all_dependent_plans`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.a7_resolve_maxoccupancy_unit_mismatch_end_to_end`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.a9_new_user_onboarding_seeds_the_whole_pipeline`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.additional_meeting_on_top_of_dt`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.additional_training_on_top_of_dt`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.ai_insights_for_forecast_capacity_engines_prompt_6`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.attendance_hours_required_with_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.attendance_hours_required_without_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.b1_shift_roster_generator`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.b2_excel_round_trip_import_export`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.b3_multi_channel_staffing_erlang_a_chat_backlog`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.b4_intraday_rta_module`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.b7_forecasting_upgrades_holidays_multi_seasonality_outliers`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.bank_holidays`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.budget_capacity_planner_module`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.c7_golden_constants`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.capacity_plan_output_required_vs_planned`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.client_locked_forecast_in_booking_fte`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.comparison_staffing_vs_requirement`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.csv_upload_paste_store_interval_data`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.customer_expert_headcounts_only`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.direct`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.erlang_c_module_unit_tests`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.executive_dashboard_module`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.expected_number_of_attendance_hours_without_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.expected_number_of_production_hours`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.expected_number_of_scheduled_hours_net_with_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.expected_number_of_scheduled_working_hours_with_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.expected_number_of_scheduled_working_hours_without_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.forecast_accuracy_module_mape_bias`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.forecast_engine_trend_seasonality`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.gap_in_hours`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.global_in_office_shrinkage_with_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.global_in_office_shrinkage_without_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.global_unplanned_absenteeism`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.hiring_planner_module`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.in_office`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.jury_duty_union_duty`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.kpi_report_generator_export`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.leave_of_absence_medically`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.maternity`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.monte_carlo_probabilistic_staffing_p50_p90`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.month`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.multi_skill_planning_module`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.number_of_net_fte`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.number_of_scheduled_working_fte`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.of_employed_ftes`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.of_workstations`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.other_authorized_time_off`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.other_in_productive_time`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.out_of_office_shrinkage`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.outcome_based_staffing_response_curve_fit`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.over_under_capacity_in_production_hours`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.overhead_training_week_1_in_hc`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.ph_actual_vs_client_forecast`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.phase_2_3_4_weeks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.predicted_departures`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.project`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.qdt_actual_vs_client_forecast`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.quick_stats`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.rampdown_attrition`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.rate_limit_peer_submissions`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.recommended_evolution_path_solo_vibe_coded`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.requirement_majorel_xxx_forecast_incl_outbound_contractual_handled_rate_majorel_availability_majorel_aht`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.scheduled_hours`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.scheduled_hours_gross_required_with_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.scheduled_hours_net_required_with_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.scheduled_working_hours_required_with_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.scheduled_working_hours_required_without_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.short_loa`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.shrinkage_profiles_net_fte`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.staffing_majorel_with_nb_of_hours_per_week_selected_without_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.stripe_79_mo_checkout_trial_gate`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.summary`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.tech_problem_not_connected`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.technical_problems`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.the_full_wfm_lifecycle`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.the_two_shrinkage_factors_applied_across_every_phase`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.training_considered_as_downtime`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.untitled`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `concept.vacation`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `definition.align_copilot_page_types_with_shared_types`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `definition.all_sheet_names`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `definition.cadence`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `definition.effort`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `definition.extracted`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `definition.frequency`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `definition.granularity`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `definition.it`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `definition.metrics`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `definition.notes`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `definition.objective`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `definition.once_historical_performance`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `definition.project_breakdown`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `definition.scheduling_tool_coverage_reports_and_or_short_term_plan`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `definition.sheets`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `definition.source`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `definition.stages`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `definition.strategix`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `definition.th`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `definition.the_customer_expert`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `definition.wfm_capacity_planner`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `faq.faq`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.0`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.08_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.08_30_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.09_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.09_30_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.0_02`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.0_07`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.0_1`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.1`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.10`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.100_remote_the_employee_works_100_remotely_from_home_the`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.101`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.102_2`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.105`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.107_3`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.10_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.10_30_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.10_33`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.10_scheduling_efficiency`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.11`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.114_25`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.11_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.11_30_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.12`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.12_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.12_30_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.13`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.13_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.13_30_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.14`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.14_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.14_30_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.15`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.15_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.15_30_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.16_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.16_30_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.17_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.17_30_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.18`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.18_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.18_30_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.19_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.19_30_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.1_32`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.1_6`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.1_problem_pain_statement`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.1_risk_based_probabilistic_staffing`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.20`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2019_12_30t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2020`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2020_01_01t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2021`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2021_01_04t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2022`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2023`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2023_01_02t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2024`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_01_13t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_01_20t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_01_27t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_02_03t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_02_10t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_02_17t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_02_24t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_03_03t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_03_10t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_03_17t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_03_24t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_03_31t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_04_07t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_04_14t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_04_21t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_04_28t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_05_05t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_05_12t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_05_19t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_05_26t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_06_02t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_06_09t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_06_16t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_06_23t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_06_30t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_07_07t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_07_14t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_07_21t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_07_28t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_08_04t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_08_11t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_08_18t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_08_25t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_09_01t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_09_08t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_09_15t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_09_22t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_09_29t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_10_06t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_10_13t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_10_20t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_10_27t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_11_03t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_11_10t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_11_17t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_11_24t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_12_01t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_12_08t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_12_15t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2025_12_22t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_01_12t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_01_19t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_01_26t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_02_02t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_02_09t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_02_16t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_02_23t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_03_02t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_03_09t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_03_16t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_03_23t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_03_30t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_04_06t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_04_13t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_04_20t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_04_27t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_05_04t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_05_11t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_05_18t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_05_25t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_06_01t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_06_08t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_06_15t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_06_22t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_06_29t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_07_06t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_07_13t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_07_20t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_07_27t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_08_03t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_08_10t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_08_17t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_08_24t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_08_31t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_09_07t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_09_14t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_09_21t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_09_28t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_10_05t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_10_12t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_10_19t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_10_26t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_11_02t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_11_09t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_11_16t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_11_23t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_11_30t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_12_07t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_12_14t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2026_12_21t00_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.20_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.20_30_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.21_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.21_30_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.22_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.22_30_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.23_00_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.23_30_00`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.24_27`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.28`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.2_agent_performance_digital_twins`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.3`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.31`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.32`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.35`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.3_outcome_based_staffing_staff_to_revenue_csat_not_just_sl`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.3_user_flow`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.4`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.40`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.43_5`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.44_5`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.47`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.48`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.4_ai_planning_copilot_auto_exec_narrative`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.5`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.51`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.53`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.56_3`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.5_schedule_fairness_well_being_optimizer`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.5_tech_stack_recommendation_vibe_coding`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.6`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.67`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.7`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.8`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.80`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.80_5`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.9`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.90_36`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.91`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.above_agent_support`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.above_budget_prod_hrs`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.actual`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.actual_bank_holidays`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.actual_meeting`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.actual_other_compensation_time`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.actual_other_inproductive_time`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.actual_project`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.actual_shrink_hours_in_office_and_out_of_office_shrk`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.actual_sickness_and_unplanned_absenteeism`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.actual_tech_problem_not_connected`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.actual_technical_problems`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.actual_total_in_office_hours_shrinkage`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.actual_total_out_office_shrinkages_hours`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.actual_total_planned_absenteeism`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.actual_training`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.actual_vacation`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.additional_meeting_on_top_of_dt`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.albana_qaili_majorel_com`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.analysis_draft_core_calculations`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.andrea_lopez_majorel_com`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.appendix_d7_formula_mapping`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.assumptions_arrival_pattern`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.assumptions_reminder_with_actual_staff`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.attendance_hours`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.attendance_hours_required`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.attendance_hours_required_with_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.attendance_hours_required_without_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.attrition_count_overheads`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.bank_holidays`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.booking_com_requested_extra_hours`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.breaks_in`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.c0_formula_conformance_map`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.c8_brand_it_as_strategix_polish_the_ui`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.cap_plan_key_formula`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.capacity_based_downtime_hours`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.capacity_based_productive_hours`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.capacity_with_contractual_h_week`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.check`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.claudia_tampone_majorel_com`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.client_locked_capacity_in_booking_fte`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.column1`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.contractual_h_week_for_a_full_time_with_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.contractual_h_week_for_a_full_time_without_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.contractual_number_of_hours_per_fte`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.customer_expert_headcounts_only`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.definitive_transfers`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.delivered_b_com_downtime_hours`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.delta_capacity_based_scheduled_hours_vs_actual`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.design_north_star`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.direct`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.downtime`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.downtime_hours_booking_s_client_forecast`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.downtime_in`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.downtime_in_h`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.downtime_planned_training_meeting_vs_target`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.equivalent_in_fte_on_the_floor_after_training`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.exempt_abs_out_off_shr_3_30_days`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.expected_net_fte`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.expected_net_fte_formula_row_9`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.expected_net_fte_row_9`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.expected_number_of_attendance_hours_with_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.expected_number_of_scheduled_hours_net_with_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.expected_number_of_scheduled_working_hours_with_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.expected_number_of_scheduled_working_hours_without_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.fc_attrition`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.fc_in_hc`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.feature_task_tracker`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.file_to_formula_ownership_recommended`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.first_day_of_the_week_monday`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.fixed_term_contract_at_the_end_of_the_contract_period_in_hc`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.fixed_term_contract_regular_leavers_in_hc`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_notes`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_analysis_draft`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_assumptions`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_csg_trainings`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_csp_trainings`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_eps2024`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_eps_financial_export`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_fedex_digital_alx`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_fedex_gprt_alx`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_fedex_shipper_alx`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_friday`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_fte_distributor`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_gap`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_global_cap_plan`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_monday`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_monthly`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_nh_original_commitment`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_opsdashsheet`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_opsdashsheet_ru`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_pbi`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_pega_csg_trainings`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_pega_csg_trainings_7_days`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_pega_csp_trainings_1_day`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_pega_senior_as_trainings_1_day`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_pega_senior_cs_trainings_7_days`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_requirement_tbs3_de_cs`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_requirement_tbs3_kyptr_as`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_requirement_tbs3_ru_as`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_requirement_tbs3_ru_cs`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_requirement_tbs3_tr`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_requirement_tbs3_tr_as`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_saturday`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_schedule`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_staffing_tbs3_de_cs`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_staffing_tbs3_kyptr_as`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_staffing_tbs3_ru_as`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_staffing_tbs3_ru_cs`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_staffing_tbs3_tr`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_staffing_tbs3_tr_as`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_summary`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_summary_old`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_sunday`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_thursday`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_tuesday`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.formula_pattern_in_wednesday`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.forward_waterfall_rows_31_35`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.fte_distributor_615_formula_cells`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.gap`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.gap_in_hours`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.global_unplanned_absenteeism`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.hadis_safari_majorel_com`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.handled`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.in_office_shrinkage`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.indicative_number_of_net_fte_per_contract_time`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.interval`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.is_there_overtime_open`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.jury_duty_union_duty`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.justas_vazgela_majorel_com`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.ketevan_bakuradze_majorel_com`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.ketevan_zaalishili_majorel_com`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.ketevan_zaalishvili_majorel_com`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.key_rates`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.kseniia_neradko_majorel_com`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.leavers`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.leavers_during_training_week_1_in_hc`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.leavers_during_training_week_2_in_hc`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.leavers_during_training_week_3_in_hc`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.lookup`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.maj`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.majorel`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.meeting_considered_as_downtime`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.messaging_pillars_differentiation`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.minova_command_center_ui_ux_overhaul_prompts_group_c`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.monika_slowinska_majorel_com`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.mts`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.naming_domain_trademark_reality_check`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.nb_fte_per_pos`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.nb_of_working_days_per_fte_per_week`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.nesting_week_01`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.nesting_week_02`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.new_hiring`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.number_of_hc_from_another_client_lob_to_this_lob_in_hc`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.number_of_hours_per_week_selected_with_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.number_of_hours_per_week_selected_without_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.number_of_hours_week_for_fte_with_no_annualization`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.number_of_net_hc`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.number_of_scheduled_working_fte`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.number_of_seats_required`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.of_employed_ftes`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.of_monthly_attrition`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.of_sales`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.of_workstations`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.opencode_prompts_group_c_match_the_verified_adam_workbook_math`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.ot_requirement_to_meet_client_forecast`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.other_authorized_time_off`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.other_in_office_shrinkage_in`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.other_in_office_shrinkage_in_h`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.other_inproductive_time`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.over_under_capacity_in_net_fte`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.overtime`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.paste_ready_vibe_coding_prompts`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.permanent_contract_regular_leavers_in_hc`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.ph_actual_vs_capacity`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.ph_actual_vs_client_forecast`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.phase_1_mvp_launch_first`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.phase_2_3_4_weeks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.phase_3_2_3_months`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.planned_abs_out_off_shr_2`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.positioning_category`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.pricing_block`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.pricing_packaging_bpo_contact_center`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.production_hours_required_including_dt`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.productive_hours_booking_s_client_forecast`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.project`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.projected_planned_leaves_an`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.projected_queue_level_in_office_shrinkage`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.promotion`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.qa_hc`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.qa_to_agent_ratio_1_50`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.qdt_actual_vs_capacity`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.qdt_actual_vs_client_forecast`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.qdt_capacity_vs_client_forecast`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.quick_stats`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.recommended_evolution_path_solo_vibe_coded`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.recommended_number_of_hours_per_week_to_schedule_without_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.reference`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.requested_numbers`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.required_fte`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.required_gross_fte_formula_row_7`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.required_gross_fte_row_7`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.requirement`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.requirement_coverage_rates_overview`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.requirement_summary`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.schedule_projected_present_staff`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.scheduled_hours_gross_required`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.scheduled_hours_gross_required_with_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.scheduled_hours_net_required`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.scheduled_hours_net_required_with_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.scheduled_working_hours_required`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.scheduled_working_hours_required_with_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.scheduled_working_hours_required_without_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.seat_capacity`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.seat_occupancy_rate`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.sergei_timofejev_majorel_com`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.sheet_abs_rows_18_cols_55`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.sheet_aht_forecast_rows_32_cols_55`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.sheet_amin_rows_8_cols_3`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.sheet_analysis_draft_rows_37_cols_32`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.sheet_arrival_pattern_rows_51_cols_11`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.sheet_assumptions_rows_35_cols_26`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.sheet_cap_plan_rows_35_cols_54`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.sheet_friday_rows_44_cols_38`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.sheet_historical_data_rows_1075_cols_16`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.sheet_in_office_rows_7_cols_3`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.sheet_monday_rows_44_cols_38`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.sheet_questions_rows_12_cols_11`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.sheet_saturday_rows_44_cols_38`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.sheet_schedule_rows_37_cols_20`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.sheet_sheet2_rows_18_cols_27`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.sheet_staff_plan_rows_120_cols_45`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.sheet_sunday_rows_44_cols_38`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.sheet_thursday_rows_44_cols_38`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.sheet_tuesday_rows_44_cols_38`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.sheet_vol_per_interval_rows_78_cols_54`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.sheet_vol_rows_46_cols_56`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.sheet_wednesday_rows_44_cols_38`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.short_loa`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.shrinkage`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.staff_exceptions`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.staff_plan_2_396_formula_cells`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.staffing`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.staffing_pega_aly1_de_cs`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.staffing_pega_tbs_de_cs`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.stop_rebuilding_your_capacity_plan_in_spreadsheets`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.supplier_extra_hours`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.support_headcount`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.tamar_khutsishvili_majorel_com`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.tamar_tsaava_majorel_com`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.tbs3_ru_cs`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.tech_problem_not_connected`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.technical_problems`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.temporary_agency_contract_at_the_end_of_the_contract_period_in_hc`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.temporary_agency_contract_regular_leavers_in_hc`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.tenure`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.the_full_wfm_lifecycle`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.the_two_shrinkage_factors_applied_across_every_phase`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.the_wedge_i_d_build`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.three_ways_forward`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.tl_to_agent_ratio_1_20`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.total_attrition_in_training`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.total_hc_on_the_floor_after_training`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.total_heads_in_training`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.total_leavers`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.total_number_of_fixed_term_contract_that_end_this_week_in_hc`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.total_number_of_temporary_contract_that_end_this_week_in_hc`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.total_overheads`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.total_training_hours_ramp_backfill_attended`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.tr`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.tr_csp_kyp`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.trainers_need`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.training_attrition`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.training_graduates`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.training_heafcount_staffing`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.training_heafcount_variance_training_vs_staffing_sheet`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.training_week_1_in_hc`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.training_week_2_in_hc`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.training_week_3_in_hc`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.unplanned_abs_out_off_shr_1`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.untitled`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.vacation`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.variance`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.wfm_feature_catalog_full_hub_research`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.why_this_product_first`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.without_breaks`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `HIGH` `formula.zurab_kereselidze_majorel_com`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `procedure.direct`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `procedure.of_workstations`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `scenario.add_user_id_filtering_to_copilot_db_queries`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+- `MEDIUM` `worked_example.of_workstations`: Different extracted content shares the same knowledge key. Scope, authority, units, effective date, or source status must be reviewed; no version was selected automatically.
+
+## Validation issues
+
+- `WARNING` `SOURCE_BLOCKED_FOR_REVIEW`: Source has 3 blocking CACHED_FORMULA_ERROR finding(s); affected evidence is excluded from approval until reviewed
+- `WARNING` `SOURCE_BLOCKED_FOR_REVIEW`: Source has 8746 blocking CACHED_FORMULA_ERROR finding(s); affected evidence is excluded from approval until reviewed
+- `WARNING` `SOURCE_BLOCKED_FOR_REVIEW`: Source has 32212 blocking EXTERNAL_REFERENCE finding(s); affected evidence is excluded from approval until reviewed
+- `WARNING` `SOURCE_BLOCKED_FOR_REVIEW`: Source has 3 blocking CACHED_FORMULA_ERROR finding(s); affected evidence is excluded from approval until reviewed
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+- `WARNING` `FORMULA_CACHED_ERROR`: Formula group contains cached errors and is not calculator-ready
+
+## Unsupported source-like files
+
+- `/home/wiz/Desktop/ss/BEST WFM reference document 24.0.0.pdf`: PDF ingestion is planned but is not part of this implementation
