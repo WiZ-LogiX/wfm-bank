@@ -37,11 +37,11 @@ class Sprint15ConsolidationTests(unittest.TestCase):
         stats = self.app.curation.get_statistics()
         counts = stats["status_counts"]
 
-        self.assertEqual(counts["APPROVED"], 1028, "Must have exactly 1,028 APPROVED records (1,018 baseline + 10 newly approved)")
+        self.assertEqual(counts["APPROVED"], 1033, "Must have exactly 1,033 APPROVED records (1,018 baseline + 10 Sprint 1.5 + 5 Sprint 2)")
         self.assertEqual(counts["ARCHIVED"], 3, "Must have exactly 3 ARCHIVED records from consolidation")
-        self.assertEqual(counts["IN_REVIEW"], 3, "Must have exactly 3 IN_REVIEW records (2 held from Sprint 1 + 1 test baseline)")
-        self.assertEqual(counts["REJECTED"], 156, "Must have exactly 156 REJECTED records from Sprint 1")
-        self.assertEqual(counts["DRAFT"], 28895, "Must have exactly 28,895 DRAFT records")
+        self.assertEqual(counts.get("IN_REVIEW", 0), 0, "Must have exactly 0 IN_REVIEW records remaining")
+        self.assertEqual(counts["REJECTED"], 595, "Must have exactly 595 REJECTED records")
+        self.assertEqual(counts["DRAFT"], 28454, "Must have exactly 28,454 DRAFT records")
 
         total_accounted = sum(counts.values())
         self.assertEqual(total_accounted, 30085, "Every record must be accounted for across statuses")
@@ -122,7 +122,7 @@ class Sprint15ConsolidationTests(unittest.TestCase):
     def test_strict_retrieval_isolation(self) -> None:
         """Ensure 0 leakage from archived, in-review, or rejected records into retrieval index."""
         indexed_ids = {r.get("knowledge_version_id") for r in self.app.service.index.records}
-        self.assertEqual(len(indexed_ids), 1028, "Retrieval index must contain exactly 1,028 approved records")
+        self.assertEqual(len(indexed_ids), 1033, "Retrieval index must contain exactly 1,033 approved records")
 
         # 1. Zero archived records in index
         archived_ids = [p["vid"] for p in self.plan if "CONSOLIDATE" in p["decision"]]
@@ -161,7 +161,7 @@ class Sprint15ConsolidationTests(unittest.TestCase):
         # Reconciled Sprint 1.5 baseline (excluding Phase 4 cognitive expansion items)
         approved_questions = [q for q in all_approved if "phase4-expansion" not in (q.get("tags") or [])]
 
-        self.assertEqual(len(approved_knowledge), 1028)
+        self.assertEqual(len(approved_knowledge), 1033)
         self.assertEqual(len(approved_questions), 63, "Sprint 1.5 baseline must be exactly 63 approved questions")
         self.assertGreaterEqual(q_resp.get("total"), 63)
 

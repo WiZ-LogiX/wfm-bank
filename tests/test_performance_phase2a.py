@@ -207,10 +207,10 @@ class Phase2AOptimizationTests(unittest.TestCase):
         self.assertEqual(len(app.service.index._entries), approved_count)
         # All 30,085 records in curation
         self.assertEqual(curation_stats["total"], 30085)
-        self.assertEqual(curation_stats["status_counts"]["APPROVED"], 1028)
-        self.assertEqual(curation_stats["status_counts"]["IN_REVIEW"], 3)
-        self.assertEqual(curation_stats["status_counts"]["REJECTED"], 156)
-        self.assertEqual(curation_stats["status_counts"]["DRAFT"], 28895)
+        self.assertEqual(curation_stats["status_counts"]["APPROVED"], 1033)
+        self.assertEqual(curation_stats["status_counts"].get("IN_REVIEW", 0), 0)
+        self.assertEqual(curation_stats["status_counts"]["REJECTED"], 595)
+        self.assertEqual(curation_stats["status_counts"]["DRAFT"], 28454)
         self.assertEqual(curation_stats["status_counts"]["ARCHIVED"], 3)
 
 

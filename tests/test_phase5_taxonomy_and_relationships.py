@@ -63,11 +63,11 @@ class TestPhase5TaxonomyAndRelationships(unittest.TestCase):
         tree = self.app.curation.get_approved_taxonomy_tree()
         self.assertIn("domains", tree)
         self.assertIn("knowledge_types", tree)
-        self.assertEqual(tree["total_approved"], 1028)
+        self.assertEqual(tree["total_approved"], 1033)
 
         # Sum of domain record counts must equal total approved
         domain_sum = sum(d["record_count"] for d in tree["domains"])
-        self.assertEqual(domain_sum, 1028)
+        self.assertEqual(domain_sum, 1033)
 
         # Every domain must have at least one topic with records
         for d in tree["domains"]:
@@ -81,14 +81,14 @@ class TestPhase5TaxonomyAndRelationships(unittest.TestCase):
         """Verify domain filtering in list_approved_knowledge."""
         # Test DOM_CAPACITY filter
         res_capacity = self.app.list_approved_knowledge({"domain": "DOM_CAPACITY", "page_size": 100})
-        self.assertEqual(res_capacity["total"], 105)
+        self.assertEqual(res_capacity["total"], 108)
         for item in res_capacity["items"]:
             self.assertEqual(item["domain"], "DOM_CAPACITY")
             self.assertEqual(item["status"], "APPROVED")
 
         # Test DOM_FORECASTING filter
         res_forecasting = self.app.list_approved_knowledge({"domain": "DOM_FORECASTING", "page_size": 100})
-        self.assertEqual(res_forecasting["total"], 132)
+        self.assertEqual(res_forecasting["total"], 133)
         for item in res_forecasting["items"]:
             self.assertEqual(item["domain"], "DOM_FORECASTING")
             self.assertEqual(item["status"], "APPROVED")
@@ -96,7 +96,7 @@ class TestPhase5TaxonomyAndRelationships(unittest.TestCase):
     def test_list_approved_knowledge_type_filtering(self):
         """Verify knowledge_type filtering in list_approved_knowledge."""
         res_formula = self.app.list_approved_knowledge({"knowledge_type": "FORMULA", "page_size": 200})
-        self.assertEqual(res_formula["total"], 139)
+        self.assertEqual(res_formula["total"], 140)
         for item in res_formula["items"]:
             self.assertEqual(item["knowledge_type"], "FORMULA")
             self.assertEqual(item["status"], "APPROVED")

@@ -32,10 +32,10 @@ class Sprint1CurationTests(unittest.TestCase):
         stats = self.app.curation.get_statistics()
         counts = stats["status_counts"]
 
-        self.assertEqual(counts["APPROVED"], 1028, "Must have exactly 1,028 APPROVED records (1,004 baseline + 14 Sprint 1 + 10 Sprint 1.5)")
-        self.assertEqual(counts["IN_REVIEW"], 3, "Must have exactly 3 IN_REVIEW records (1 baseline + 2 Sprint 1.5 unresolved)")
-        self.assertEqual(counts["REJECTED"], 156, "Must have exactly 156 REJECTED records from Sprint 1")
-        self.assertEqual(counts["DRAFT"], 28895, "Must have exactly 28,895 DRAFT records remaining (29,080 - 185)")
+        self.assertEqual(counts["APPROVED"], 1033, "Must have exactly 1,033 APPROVED records (1,004 baseline + 14 Sprint 1 + 10 Sprint 1.5 + 5 Sprint 2)")
+        self.assertEqual(counts.get("IN_REVIEW", 0), 0, "Must have exactly 0 IN_REVIEW records remaining")
+        self.assertEqual(counts["REJECTED"], 595, "Must have exactly 595 REJECTED records")
+        self.assertEqual(counts["DRAFT"], 28454, "Must have exactly 28,454 DRAFT records remaining")
         self.assertEqual(counts.get("ARCHIVED", 0), 3, "ARCHIVED count must be 3 from Sprint 1.5 consolidation")
 
         total_accounted = sum(counts.values())
@@ -66,7 +66,7 @@ class Sprint1CurationTests(unittest.TestCase):
     def test_14_approved_candidates_validity_and_indexing(self) -> None:
         """Verify that all 14 newly approved records pass guardrails and are actively indexed."""
         indexed_ids = {r.get("knowledge_version_id") for r in self.app.service.index.records}
-        self.assertEqual(len(indexed_ids), 1028, "Index must contain exactly 1,028 approved records")
+        self.assertEqual(len(indexed_ids), 1033, "Index must contain exactly 1,033 approved records")
 
         for item in APPROVED_CANDIDATES:
             vid = item["version_id"]
