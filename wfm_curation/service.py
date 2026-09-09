@@ -67,8 +67,13 @@ class KnowledgeCurationService:
             if filter_obj.status and status != filter_obj.status:
                 continue
 
-            if filter_obj.topic and canonical_text(str(record.get("primary_topic", ""))) != canonical_text(filter_obj.topic):
+            if filter_obj.domain and str(record.get("domain", "")).upper() != filter_obj.domain:
                 continue
+
+            if filter_obj.topic:
+                rec_topic = canonical_text(str(record.get("topic") or record.get("primary_topic", "")))
+                if rec_topic != canonical_text(filter_obj.topic):
+                    continue
 
             if filter_obj.knowledge_type and str(record.get("knowledge_type", "")).upper() != filter_obj.knowledge_type:
                 continue
@@ -96,9 +101,15 @@ class KnowledgeCurationService:
                 searchable = canonical_text(
                     " ".join(
                         (
+                            str(record.get("display_title", "")),
                             str(record.get("title", "")),
-                            str(record.get("canonical_key", "")),
+                            str(record.get("summary", "")),
+                            str(record.get("domain_name", "")),
+                            str(record.get("domain", "")),
+                            str(record.get("topic_name", "")),
+                            str(record.get("topic", "")),
                             str(record.get("primary_topic", "")),
+                            str(record.get("canonical_key", "")),
                             str(record.get("normalized_content", ""))[:1000],
                             " ".join(record_sources),
                         )
@@ -146,21 +157,39 @@ class KnowledgeCurationService:
             content_preview = content_preview[:297] + "..."
 
         status = self._get_record_status(record)
+        display_title = record.get("display_title") or record.get("title") or "Institutional Standard"
+        summary = record.get("summary") or (content_preview[:200] if content_preview else "Institutional WFM standard.")
+        domain = record.get("domain") or "DOM_FOUNDATIONS"
+        domain_name = record.get("domain_name") or "WFM Foundations & Strategy"
+        topic = record.get("topic") or record.get("primary_topic") or "core-terminology-and-metrics"
+        topic_name = record.get("topic_name") or topic.replace("-", " ").title()
+        ktype = record.get("knowledge_type") or "CONCEPT"
+
         return {
             "knowledge_version_id": record.get("knowledge_version_id"),
             "knowledge_item_id": record.get("knowledge_item_id"),
             "canonical_key": record.get("canonical_key"),
-            "knowledge_type": record.get("knowledge_type"),
-            "title": record.get("title"),
-            "primary_topic": record.get("primary_topic"),
+            "knowledge_type": ktype,
+            "title": display_title,
+            "display_title": display_title,
+            "original_title": record.get("title"),
+            "summary": summary,
+            "domain": domain,
+            "domain_name": domain_name,
+            "topic": topic,
+            "topic_name": topic_name,
+            "subtopic": record.get("subtopic"),
+            "primary_topic": topic,
             "authority_class": record.get("authority_class"),
             "sensitivity": record.get("sensitivity"),
             "status": status,
             "lifecycle_status": status,
             "approval_status": status,
-            "content_preview": content_preview,
+            "content_preview": summary,
             "quality_flags": record.get("source_quality_flags", []),
             "provenance": provenance,
+            "tags": record.get("display_tags") or record.get("tags", []),
+            "related_calculators": record.get("related_calculators", []),
             "reviewed_by": record.get("reviewed_by"),
             "review_timestamp": record.get("review_timestamp"),
             "review_comment": record.get("review_comment"),
@@ -197,16 +226,64 @@ class KnowledgeCurationService:
         duplicates = self.dup_engine.find_duplicates(record)
         is_valid_for_approval, guardrail_violations = validate_approval_guardrails(record)
 
+        display_title = record.get("display_title") or record.get("title") or "Institutional Standard"
+        summary = record.get("summary") or (str(record.get("normalized_content") or "")[:200])
+        domain = record.get("domain") or "DOM_FOUNDATIONS"
+        domain_name = record.get("domain_name") or "WFM Foundations & Strategy"
+        topic = record.get("topic") or record.get("primary_topic") or "core-terminology-and-metrics"
+        topic_name = record.get("topic_name") or topic.replace("-", " ").title()
+        ktype = record.get("knowledge_type") or "CONCEPT"
+
+        # Look up semantic relationships if available
+        related_records = []
+        try:
+            db_path = getattr(self.store, "path", Path("ask_wfm.sqlite3"))
+            import sqlite3
+            with sqlite3.connect(db_path) as conn:
+                cur = conn.cursor()
+                cur.execute("""
+                    SELECT r.target_version_id, r.relationship_type, c.display_title, c.knowledge_type, c.topic_name, c.domain_name, c.summary
+                    FROM knowledge_relationships r
+                    JOIN knowledge_taxonomy_classifications c ON r.target_version_id = c.knowledge_version_id
+                    WHERE r.source_version_id = ?
+                    LIMIT 8
+                """, (knowledge_version_id,))
+                for row in cur.fetchall():
+                    related_records.append({
+                        "knowledge_version_id": row[0],
+                        "relationship_type": row[1],
+                        "title": row[2],
+                        "knowledge_type": row[3],
+                        "topic_name": row[4],
+                        "domain_name": row[5],
+                        "excerpt": row[6] or "",
+                    })
+        except Exception:
+            pass
+
         return {
             "knowledge_version_id": record.get("knowledge_version_id"),
             "knowledge_item_id": record.get("knowledge_item_id"),
             "canonical_key": record.get("canonical_key"),
-            "knowledge_type": record.get("knowledge_type"),
-            "title": record.get("title"),
+            "knowledge_type": ktype,
+            "title": display_title,
+            "display_title": display_title,
+            "original_title": record.get("title"),
+            "summary": summary,
+            "domain": domain,
+            "domain_name": domain_name,
+            "topic": topic,
+            "topic_name": topic_name,
+            "subtopic": record.get("subtopic"),
             "version_label": record.get("version_label"),
-            "primary_topic": record.get("primary_topic"),
+            "primary_topic": topic,
             "category": record.get("category"),
-            "tags": record.get("tags", []),
+            "tags": record.get("display_tags") or record.get("tags", []),
+            "display_tags": record.get("display_tags") or record.get("tags", []),
+            "related_calculators": record.get("related_calculators", []),
+            "related_records": related_records,
+            "classification_confidence": record.get("classification_confidence", 1.0),
+            "classification_rationale": record.get("classification_rationale"),
             "authority_class": record.get("authority_class"),
             "sensitivity": record.get("sensitivity"),
             "scope": record.get("scope"),
@@ -228,6 +305,48 @@ class KnowledgeCurationService:
                 "eligible_for_approval": is_valid_for_approval,
                 "violations": guardrail_violations,
             },
+        }
+
+    def get_approved_taxonomy_tree(self) -> dict[str, Any]:
+        """Construct hierarchical taxonomy navigation tree for approved records."""
+        from collections import defaultdict, Counter
+        domain_topics = defaultdict(lambda: defaultdict(int))
+        ktype_counts = Counter()
+        total_approved = 0
+
+        for r in self.records:
+            if self._get_record_status(r) != "APPROVED":
+                continue
+            total_approved += 1
+            domain_key = r.get("domain") or "DOM_FOUNDATIONS"
+            domain_name = r.get("domain_name") or "WFM Foundations & Strategy"
+            topic_key = r.get("topic") or r.get("primary_topic") or "core-terminology-and-metrics"
+            topic_name = r.get("topic_name") or topic_key.replace("-", " ").title()
+            ktype = r.get("knowledge_type") or "CONCEPT"
+
+            domain_topics[(domain_key, domain_name)][(topic_key, topic_name)] += 1
+            ktype_counts[ktype] += 1
+
+        domains_tree = []
+        for (d_key, d_name), t_dict in sorted(domain_topics.items(), key=lambda x: -sum(x[1].values())):
+            topics_list = []
+            for (t_key, t_name), count in sorted(t_dict.items(), key=lambda x: -x[1]):
+                topics_list.append({
+                    "topic_key": t_key,
+                    "topic_name": t_name,
+                    "record_count": count,
+                })
+            domains_tree.append({
+                "domain_key": d_key,
+                "domain_name": d_name,
+                "record_count": sum(t_dict.values()),
+                "topics": topics_list,
+            })
+
+        return {
+            "domains": domains_tree,
+            "knowledge_types": [{"type": k, "count": v} for k, v in ktype_counts.most_common()],
+            "total_approved": total_approved,
         }
 
     def _transition_record(

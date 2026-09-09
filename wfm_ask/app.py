@@ -282,7 +282,9 @@ class AskWfmApplication:
             "total": res.get("total", 0),
             "page": res.get("page", 1),
             "page_size": res.get("page_size", 50),
+            "total_pages": res.get("total_pages", 1),
             "available_topics": topics,
+            "taxonomy": self.curation.get_approved_taxonomy_tree(),
         }
 
     def get_approved_knowledge_record(self, version_id: str) -> dict | None:
@@ -291,23 +293,37 @@ class AskWfmApplication:
             return None
         if rec.get("status") != "APPROVED":
             return None
-        topic = rec.get("primary_topic")
-        related = []
-        if topic:
-            topic_res = self.curation.list_records({"topic": topic, "status": "APPROVED", "page_size": 6})
-            for r in topic_res.get("items", []):
-                if r.get("knowledge_version_id") != version_id:
-                    related.append({
-                        "knowledge_version_id": r.get("knowledge_version_id"),
-                        "title": r.get("title") or "Related standard",
-                        "knowledge_type": r.get("knowledge_type"),
-                        "primary_topic": r.get("primary_topic"),
-                        "excerpt": r.get("content_preview", ""),
-                    })
-                if len(related) >= 4:
-                    break
         rec_copy = dict(rec)
-        rec_copy["related_records"] = related
+        raw_related = rec.get("related_records") or []
+        # STRICT INTEGRITY GUARDRAIL: Filter related_records to APPROVED only
+        approved_related = []
+        for r in raw_related:
+            target_id = r.get("knowledge_version_id")
+            target_rec = self.curation.by_version.get(target_id)
+            if target_rec and self.curation._get_record_status(target_rec) == "APPROVED":
+                approved_related.append(r)
+
+        if not approved_related:
+            topic = rec.get("primary_topic") or rec.get("topic")
+            fallback_related = []
+            if topic:
+                topic_res = self.curation.list_records({"topic": topic, "status": "APPROVED", "page_size": 6})
+                for r in topic_res.get("items", []):
+                    if r.get("knowledge_version_id") != version_id:
+                        fallback_related.append({
+                            "knowledge_version_id": r.get("knowledge_version_id"),
+                            "relationship_type": "RELATED_TOPIC",
+                            "title": r.get("title") or "Related standard",
+                            "knowledge_type": r.get("knowledge_type"),
+                            "topic_name": r.get("topic_name") or r.get("primary_topic"),
+                            "domain_name": r.get("domain_name") or "",
+                            "excerpt": r.get("content_preview", ""),
+                        })
+                    if len(fallback_related) >= 4:
+                        break
+            approved_related = fallback_related
+
+        rec_copy["related_records"] = approved_related
         return rec_copy
 
     # --- Deterministic WFM Calculator Facades ---

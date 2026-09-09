@@ -11,9 +11,10 @@ __pycache__/
 *.sqlite3-shm
 *.sqlite3-wal
 
-# Local scratch backups
+# Local scratch backups & outputs
 *.bak*
 scratch/*.bak*
+scratch/*.json
 
 # Environment and IDE
 .venv/

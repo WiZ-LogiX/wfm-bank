@@ -76,6 +76,7 @@ class CurationAuditEntry:
 class CurationFilter:
     status: str | None = None
     query: str | None = None
+    domain: str | None = None
     topic: str | None = None
     source_file: str | None = None
     knowledge_type: str | None = None
@@ -106,9 +107,12 @@ class CurationFilter:
         flags_val = data.get("exclude_quality_flags")
         exclude_flags = bool(flags_val) if isinstance(flags_val, bool) else str(flags_val).lower() in ("true", "1")
 
+        domain_val = str(data.get("domain") or "").strip().upper() or None
+
         return cls(
             status=status,
             query=str(data.get("q") or data.get("query") or "").strip() or None,
+            domain=domain_val,
             topic=str(data.get("topic") or "").strip() or None,
             source_file=str(data.get("source_file") or data.get("source") or "").strip() or None,
             knowledge_type=str(data.get("knowledge_type") or data.get("type") or "").strip().upper() or None,

@@ -3,40 +3,139 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Browse, search, and study verified WFM institutional knowledge and standards.">
+  <meta name="description" content="Browse, search, and study verified WFM institutional knowledge, formulas, and standards.">
   <title>Knowledge Bank · WFM Platform</title>
   <link rel="stylesheet" href="/static/styles.css">
   <style>
-    .search-filter-bar { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
-    .search-input-wrap { display: flex; gap: 12px; margin-bottom: 16px; }
-    .search-input-wrap input { flex: 1; padding: 10px 16px; border: 1px solid var(--line); border-radius: 9px; font-size: 14px; }
-    .topic-pills-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .topic-pill { background: #f1f5f9; border: 1px solid #cbd5e1; color: var(--ink); padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.15s; }
-    .topic-pill:hover { background: var(--teal-soft); border-color: var(--teal); color: var(--teal-dark); }
-    .topic-pill.active { background: var(--teal); border-color: var(--teal-dark); color: #fff; }
+    /* Knowledge Bank Layout & Component Styles */
+    .kb-page-header { margin-bottom: 24px; }
+    .kb-stats-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .kb-stat-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: #fff; border: 1px solid var(--line); border-radius: 999px; font-size: 11px; font-weight: 700; color: #334155; }
+    .kb-stat-badge strong { color: var(--teal-dark); font-weight: 800; }
 
-    .records-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
-    .kb-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.02); transition: transform 0.15s, border-color 0.15s; cursor: pointer; }
-    .kb-card:hover { transform: translateY(-2px); border-color: var(--teal); box-shadow: 0 6px 18px rgba(8,127,120,0.08); }
-    .kb-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
-    .kb-type-badge { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 6px; border-radius: 4px; background: #e0f2fe; color: #0369a1; }
-    .kb-card h3 { font-size: 15px; margin: 0 0 6px; color: var(--ink); line-height: 1.4; }
-    .kb-card-excerpt { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    .kb-card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); }
-    .kb-source-tag { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: #475569; }
+    /* Domain Browser Grid */
+    .domains-section { margin-bottom: 24px; }
+    .section-eyebrow-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .domains-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px; }
+    .domain-tile { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; cursor: pointer; transition: all 0.15s ease; display: flex; flex-direction: column; justify-content: space-between; min-height: 80px; position: relative; }
+    .domain-tile:hover { border-color: var(--teal); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(8,127,120,0.08); }
+    .domain-tile.active { border-color: var(--teal); background: #f0fdfa; box-shadow: 0 0 0 2px var(--teal); }
+    .domain-tile-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .domain-icon { font-size: 18px; line-height: 1; }
+    .domain-count-badge { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: #f1f5f9; color: #475569; }
+    .domain-tile.active .domain-count-badge { background: var(--teal); color: #fff; }
+    .domain-tile-title { font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+
+    /* Filter & Search Bar */
+    .filter-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-bottom: 22px; box-shadow: 0 4px 12px rgba(0,0,0,0.02); }
+    .search-row { display: flex; gap: 10px; margin-bottom: 14px; }
+    .search-box-wrap { flex: 1; position: relative; display: flex; align-items: center; }
+    .search-box-wrap input { width: 100%; padding: 11px 40px 11px 16px; border: 1px solid var(--line); border-radius: 10px; font-size: 13.5px; outline: 0; transition: border-color 0.15s; }
+    .search-box-wrap input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(8,127,120,0.1); }
+    .search-clear-btn { position: absolute; right: 12px; background: none; border: none; font-size: 14px; color: #94a3b8; cursor: pointer; display: none; padding: 4px; }
+    .search-clear-btn:hover { color: var(--ink); }
+
+    /* Faceted Pill Rows */
+    .facet-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; display: block; }
+    .pills-scroll-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; max-height: 110px; overflow-y: auto; padding-bottom: 2px; }
+    .facet-pill { background: #f8fafc; border: 1px solid #cbd5e1; color: #334155; padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.15s; white-space: nowrap; }
+    .facet-pill:hover { background: var(--teal-soft); border-color: var(--teal); color: var(--teal-dark); }
+    .facet-pill.active { background: var(--teal); border-color: var(--teal-dark); color: #fff; font-weight: 700; }
+    .facet-pill .pill-count { font-size: 9.5px; opacity: 0.85; margin-left: 4px; }
+
+    /* Active Filters Summary Bar */
+    .active-filters-bar { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid #f1f5f9; font-size: 11.5px; color: var(--muted); }
+    .active-chips-wrap { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .filter-chip { display: inline-flex; align-items: center; gap: 5px; background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 700; }
+    .filter-chip-remove { cursor: pointer; background: none; border: none; font-size: 11px; color: inherit; padding: 0 2px; font-weight: 800; }
+    .filter-chip-remove:hover { color: #082f49; }
+    .clear-all-link { color: var(--rose); text-decoration: none; font-weight: 700; font-size: 11px; margin-left: 8px; cursor: pointer; background: none; border: none; padding: 0; }
+    .clear-all-link:hover { text-decoration: underline; }
+
+    /* Canonical Knowledge Cards Grid */
+    .records-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .kb-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.02); transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s; cursor: pointer; position: relative; }
+    .kb-card:hover { transform: translateY(-3px); border-color: var(--teal); box-shadow: 0 8px 20px rgba(8,127,120,0.1); }
+    .kb-card:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+    .kb-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+    .kb-card-taxonomy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .kb-domain-badge { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal); }
+    .kb-topic-name { font-size: 11px; font-weight: 600; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .kb-type-badge { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 7px; border-radius: 6px; white-space: nowrap; }
+    .kb-type-badge.formula { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .kb-type-badge.procedure { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+    .kb-type-badge.definition { background: #f3e8ff; color: #6b21a8; border: 1px solid #e9d5ff; }
+    .kb-type-badge.concept { background: #e0e7ff; color: #3730a3; border: 1px solid #c7d2fe; }
+    .kb-type-badge.metric { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+    .kb-type-badge.rule { background: #ffedd5; color: #9a3412; border: 1px solid #fed7aa; }
+    .kb-type-badge.example { background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0; }
+
+    .kb-card h3 { font-size: 15.5px; margin: 0 0 8px; color: var(--ink); line-height: 1.35; font-weight: 700; }
+    .kb-card-summary { font-size: 12.5px; color: #475569; line-height: 1.5; margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+    /* Interactive Calculator Banner on Card */
+    .card-calc-banner { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 7px 10px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; }
+    .card-calc-label { display: flex; align-items: center; gap: 5px; font-weight: 700; color: #166534; }
+    .card-calc-btn { background: #15803d; color: #fff; text-decoration: none; padding: 3px 8px; border-radius: 5px; font-size: 10.5px; font-weight: 700; transition: background 0.15s; }
+    .card-calc-btn:hover { background: #166534; }
+
+    /* Card Footer */
+    .kb-card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid #f1f5f9; font-size: 11px; color: var(--muted); }
+    .kb-provenance-cite { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: #64748b; max-width: 65%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .kb-view-prompt { font-weight: 700; color: var(--teal); display: inline-flex; align-items: center; gap: 4px; }
+
+    /* Pagination Bar */
+    .pagination-bar { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 24px 0 36px; }
+    .pagination-info { font-size: 12px; font-weight: 600; color: var(--muted); }
 
     /* Detail Modal */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
     .modal-backdrop[hidden] { display: none; }
-    .modal-window { background: #fff; border-radius: 16px; width: min(780px, 100%); max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0,0,0,0.25); border: 1px solid var(--line); display: flex; flex-direction: column; }
-    .modal-header { padding: 20px 24px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: flex-start; }
-    .modal-body { padding: 24px; flex: 1; }
-    .modal-content-box { background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 16px; font-size: 14px; line-height: 1.6; white-space: pre-wrap; margin: 16px 0; color: var(--ink); }
-    .provenance-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 14px 16px; margin: 16px 0; }
-    .modal-actions { padding: 16px 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 0 0 16px 16px; }
-    .related-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    .related-chip { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 600; cursor: pointer; }
-    .related-chip:hover { border-color: var(--teal); color: var(--teal); }
+    .modal-window { background: #fff; border-radius: 18px; width: min(840px, 100%); max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0,0,0,0.25); border: 1px solid var(--line); display: flex; flex-direction: column; }
+    .modal-header { padding: 22px 28px 18px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .modal-breadcrumbs { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+    .modal-breadcrumbs span { color: #94a3b8; }
+    .modal-header h2 { font-size: 20px; line-height: 1.35; color: var(--ink); margin: 4px 0 8px; }
+    .modal-badges-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .authority-badge { font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; background: #f8fafc; border: 1px solid #cbd5e1; color: #475569; }
+
+    .modal-body { padding: 24px 28px; flex: 1; }
+    .modal-summary-card { background: #f0fdfa; border: 1px solid #ccfbf1; border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; font-size: 13.5px; line-height: 1.6; color: #134e4a; }
+    .modal-summary-card strong { color: var(--teal-dark); font-weight: 800; display: block; margin-bottom: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    .content-subheading { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #475569; margin: 18px 0 8px; display: block; }
+    .modal-content-box { background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 18px; font-size: 13.5px; line-height: 1.65; white-space: pre-wrap; color: var(--ink); font-family: inherit; }
+    .modal-content-box.formula-mode { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; background: #fefce8; border-color: #fef08a; color: #713f12; font-size: 13px; }
+
+    /* Modal Calculator Launcher Banner */
+    .modal-calc-callout { background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1px solid #86efac; border-radius: 12px; padding: 16px 20px; margin: 20px 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .modal-calc-info h4 { margin: 0 0 4px; font-size: 14px; color: #14532d; font-weight: 800; }
+    .modal-calc-info p { margin: 0; font-size: 12px; color: #166534; line-height: 1.4; }
+    .modal-calc-action { flex-shrink: 0; }
+    .btn-launch-calc { display: inline-flex; align-items: center; gap: 6px; background: #15803d; color: #fff; text-decoration: none; padding: 9px 15px; border-radius: 8px; font-size: 12px; font-weight: 800; transition: background 0.15s; }
+    .btn-launch-calc:hover { background: #166534; }
+
+    /* Semantic Relationships Box */
+    .semantic-relations-box { margin-top: 22px; }
+    .relationships-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-top: 8px; }
+    .relation-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; transition: all 0.15s; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; text-align: left; }
+    .relation-card:hover { border-color: var(--teal); background: var(--teal-soft); transform: translateY(-1px); }
+    .relation-badge { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 5px; border-radius: 4px; align-self: flex-start; }
+    .relation-badge.calculation { background: #fef3c7; color: #92400e; }
+    .relation-badge.prerequisite { background: #fee2e2; color: #991b1b; }
+    .relation-badge.metric { background: #dcfce7; color: #166534; }
+    .relation-badge.example { background: #e0f2fe; color: #0369a1; }
+    .relation-badge.related { background: #f1f5f9; color: #475569; }
+    .relation-title { font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+    .relation-meta { font-size: 10.5px; color: var(--muted); }
+
+    /* Provenance Box */
+    .provenance-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px 16px; margin-top: 20px; font-size: 11.5px; color: #334155; }
+    .provenance-card-header { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #15803d; margin-bottom: 6px; display: flex; align-items: center; gap: 5px; }
+
+    .modal-actions { padding: 16px 28px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 0 0 18px 18px; }
   </style>
 </head>
 <body>
@@ -49,35 +148,97 @@
   </header>
 
   <main class="page-container">
-    <div class="page-heading">
-      <h1>WFM Knowledge Bank</h1>
-      <p>Explore 1,000+ approved institutional standards, formulas, metrics, and procedures grounded in Global WFM standards.</p>
+    <div class="kb-page-header">
+      <div class="page-heading">
+        <h1>WFM Knowledge Bank</h1>
+        <p>Explore 1,000+ approved institutional standards, formulas, metrics, and procedures grounded in Global WFM standards.</p>
+      </div>
+
+      <!-- Quick Platform Stats Strip -->
+      <div class="kb-stats-strip" aria-label="Knowledge Bank overview metrics">
+        <div class="kb-stat-badge"><span>🏛️</span> <span id="stat-domains-count"><strong>11</strong> Operational Domains</span></div>
+        <div class="kb-stat-badge"><span>📜</span> <span id="stat-total-approved"><strong>1,028</strong> Verified Standards</span></div>
+        <div class="kb-stat-badge"><span>⚡</span> <span><strong>25</strong> Interactive Calculators Linked</span></div>
+        <div class="kb-stat-badge"><span>🛡️</span> <span><strong>100%</strong> Provenance Grounded</span></div>
+      </div>
     </div>
 
-    <!-- Search & Topic Filter -->
-    <section class="search-filter-bar" aria-label="Search and filter knowledge">
-      <div class="search-input-wrap">
-        <input type="text" id="kb-search-input" aria-label="Search approved knowledge records" placeholder="Search by concept, formula, keyword, or standard (e.g. shrinkage, occupancy, erlang)...">
-        <button type="button" class="primary-button" id="kb-search-btn">Search</button>
+    <!-- Domain Browser (Operational Domain Hub) -->
+    <section class="domains-section" aria-label="Operational Domains">
+      <div class="section-eyebrow-row">
+        <span class="facet-label" style="margin-bottom: 0;">Operational Domains</span>
+        <span class="muted" style="font-size: 11px;">Filter standards across the WFM lifecycle</span>
       </div>
-      <div class="topic-pills-row" id="topic-pills-container">
-        <button type="button" class="topic-pill active" data-topic="">All Approved Topics</button>
+      <div class="domains-grid" id="domains-grid">
+        <!-- Injected dynamically by knowledge.js -->
       </div>
     </section>
 
-    <!-- Records Grid -->
+    <!-- Faceted Filter & Search Panel -->
+    <section class="filter-panel" aria-label="Search and filter knowledge">
+      <!-- Search Input -->
+      <div class="search-row">
+        <div class="search-box-wrap">
+          <input type="text" id="kb-search-input" aria-label="Search approved knowledge records" placeholder="Search by concept, formula, metric, or procedure (e.g. shrinkage, occupancy, erlang, attrition)...">
+          <button type="button" class="search-clear-btn" id="kb-search-clear-btn" aria-label="Clear search input">✕</button>
+        </div>
+        <button type="button" class="primary-button" id="kb-search-btn">Search</button>
+      </div>
+
+      <!-- Topic Sub-Filters Row -->
+      <div>
+        <span class="facet-label" id="topics-facet-heading">Topics in Selected Domain</span>
+        <div class="pills-scroll-row" id="topic-pills-container">
+          <button type="button" class="facet-pill active" data-topic="">All Topics</button>
+        </div>
+      </div>
+
+      <!-- Knowledge Type Sub-Filters Row -->
+      <div>
+        <span class="facet-label">Knowledge Types</span>
+        <div class="pills-scroll-row" id="type-pills-container">
+          <button type="button" class="facet-pill active" data-type="">All Types</button>
+          <button type="button" class="facet-pill" data-type="CONCEPT">Concepts</button>
+          <button type="button" class="facet-pill" data-type="DEFINITION">Definitions</button>
+          <button type="button" class="facet-pill" data-type="FORMULA">Formulas &amp; Math</button>
+          <button type="button" class="facet-pill" data-type="PROCESS">Procedures &amp; Steps</button>
+          <button type="button" class="facet-pill" data-type="METRIC">Metrics &amp; KPIs</button>
+          <button type="button" class="facet-pill" data-type="EXAMPLE">Worked Examples</button>
+          <button type="button" class="facet-pill" data-type="GOVERNANCE">Governance &amp; Policy</button>
+        </div>
+      </div>
+
+      <!-- Active Filters Summary Bar -->
+      <div class="active-filters-bar" id="active-filters-bar">
+        <div class="active-chips-wrap" id="active-chips-wrap">
+          <span id="kb-results-count-label">Showing records...</span>
+        </div>
+        <div>
+          <button type="button" class="clear-all-link" id="kb-clear-filters-link" hidden>Clear all filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Canonical Records Grid -->
     <div id="records-container">
       <div class="records-grid" id="records-grid"></div>
+    </div>
+
+    <!-- Pagination Controls -->
+    <div class="pagination-bar" id="pagination-bar" hidden>
+      <button type="button" class="quiet-button" id="btn-page-prev" disabled>← Previous</button>
+      <span class="pagination-info" id="pagination-info">Page 1 of 1</span>
+      <button type="button" class="quiet-button" id="btn-page-next" disabled>Next →</button>
     </div>
 
     <!-- Empty / Error state placeholder -->
     <div id="kb-state-box" class="state-box empty" hidden>
       <div class="state-icon">🔍</div>
       <div class="state-title" id="kb-state-title">No Approved Knowledge Records Found</div>
-      <div class="state-reason" id="kb-state-reason">No approved records matched your search terms and topic filters.</div>
+      <div class="state-reason" id="kb-state-reason">No approved records matched your search terms and category filters.</div>
       <div class="state-next">What you can do next:</div>
       <div class="state-actions">
-        <button type="button" class="primary-button" id="kb-reset-btn">Clear Filters &amp; Show All</button>
+        <button type="button" class="primary-button" id="kb-reset-btn">Reset All Filters</button>
         <a class="action-btn calculator" href="/">Ask WFM Assistant ↗</a>
       </div>
     </div>
@@ -88,31 +249,60 @@
     <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-header">
         <div>
-          <span class="kb-type-badge" id="modal-type">CONCEPT</span>
-          <h2 id="modal-title" style="margin-top: 6px; font-size: 20px;">Knowledge Record</h2>
-          <span class="eyebrow" id="modal-topic" style="margin-top: 4px; display: inline-block;">Topic</span>
+          <div class="modal-breadcrumbs" id="modal-breadcrumbs">
+            <span id="modal-crumb-domain">Domain</span> <span>›</span> <span id="modal-crumb-topic">Topic</span>
+          </div>
+          <h2 id="modal-title">Knowledge Standard</h2>
+          <div class="modal-badges-row">
+            <span class="kb-type-badge" id="modal-type">CONCEPT</span>
+            <span class="authority-badge" id="modal-authority">GLOBAL STANDARD</span>
+            <span class="authority-badge" style="color: #166534; border-color: #bbf7d0; background: #f0fdf4;">APPROVED</span>
+          </div>
         </div>
         <button type="button" class="quiet-button" id="modal-close-btn" aria-label="Close dialog">✕ Close</button>
       </div>
+
       <div class="modal-body">
+        <!-- Summary Callout -->
+        <div class="modal-summary-card" id="modal-summary-card">
+          <strong>Executive Summary</strong>
+          <span id="modal-summary-text">Synopsis</span>
+        </div>
+
+        <!-- Connected Deterministic Calculator Launcher Banner (if applicable) -->
+        <div class="modal-calc-callout" id="modal-calc-callout" hidden>
+          <div class="modal-calc-info">
+            <h4 id="modal-calc-title">Interactive Calculator Available</h4>
+            <p id="modal-calc-desc">This standard is connected to an authoritative, zero-hallucination deterministic calculation engine.</p>
+          </div>
+          <div class="modal-calc-action">
+            <a class="btn-launch-calc" id="modal-calc-btn" href="#">Run Calculator ↗</a>
+          </div>
+        </div>
+
+        <!-- Full Verified Content -->
+        <span class="content-subheading">Verified Standard &amp; Reference Content</span>
         <div class="modal-content-box" id="modal-content">Loading content…</div>
 
-        <!-- Provenance Box -->
-        <div class="provenance-box">
-          <p class="eyebrow" style="color: #166534;">Source Provenance &amp; Verification</p>
-          <div id="modal-provenance" style="font-size: 12px; color: #1e293b; margin-top: 6px;"></div>
+        <!-- Semantic Relationships Network -->
+        <div class="semantic-relations-box" id="modal-relations-box">
+          <span class="content-subheading">Semantic Relationships &amp; Connected Standards</span>
+          <div class="relationships-grid" id="modal-related-chips"></div>
         </div>
 
-        <!-- Related Knowledge -->
-        <div id="modal-related-section" style="margin-top: 18px;">
-          <p class="eyebrow">Related Approved Knowledge</p>
-          <div class="related-chips" id="modal-related-chips"></div>
+        <!-- Provenance & Governance Card -->
+        <div class="provenance-card">
+          <div class="provenance-card-header">
+            <span>🛡️</span> Verified Source Provenance
+          </div>
+          <div id="modal-provenance" style="line-height: 1.5;"></div>
         </div>
       </div>
+
       <div class="modal-actions">
-        <div style="display: flex; gap: 8px;">
-          <a class="action-btn practice" id="modal-practice-btn" href="#">Practice this Topic ↗</a>
-          <a class="action-btn calculator" id="modal-ask-btn" href="#">Ask WFM about this ↗</a>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a class="action-btn practice" id="modal-practice-btn" href="#">Practice in Quiz ↗</a>
+          <a class="action-btn calculator" id="modal-ask-btn" href="#">Ask WFM Assistant ↗</a>
         </div>
         <button type="button" class="quiet-button" id="modal-done-btn">Done</button>
       </div>
