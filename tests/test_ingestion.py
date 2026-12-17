@@ -5,9 +5,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from openpyxl import Workbook
-from openpyxl.worksheet.formula import ArrayFormula, DataTableFormula
-from openpyxl.worksheet.table import Table, TableStyleInfo
+try:
+    from openpyxl import Workbook
+    from openpyxl.worksheet.formula import ArrayFormula, DataTableFormula
+    from openpyxl.worksheet.table import Table, TableStyleInfo
+except ImportError:
+    Workbook = ArrayFormula = DataTableFormula = Table = TableStyleInfo = None
 
 from wfm_ingestion.excel_parser import _as_text, parse_excel
 from wfm_ingestion.markdown_parser import parse_markdown
@@ -88,6 +91,10 @@ A: Capacity divided by requirement.
 
 
 class ExcelParserTests(unittest.TestCase):
+    def setUp(self) -> None:
+        if Workbook is None:
+            self.skipTest("openpyxl is not installed")
+
     def test_formula_objects_use_stable_text_instead_of_memory_addresses(self) -> None:
         array_formula = ArrayFormula(ref="B2:B3", text="=A2:A3*2")
         data_table_formula = DataTableFormula(ref="C2:C3", r1="A1", r2="B1")
