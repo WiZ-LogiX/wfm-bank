@@ -350,7 +350,9 @@ class AskWfmApplication:
 
         normalized = dict(inputs)
 
-        # Aliases mapping (alias -> canonical parameter name)
+        # Aliases mapping (spec/caller id -> canonical parameter name).
+        # Renaming is parameter-name-aware: when the calculator function directly
+        # accepts the incoming name as a parameter, the value is left untouched.
         alias_map = {
             "offered_volume": "volume",
             "offered_calls": "volume",
@@ -368,12 +370,16 @@ class AskWfmApplication:
             "wrap_up_seconds": "acw_time",
             "num_agents": "agents",
             "paid_present_hours_excl_nht": "paid_present_hours",
+            "present_hours_excl_nht": "present_hours",
+            "in_adherence_minutes": "adherent_minutes",
+            "total_delivered_minutes": "actual_work_minutes",
+            "scheduled_minutes": "scheduled_work_minutes",
             "billable_revenue": "net_revenue",
             "base_revenue": "baseline_revenue",
         }
 
         for alias, target in alias_map.items():
-            if alias in normalized:
+            if alias in normalized and alias not in param_names:
                 val = normalized.pop(alias)
                 if target not in normalized:
                     normalized[target] = val
