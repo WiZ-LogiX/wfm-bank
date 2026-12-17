@@ -596,6 +596,30 @@ class AskWfmRequestHandler(BaseHTTPRequestHandler):
                     })
                 return
 
+            if path == "/v1/capacity/plan":
+                try:
+                    response = self.server.application.plan_capacity(payload)
+                except (ValueError, CalculationValidationError, CalculationError, TypeError) as exc:
+                    self._send_json(HTTPStatus.UNPROCESSABLE_ENTITY, {
+                        "error": "invalid_request",
+                        "message": str(exc),
+                    })
+                    return
+                self._send_json(HTTPStatus.OK, response)
+                return
+
+            if path == "/v1/capacity/batch":
+                try:
+                    response = self.server.application.batch_calculations(payload)
+                except (ValueError, CalculationValidationError, CalculationError, TypeError) as exc:
+                    self._send_json(HTTPStatus.UNPROCESSABLE_ENTITY, {
+                        "error": "invalid_request",
+                        "message": str(exc),
+                    })
+                    return
+                self._send_json(HTTPStatus.OK, response)
+                return
+
             # Practitioner & Admin Question Creation
             if path == "/api/admin/questions":
                 auth_res = self._require_role({UserRole.PRACTITIONER, UserRole.ADMIN})

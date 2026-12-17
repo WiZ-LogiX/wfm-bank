@@ -2,12 +2,14 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import os
 import threading
 from pathlib import Path
 from typing import Any, Mapping
 
 from wfm_retrieval.engine import KnowledgeIndex
+from wfm_calculations import CalculationError, CalculationValidationError
 from wfm_retrieval.models import BLOCKED_SOURCE_FLAGS
 from wfm_questions import KnowledgeSourceCatalog, OpenAICompatibleProvider, QuestionBankService, QuestionBankStore, QuestionGenerationService
 from wfm_quiz import QuizService, QuizStore
@@ -459,6 +461,259 @@ class AskWfmApplication:
         norm_inputs = self._normalize_calculator_inputs(key, inputs)
         result = execute_calculation(key, **norm_inputs)
         return result.to_dict()
+
+    @staticmethod
+    def _plan_number(
+        payload: Mapping[str, Any],
+        name: str,
+        default: float | None = None,
+        *,
+        required: bool = False,
+        minimum: float | None = None,
+        maximum: float | None = None,
+        label: str | None = None,
+    ) -> float | None:
+        field = label or name
+        if name not in payload or payload[name] is None:
+            if required:
+                raise ValueError(f"{field} is required")
+            return default
+        raw = payload[name]
+        if isinstance(raw, bool) or not isinstance(raw, (int, float, str)):
+            raise ValueError(f"{field} must be a finite number")
+        try:
+            value = float(raw)
+        except (ValueError, TypeError) as exc:
+            raise ValueError(f"{field} must be a finite number") from exc
+        if not math.isfinite(value):
+            raise ValueError(f"{field} must be a finite number")
+        if minimum is not None and value < minimum:
+            raise ValueError(f"{field} must be at least {minimum}")
+        if maximum is not None and value > maximum:
+            raise ValueError(f"{field} must be at most {maximum}")
+        return value
+
+    def plan_capacity(self, payload: Mapping[str, Any]) -> dict:
+        if not isinstance(payload, Mapping):
+            raise ValueError("request body must be a JSON object")
+        allowed = {
+            "volume", "offered_volume", "aht_seconds", "interval_seconds",
+            "target_seconds", "target_service_level", "max_occupancy",
+            "abandonment_rate", "concurrency", "shrinkage", "weekly_fte_hours",
+            "total_direct_costs", "direct_labor_cost", "currency",
+        }
+        unknown = sorted(set(payload) - allowed)
+        if unknown:
+            raise ValueError(f"Unknown request field(s): {', '.join(unknown)}")
+
+        volume_raw = payload.get("volume", payload.get("offered_volume"))
+        volume = self._plan_number({"volume": volume_raw}, "volume", required=True)
+        assert volume is not None
+        if volume <= 0:
+            raise ValueError("volume must be greater than 0")
+        aht_seconds = self._plan_number(payload, "aht_seconds", required=True, minimum=0.000001)
+        interval_seconds = self._plan_number(payload, "interval_seconds", required=True, minimum=0.000001)
+        target_seconds = self._plan_number(payload, "target_seconds", 20.0, minimum=0.0)
+        target_service_level = self._plan_number(payload, "target_service_level", 0.80, minimum=0.000001, maximum=1.0)
+        max_occupancy = self._plan_number(payload, "max_occupancy", None, minimum=0.000001, maximum=1.0)
+        abandonment_rate = self._plan_number(payload, "abandonment_rate", 0.0, minimum=0.0, maximum=1.0)
+        concurrency = self._plan_number(payload, "concurrency", 1.0, minimum=0.000001)
+        weekly_fte_hours = self._plan_number(payload, "weekly_fte_hours", 40.0, minimum=0.000001)
+        total_direct_costs = self._plan_number(
+            payload,
+            "total_direct_costs",
+            None,
+            minimum=0.0,
+            label="total_direct_costs",
+        )
+        if total_direct_costs is None and payload.get("direct_labor_cost") is not None:
+            total_direct_costs = self._plan_number(payload, "direct_labor_cost", None, minimum=0.0)
+
+        shrinkage_raw = payload.get("shrinkage") or {}
+        if not isinstance(shrinkage_raw, Mapping):
+            raise ValueError("shrinkage must be a JSON object")
+        shrinkage_unknown = sorted(set(shrinkage_raw) - {
+            "in_office_rate", "unplanned_out_rate", "planned_out_rate",
+            "in_office", "unplanned_out", "planned_out",
+        })
+        if shrinkage_unknown:
+            raise ValueError(f"Unknown shrinkage field(s): {', '.join(shrinkage_unknown)}")
+        in_office_rate = self._plan_number(
+            {"v": shrinkage_raw.get("in_office_rate", shrinkage_raw.get("in_office", 0.0))},
+            "v", 0.0, minimum=0.0, maximum=1.0, label="shrinkage.in_office_rate",
+        )
+        unplanned_out_rate = self._plan_number(
+            {"v": shrinkage_raw.get("unplanned_out_rate", shrinkage_raw.get("unplanned_out", 0.0))},
+            "v", 0.0, minimum=0.0, maximum=1.0, label="shrinkage.unplanned_out_rate",
+        )
+        planned_out_rate = self._plan_number(
+            {"v": shrinkage_raw.get("planned_out_rate", shrinkage_raw.get("planned_out", 0.0))},
+            "v", 0.0, minimum=0.0, maximum=1.0, label="shrinkage.planned_out_rate",
+        )
+        currency = str(payload.get("currency") or "USD").strip().upper()
+        if not currency or len(currency) > 8:
+            raise ValueError("currency must be a short currency code")
+
+        steps: list[dict[str, Any]] = []
+        workload_res = self.run_calculator("calculate_workload", {
+            "offered_volume": volume,
+            "aht_seconds": aht_seconds,
+            "abandonment_rate": abandonment_rate,
+            "concurrency": concurrency,
+            "interval_seconds": interval_seconds,
+        })
+        steps.append({"key": "calculate_workload", **workload_res})
+        wo = workload_res["outputs"]
+        workload_minutes = wo["workload_minutes"]
+        workload_hours = wo["workload_hours"]
+        traffic_intensity = wo["traffic_intensity_erlangs"]
+        effective_aht_seconds = wo["effective_aht_seconds"]
+        handled_volume = wo["handled_volume"]
+
+        base_res = self.run_calculator("calculate_base_fte", {
+            "workload_minutes": workload_minutes,
+            "interval_minutes": interval_seconds / 60.0,
+        })
+        steps.append({"key": "calculate_base_fte", **base_res})
+        base_fte = base_res["result"]
+
+        multi_res = self.run_calculator("calculate_multi_tier_shrinkage", {
+            "net_value": base_fte,
+            "in_office_rate": in_office_rate,
+            "unplanned_out_rate": unplanned_out_rate,
+            "planned_out_rate": planned_out_rate,
+            "unit": "FTE",
+        })
+        steps.append({"key": "calculate_multi_tier_shrinkage", **multi_res})
+        gross_fte = multi_res["result"]
+        effective_shrinkage_rate = multi_res["outputs"]["effective_shrinkage_rate"]
+
+        staffing_inputs: dict[str, Any] = {
+            "traffic_intensity": traffic_intensity,
+            "aht_seconds": effective_aht_seconds,
+            "target_seconds": target_seconds,
+            "target_service_level": target_service_level,
+            "interval_seconds": interval_seconds,
+        }
+        if max_occupancy is not None:
+            staffing_inputs["max_occupancy"] = max_occupancy
+        staffing_res = self.run_calculator("erlang_c_staffing", staffing_inputs)
+        steps.append({"key": "erlang_c_staffing", **staffing_res})
+        agents_required = staffing_res["outputs"]["required_agents"]
+
+        fte_shrink_res = self.run_calculator("fte_with_shrinkage", {
+            "workload": handled_volume,
+            "aht_minutes": effective_aht_seconds / 60.0,
+            "interval_minutes": interval_seconds / 60.0,
+            "shrinkage_rate": effective_shrinkage_rate,
+        })
+        steps.append({"key": "fte_with_shrinkage", **fte_shrink_res})
+
+        metrics_res = self.run_calculator("calculate_erlang_c_metrics", {
+            "agents": agents_required,
+            "traffic_intensity": traffic_intensity,
+            "aht_seconds": effective_aht_seconds,
+            "target_seconds": target_seconds,
+        })
+        steps.append({"key": "calculate_erlang_c_metrics", **metrics_res})
+        achieved_service_level = metrics_res["outputs"]["service_level"]
+
+        production_hours = agents_required * (interval_seconds / 3600.0)
+        occupancy_res = self.run_calculator("calculate_occupancy", {
+            "transaction_hours": workload_hours,
+            "production_hours": production_hours,
+        })
+        steps.append({"key": "calculate_occupancy", **occupancy_res})
+        occupancy = occupancy_res["result"]
+
+        paid_present_hours = gross_fte * weekly_fte_hours
+        cost_per_pph = None
+        if total_direct_costs is not None:
+            cost_res = self.run_calculator("calculate_direct_cost_pph", {
+                "total_direct_costs": total_direct_costs,
+                "paid_present_hours": paid_present_hours,
+                "currency": currency,
+            })
+            steps.append({"key": "calculate_direct_cost_pph", **cost_res})
+            cost_per_pph = cost_res["result"]
+        else:
+            steps.append({
+                "key": "calculate_direct_cost_pph",
+                "status": "SKIPPED",
+                "result": None,
+                "result_unit": f"{currency}/hour",
+                "inputs": {
+                    "total_direct_costs": None,
+                    "paid_present_hours": paid_present_hours,
+                    "currency": currency,
+                },
+                "reason": "total_direct_costs was not provided",
+            })
+
+        return {
+            "workload": workload_res["result"],
+            "workload_hours": workload_hours,
+            "base_fte": base_fte,
+            "gross_fte": gross_fte,
+            "agents_required": agents_required,
+            "achieved_service_level": achieved_service_level,
+            "occupancy": occupancy,
+            "cost_per_pph": cost_per_pph,
+            "currency": currency,
+            "weekly_fte_hours": weekly_fte_hours,
+            "steps": steps,
+        }
+
+    def batch_calculations(self, payload: Mapping[str, Any]) -> dict:
+        from wfm_calculations import REGISTRY
+        if not isinstance(payload, Mapping):
+            raise ValueError("request body must be a JSON object")
+        unknown = sorted(set(payload) - {"requests"})
+        if unknown:
+            raise ValueError(f"Unknown request field(s): {', '.join(unknown)}")
+        requests = payload.get("requests")
+        if not isinstance(requests, list) or not requests:
+            raise ValueError("requests must be a non-empty list")
+        if len(requests) > 50:
+            raise ValueError("requests must contain at most 50 items")
+        results = []
+        for index, item in enumerate(requests):
+            if not isinstance(item, Mapping):
+                results.append({
+                    "id": index,
+                    "ok": False,
+                    "error": {"code": "invalid_request", "message": "each request item must be a JSON object"},
+                })
+                continue
+            item_id = item.get("id", index)
+            key = item.get("key")
+            inputs = item.get("inputs", {})
+            if not isinstance(key, str) or key not in REGISTRY:
+                results.append({
+                    "id": item_id,
+                    "ok": False,
+                    "error": {"code": "calculator_not_found", "message": f"Unknown or unsupported calculator: {key}"},
+                })
+                continue
+            if not isinstance(inputs, Mapping):
+                results.append({
+                    "id": item_id,
+                    "key": key,
+                    "ok": False,
+                    "error": {"code": "invalid_request", "message": "inputs must be a JSON object"},
+                })
+                continue
+            try:
+                result = self.run_calculator(key, dict(inputs))
+                results.append({"id": item_id, "key": key, "ok": True, "result": result})
+            except (CalculationError, CalculationValidationError, TypeError, ValueError) as exc:
+                results.append({
+                    "id": item_id,
+                    "key": key,
+                    "ok": False,
+                    "error": {"code": "calculation_validation_failed", "message": str(exc)},
+                })
+        return {"results": results, "total": len(results)}
 
     # --- Authenticated Dashboard Facade ---
 
