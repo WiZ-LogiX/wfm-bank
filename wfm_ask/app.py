@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 import threading
 from pathlib import Path
@@ -16,6 +17,10 @@ from wfm_auth import AuthService, AuthStore, UserRole, UserStatus
 from .service import AskWfmService
 from .store import ConversationStore
 
+APP_VERSION = "0.1.0"
+DEFAULT_CORPUS_ROOT = "actual_ingestion_output"
+DEFAULT_CORPUS_VERSION = "v1"
+
 
 class AskWfmApplication:
     def __init__(
@@ -29,12 +34,20 @@ class AskWfmApplication:
         auth: AuthService | None = None,
         conflicts: list[dict[str, Any]] | None = None,
         blocked_source_document_ids: set[str] | None = None,
+        corpus_loaded: bool | None = None,
+        corpus_version: str | None = None,
+        corpus_error: str | None = None,
     ):
         self._refresh_lock = threading.RLock()
         self._conflicts = list(conflicts or ())
         self._blocked_source_document_ids = set(blocked_source_document_ids or ())
         self.service = service
-        self.knowledge_path = Path(knowledge_path)
+        self.knowledge_path = Path(knowledge_path) if knowledge_path is not None else None
+        self.corpus_loaded = bool(corpus_loaded) if corpus_loaded is not None else bool(
+            self.knowledge_path is not None and self.knowledge_path.exists()
+        )
+        self.corpus_version = corpus_version
+        self.corpus_error = corpus_error
         database_path = getattr(service.store, "path", Path("ask_wfm.sqlite3"))
         if question_bank is None:
             question_bank = QuestionBankService(QuestionBankStore(database_path), KnowledgeSourceCatalog.from_index(service.index))
@@ -89,7 +102,20 @@ class AskWfmApplication:
             "quiz": "ready",
             "curation": "ready",
             "auth": "ready",
+            "corpus_loaded": self.corpus_loaded,
         }
+
+    def healthz(self) -> dict[str, object]:
+        payload: dict[str, object] = {
+            "status": "ok",
+            "corpus_loaded": self.corpus_loaded,
+            "indexed_records": len(self.service.index.records),
+            "corpus_version": self.corpus_version,
+            "version": APP_VERSION,
+        }
+        if self.corpus_error:
+            payload["corpus_error"] = self.corpus_error
+        return payload
 
     def ask(self, payload: dict) -> dict:
         return self.service.ask(payload)
@@ -505,29 +531,68 @@ class AskWfmApplication:
         }
 
 
+def resolve_corpus_path(
+    explicit: str | Path | None = None,
+    version: str | None = None,
+) -> tuple[Path, str]:
+    """Resolve the corpus location from an explicit, versioned path.
+
+    Priority: explicit argument > WFM_CORPUS_PATH > WFM_KNOWLEDGE_JSON >
+    <WFM_CORPUS_ROOT>/<WFM_CORPUS_VERSION>/knowledge_records.json.
+    """
+    configured_version = (version or os.environ.get("WFM_CORPUS_VERSION") or "").strip()
+    if explicit is not None:
+        resolved = Path(explicit).expanduser().resolve()
+    else:
+        configured = os.environ.get("WFM_CORPUS_PATH") or os.environ.get("WFM_KNOWLEDGE_JSON")
+        if configured:
+            resolved = Path(configured).expanduser().resolve()
+        else:
+            corpus_version = configured_version or DEFAULT_CORPUS_VERSION
+            root = os.environ.get("WFM_CORPUS_ROOT") or DEFAULT_CORPUS_ROOT
+            resolved = (Path(root).expanduser().resolve() / corpus_version / "knowledge_records.json")
+    if configured_version:
+        resolved_version = configured_version
+    else:
+        parent_name = resolved.parent.name
+        resolved_version = parent_name if parent_name[:1] == "v" and parent_name[1:].isdigit() else "unversioned"
+    return resolved, resolved_version
+
+
 def create_application(
     knowledge_path: str | Path | None = None,
     database_path: str | Path | None = None,
 ) -> AskWfmApplication:
-    configured_path = knowledge_path or os.environ.get("WFM_KNOWLEDGE_JSON") or "actual_ingestion_output/knowledge_records.json"
-    resolved_knowledge_path = Path(configured_path).expanduser().resolve()
-    if not resolved_knowledge_path.exists():
-        raise FileNotFoundError(
-            f"Knowledge file not found: {resolved_knowledge_path}. Set WFM_KNOWLEDGE_JSON or pass --knowledge-json."
-        )
+    resolved_knowledge_path, corpus_version = resolve_corpus_path(knowledge_path)
     resolved_database_path = Path(database_path or os.environ.get("WFM_ASK_DB") or "ask_wfm.sqlite3").expanduser().resolve()
 
-    payload = json.loads(resolved_knowledge_path.read_text(encoding="utf-8"))
-    all_records = payload if isinstance(payload, list) else payload.get("knowledge_records", [])
-    conflicts = payload.get("conflicts", []) if isinstance(payload, Mapping) else []
+    logger = logging.getLogger(__name__)
+    all_records: list[dict[str, Any]] = []
+    conflicts: list[dict[str, Any]] = []
     blocked_ids: set[str] = set()
-    if isinstance(payload, Mapping):
-        for source in payload.get("sources", []):
-            flags = {flag.get("code") for flag in source.get("quality_flags", [])}
-            if flags & BLOCKED_SOURCE_FLAGS:
-                document_id = source.get("source_document", {}).get("source_document_id")
-                if document_id:
-                    blocked_ids.add(document_id)
+    corpus_loaded = False
+    corpus_error: str | None = None
+
+    if resolved_knowledge_path.exists():
+        try:
+            payload = json.loads(resolved_knowledge_path.read_text(encoding="utf-8"))
+            all_records = payload if isinstance(payload, list) else payload.get("knowledge_records", [])
+            conflicts = payload.get("conflicts", []) if isinstance(payload, Mapping) else []
+            if isinstance(payload, Mapping) and payload.get("corpus_version"):
+                corpus_version = str(payload["corpus_version"])
+            if isinstance(payload, Mapping):
+                for source in payload.get("sources", []):
+                    flags = {flag.get("code") for flag in source.get("quality_flags", [])}
+                    if flags & BLOCKED_SOURCE_FLAGS:
+                        document_id = source.get("source_document", {}).get("source_document_id")
+                        if document_id:
+                            blocked_ids.add(document_id)
+            corpus_loaded = True
+        except (OSError, ValueError, TypeError) as exc:
+            corpus_error = f"{type(exc).__name__}: {exc}"
+            logger.warning("Corpus could not be loaded from %s: %s", resolved_knowledge_path, corpus_error)
+    else:
+        logger.info("No corpus found at %s; starting without a knowledge index.", resolved_knowledge_path)
 
     curation_store = KnowledgeCurationStore(resolved_database_path)
     curation = KnowledgeCurationService(all_records, curation_store)
@@ -563,4 +628,7 @@ def create_application(
         auth=auth,
         conflicts=conflicts,
         blocked_source_document_ids=blocked_ids,
+        corpus_loaded=corpus_loaded,
+        corpus_version=corpus_version,
+        corpus_error=corpus_error,
     )

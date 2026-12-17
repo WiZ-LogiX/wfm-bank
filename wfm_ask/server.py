@@ -130,6 +130,10 @@ class AskWfmRequestHandler(BaseHTTPRequestHandler):
             self._send_json(HTTPStatus.OK, self.server.application.health())
             return
 
+        if path == "/v1/healthz":
+            self._send_json(HTTPStatus.OK, self.server.application.healthz())
+            return
+
         if path == "/api/auth/me":
             user, session = self._get_authenticated_user()
             if user is None or session is None:
@@ -462,6 +466,17 @@ class AskWfmRequestHandler(BaseHTTPRequestHandler):
 
             user_session = self._get_authenticated_user()
             if not self._verify_csrf(user_session[1], path):
+                return
+
+            if path == "/v1/admin/refresh":
+                auth_res = self._require_role({UserRole.ADMIN})
+                if auth_res is None:
+                    return
+                self.server.application.refresh_index()
+                self._send_json(HTTPStatus.OK, {
+                    "status": "ok",
+                    "indexed_records": len(self.server.application.service.index.records),
+                })
                 return
 
             if path == "/api/ask":
