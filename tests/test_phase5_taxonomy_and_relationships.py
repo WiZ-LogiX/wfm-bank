@@ -27,6 +27,8 @@ class TestPhase5TaxonomyAndRelationships(unittest.TestCase):
             knowledge_path=cls.knowledge_path,
             database_path=cls.db_path,
         )
+        if not cls.app.corpus_loaded:
+            raise unittest.SkipTest("LFS knowledge corpus is not loaded")
 
     def test_database_taxonomy_tables_exist_and_populated(self):
         """Verify the 4 Phase 5 SQLite tables exist and have complete coverage."""

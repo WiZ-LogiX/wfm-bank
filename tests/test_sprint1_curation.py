@@ -26,6 +26,8 @@ class Sprint1CurationTests(unittest.TestCase):
         cls.knowledge_path = Path("actual_ingestion_output/knowledge_records.json")
         cls.db_path = Path("ask_wfm.sqlite3")
         cls.app = create_application(cls.knowledge_path, cls.db_path)
+        if not cls.app.corpus_loaded:
+            raise unittest.SkipTest("LFS knowledge corpus is not loaded")
 
     def test_curation_status_distribution_exhaustive(self) -> None:
         """Verify the exact post-Sprint 1.5 status counts and total accounting."""

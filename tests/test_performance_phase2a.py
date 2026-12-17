@@ -200,6 +200,8 @@ class Phase2AOptimizationTests(unittest.TestCase):
         if prod_db.exists():
             shutil.copy2(prod_db, isolated_db)
         app = create_application(prod_json, isolated_db if isolated_db.exists() else prod_db)
+        if not app.corpus_loaded:
+            self.skipTest("LFS knowledge corpus is not loaded")
         curation_stats = app.curation.get_statistics()
         approved_count = curation_stats["status_counts"]["APPROVED"]
         # Approved records in the active retrieval index match curation

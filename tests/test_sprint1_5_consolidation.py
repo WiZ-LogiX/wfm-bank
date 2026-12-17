@@ -29,6 +29,8 @@ class Sprint15ConsolidationTests(unittest.TestCase):
         cls.knowledge_path = cls.repo_root / "actual_ingestion_output" / "knowledge_records.json"
         cls.db_path = cls.repo_root / "ask_wfm.sqlite3"
         cls.app = create_application(cls.knowledge_path, cls.db_path)
+        if not cls.app.corpus_loaded:
+            raise unittest.SkipTest("LFS knowledge corpus is not loaded")
         with open(cls.repo_root / "scratch" / "sprint1_5_consolidation_plan.json", encoding="utf-8") as f:
             cls.plan = json.load(f)
 

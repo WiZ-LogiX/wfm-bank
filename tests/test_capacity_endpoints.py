@@ -5,6 +5,7 @@ import os
 import tempfile
 import threading
 import unittest
+from decimal import Decimal, ROUND_HALF_UP
 from http.client import HTTPConnection
 from pathlib import Path
 
@@ -88,6 +89,152 @@ class CapacityEndpointTests(unittest.TestCase):
         self.assertEqual(body["agents_required"], int(body["agents_required"]))
         self.assertGreater(body["achieved_service_level"], 0)
         self.assertGreater(body["cost_per_pph"], 0)
+
+    def test_plan_golden_numbers_for_every_step(self) -> None:
+        status, body = self._post("/v1/capacity/plan", PLAN_BODY)
+        self.assertEqual(status, 200, body)
+        precision = Decimal("0.000001")
+
+        def assert_decimal(actual: object, expected: object, label: str) -> None:
+            if isinstance(actual, str):
+                self.assertEqual(actual, expected, label)
+                return
+            self.assertIsInstance(actual, (int, float), label)
+            actual_decimal = Decimal(str(actual)).quantize(precision, rounding=ROUND_HALF_UP)
+            expected_decimal = Decimal(str(expected)).quantize(precision, rounding=ROUND_HALF_UP)
+            self.assertEqual(actual_decimal, expected_decimal, label)
+
+        expected_top = {
+            "workload": "83.333333",
+            "workload_hours": "83.333333",
+            "base_fte": "83.333333",
+            "gross_fte": "114.311843",
+            "agents_required": "91",
+            "achieved_service_level": "0.814382",
+            "occupancy": "0.915751",
+            "cost_per_pph": "21.870000",
+            "currency": "USD",
+            "weekly_fte_hours": "40",
+        }
+        for field, expected in expected_top.items():
+            assert_decimal(body[field], expected, f"top.{field}")
+
+        expected_steps = {
+            "calculate_workload": {
+                "result": "83.333333",
+                "unit": "hours",
+                "outputs": {
+                    "handled_volume": "1000",
+                    "abandoned_volume": "0",
+                    "effective_aht_seconds": "300",
+                    "workload_seconds": "300000",
+                    "workload_minutes": "5000",
+                    "workload_hours": "83.333333",
+                    "traffic_intensity_erlangs": "83.333333",
+                },
+            },
+            "calculate_base_fte": {
+                "result": "83.333333",
+                "unit": "FTE",
+                "outputs": {
+                    "base_fte": "83.333333",
+                    "workload_minutes": "5000",
+                    "interval_minutes": "60",
+                },
+            },
+            "calculate_multi_tier_shrinkage": {
+                "result": "114.311843",
+                "unit": "FTE",
+                "outputs": {
+                    "production_net": "83.333333",
+                    "in_office_amount": "9.259259",
+                    "present": "92.592593",
+                    "unplanned_out_amount": "10.288066",
+                    "scheduled_net": "102.880658",
+                    "planned_out_amount": "11.431184",
+                    "scheduled_gross": "114.311843",
+                    "total_shrinkage_amount": "30.978509",
+                    "effective_shrinkage_rate": "0.271000",
+                    "effective_shrinkage_percentage": "27.1%",
+                    "combined_retention_factor": "0.729000",
+                },
+            },
+            "erlang_c_staffing": {
+                "result": "91",
+                "unit": "agents",
+                "outputs": {
+                    "required_agents": "91",
+                    "achieved_service_level": "0.814382",
+                    "achieved_service_level_percentage": "81.44%",
+                    "probability_of_wait": "0.309451",
+                    "probability_of_wait_percentage": "30.95%",
+                    "asa_seconds": "12.110000",
+                    "achieved_occupancy": "0.915751",
+                    "achieved_occupancy_percentage": "91.58%",
+                    "traffic_intensity_erlangs": "83.333333",
+                },
+            },
+            "fte_with_shrinkage": {
+                "result": "114.311843",
+                "unit": "FTE",
+                "outputs": {
+                    "workload_minutes": "5000",
+                    "base_fte": "83.333333",
+                    "adjusted_fte": "114.311843",
+                    "shrinkage_fte": "30.978509",
+                    "shrinkage_rate": "0.271000",
+                },
+            },
+            "calculate_erlang_c_metrics": {
+                "result": "0.814382",
+                "unit": "ratio",
+                "outputs": {
+                    "service_level": "0.814382",
+                    "service_level_percentage": "81.44%",
+                    "probability_of_wait": "0.309451",
+                    "probability_of_wait_percentage": "30.95%",
+                    "asa_seconds": "12.110000",
+                    "occupancy_rate": "0.915751",
+                    "occupancy_percentage": "91.58%",
+                    "agents": "91",
+                    "traffic_intensity_erlangs": "83.333333",
+                },
+            },
+            "calculate_occupancy": {
+                "result": "0.915751",
+                "unit": "ratio",
+                "outputs": {
+                    "occupancy_rate": "0.915751",
+                    "occupancy_percentage": "91.5751%",
+                    "availability_rate": "0.084249",
+                    "availability_percentage": "8.4249%",
+                    "available_hours": "7.666667",
+                    "production_hours": "91",
+                    "transaction_hours": "83.333333",
+                },
+            },
+            "calculate_direct_cost_pph": {
+                "result": "21.870000",
+                "unit": "USD/hour",
+                "outputs": {
+                    "direct_cost_per_pph": "21.870000",
+                    "total_direct_costs": "100000",
+                    "paid_present_hours": "4572.473708",
+                    "currency": "USD",
+                },
+            },
+        }
+
+        self.assertEqual([step["key"] for step in body["steps"]], list(expected_steps))
+        for step in body["steps"]:
+            expected = expected_steps[step["key"]]
+            label = step["key"]
+            self.assertEqual(step["status"], "CALCULATED", label)
+            self.assertEqual(step["result_unit"], expected["unit"], label)
+            assert_decimal(step["result"], expected["result"], f"{label}.result")
+            self.assertEqual(set(step["outputs"]), set(expected["outputs"]), f"{label}.outputs")
+            for field, value in expected["outputs"].items():
+                assert_decimal(step["outputs"][field], value, f"{label}.outputs.{field}")
 
     def test_plan_without_cost_input_returns_skipped_cost_step(self) -> None:
         payload = {k: v for k, v in PLAN_BODY.items() if k != "total_direct_costs"}
