@@ -18,6 +18,7 @@ import sqlite3
 import unittest
 from pathlib import Path
 
+from tests._temp_db import isolated_database_path
 from wfm_ask.app import create_application
 from wfm_curation.guardrails import validate_approval_guardrails
 
@@ -27,7 +28,7 @@ class Sprint15ConsolidationTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.repo_root = Path(__file__).resolve().parent.parent
         cls.knowledge_path = cls.repo_root / "actual_ingestion_output" / "knowledge_records.json"
-        cls.db_path = cls.repo_root / "ask_wfm.sqlite3"
+        cls.db_path = isolated_database_path(cls)
         cls.app = create_application(cls.knowledge_path, cls.db_path)
         if not cls.app.corpus_loaded:
             raise unittest.SkipTest("LFS knowledge corpus is not loaded")

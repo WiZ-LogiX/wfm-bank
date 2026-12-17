@@ -199,7 +199,7 @@ class Phase2AOptimizationTests(unittest.TestCase):
         isolated_db = self.temp_path / "isolated_ask_wfm.sqlite3"
         if prod_db.exists():
             shutil.copy2(prod_db, isolated_db)
-        app = create_application(prod_json, isolated_db if isolated_db.exists() else prod_db)
+        app = create_application(prod_json, isolated_db)
         if not app.corpus_loaded:
             self.skipTest("LFS knowledge corpus is not loaded")
         curation_stats = app.curation.get_statistics()

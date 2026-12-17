@@ -27,6 +27,7 @@ import unittest
 from pathlib import Path
 
 from scripts.execute_sprint2_curation import APPROVED_CANDIDATES
+from tests._temp_db import isolated_database_path
 from wfm_ask.app import create_application
 from wfm_curation.guardrails import validate_approval_guardrails
 
@@ -35,7 +36,7 @@ class Sprint2CurationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.knowledge_path = Path("actual_ingestion_output/knowledge_records.json")
-        cls.db_path = Path("ask_wfm.sqlite3")
+        cls.db_path = isolated_database_path(cls)
         cls.app = create_application(cls.knowledge_path, cls.db_path)
         if not cls.app.corpus_loaded:
             raise unittest.SkipTest("LFS knowledge corpus is not loaded")

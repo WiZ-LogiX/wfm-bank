@@ -18,6 +18,7 @@ import unittest
 from collections import Counter
 from pathlib import Path
 
+from tests._temp_db import isolated_database_path
 from wfm_ask.app import create_application
 
 
@@ -26,7 +27,9 @@ class Phase4QuestionReconciliationTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.repo_root = Path(__file__).resolve().parent.parent
         cls.knowledge_path = cls.repo_root / "actual_ingestion_output" / "knowledge_records.json"
-        cls.db_path = cls.repo_root / "ask_wfm.sqlite3"
+        cls.db_path = isolated_database_path(cls)
+        if not cls.db_path.exists():
+            raise unittest.SkipTest("Local ask_wfm.sqlite3 not present")
         cls.app = create_application(cls.knowledge_path, cls.db_path)
 
     def test_canonical_database_inventory(self) -> None:

@@ -3,11 +3,16 @@ __pycache__/
 *.py[cod]
 *$py.class
 
+# Build artifacts
+build/
+*.egg-info/
+
 # Temporary / Session data
 *_cookies.txt
 *.cookie
 
 # SQLite runtime artifacts
+ask_wfm.sqlite3
 *.sqlite3-shm
 *.sqlite3-wal
 

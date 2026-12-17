@@ -12,6 +12,7 @@ import sqlite3
 import unittest
 from pathlib import Path
 
+from tests._temp_db import isolated_database_path
 from wfm_ask.app import create_application
 from wfm_curation.models import CurationFilter
 from wfm_curation.service import KnowledgeCurationService
@@ -22,7 +23,7 @@ class TestPhase5TaxonomyAndRelationships(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.knowledge_path = Path("actual_ingestion_output/knowledge_records.json")
-        cls.db_path = Path("ask_wfm.sqlite3")
+        cls.db_path = isolated_database_path(cls)
         cls.app = create_application(
             knowledge_path=cls.knowledge_path,
             database_path=cls.db_path,
