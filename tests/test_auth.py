@@ -498,6 +498,7 @@ class TestCSRFValidation(unittest.TestCase):
 class TestAuthHttpIntegration(unittest.TestCase):
     def setUp(self) -> None:
         os.environ["WFM_ADMIN_INITIAL_PASSWORD"] = TEST_ADMIN_PASSWORD
+        os.environ["WFM_API_TOKEN"] = "auth-test-api-token"
         self.tempdir = tempfile.TemporaryDirectory()
         self.db_path = Path(self.tempdir.name) / "http_auth.sqlite3"
         self.sources = [
@@ -554,6 +555,7 @@ class TestAuthHttpIntegration(unittest.TestCase):
         self.server.shutdown()
         self.server.server_close()
         os.environ.pop("WFM_ADMIN_INITIAL_PASSWORD", None)
+        os.environ.pop("WFM_API_TOKEN", None)
         self.tempdir.cleanup()
 
     def _request(
@@ -565,6 +567,9 @@ class TestAuthHttpIntegration(unittest.TestCase):
     ) -> tuple[int, dict, dict[str, Any]]:
         conn = HTTPConnection("127.0.0.1", self.port, timeout=5)
         req_headers = {"Content-Type": "application/json"}
+        api_token = os.environ.get("WFM_API_TOKEN")
+        if api_token:
+            req_headers["Authorization"] = f"Bearer {api_token}"
         if headers:
             req_headers.update(headers)
         body = json.dumps(payload).encode("utf-8") if payload is not None else None
@@ -857,12 +862,12 @@ class TestAuthHttpIntegration(unittest.TestCase):
         self.assertEqual(status, HTTPStatus.OK)
         self.assertEqual(me["user"]["username"], "admin")
 
-        # Mutating request with Bearer token is exempt from CSRF
+        # Mutating request with the API Bearer token and an active session requires CSRF
         status, q_res, _ = self._request(
             "POST",
             "/api/ask",
             {"question": "What is shrinkage?"},
-            headers={"Authorization": f"Bearer {session_token}"},
+            headers={"Cookie": admin_cookie, "X-CSRF-Token": admin_csrf},
         )
         self.assertEqual(status, HTTPStatus.OK)
 

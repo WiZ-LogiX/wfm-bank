@@ -37,6 +37,7 @@ TEST_LEARNER_PASSWORD = "LearnerPass@2026!"
 class TestProductIntegration(unittest.TestCase):
     def setUp(self) -> None:
         os.environ["WFM_ADMIN_INITIAL_PASSWORD"] = TEST_ADMIN_PASSWORD
+        os.environ["WFM_API_TOKEN"] = "product-test-api-token"
         self.tempdir = tempfile.TemporaryDirectory()
         self.db_path = Path(self.tempdir.name) / "product_integration.sqlite3"
 
@@ -160,6 +161,7 @@ class TestProductIntegration(unittest.TestCase):
         self.server.shutdown()
         self.server.server_close()
         os.environ.pop("WFM_ADMIN_INITIAL_PASSWORD", None)
+        os.environ.pop("WFM_API_TOKEN", None)
         self.tempdir.cleanup()
 
     def _request(
@@ -171,6 +173,9 @@ class TestProductIntegration(unittest.TestCase):
     ) -> tuple[int, dict | str, dict[str, Any]]:
         conn = HTTPConnection("127.0.0.1", self.port, timeout=5)
         req_headers = {"Content-Type": "application/json"}
+        api_token = os.environ.get("WFM_API_TOKEN")
+        if api_token:
+            req_headers["Authorization"] = f"Bearer {api_token}"
         if headers:
             req_headers.update(headers)
         body = json.dumps(payload).encode("utf-8") if payload is not None else None

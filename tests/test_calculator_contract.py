@@ -40,6 +40,7 @@ class CalculatorContractTests(unittest.TestCase):
         framework_root = Path(__file__).resolve().parent.parent
         sample_corpus = framework_root / "actual_ingestion_output" / "approved_records_sample.json"
         os.environ["WFM_ADMIN_INITIAL_PASSWORD"] = "ContractTest-Admin-Password-1!"
+        os.environ["WFM_API_TOKEN"] = "contract-test-api-token"
         self.app = create_application(sample_corpus, Path(self.tempdir.name) / "contract.sqlite3")
         self.server = AskWfmHttpServer(("127.0.0.1", 0), self.app)
         self.port = self.server.server_address[1]
@@ -50,6 +51,7 @@ class CalculatorContractTests(unittest.TestCase):
         self.server.shutdown()
         self.server.server_close()
         os.environ.pop("WFM_ADMIN_INITIAL_PASSWORD", None)
+        os.environ.pop("WFM_API_TOKEN", None)
         self.tempdir.cleanup()
 
     def _post_calculate(self, key: str, payload: dict) -> tuple[int, dict]:

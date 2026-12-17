@@ -1,11 +1,18 @@
 from __future__ import annotations
 
 import argparse
+import hmac
 import json
+import math
 import mimetypes
+import os
+import threading
+import time
+from collections import deque
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from typing import Mapping
 from urllib.parse import parse_qs, unquote, urlparse
 from uuid import uuid4
 
@@ -35,12 +42,37 @@ STATIC_ROOT = Path(__file__).with_name("static").resolve()
 MAX_BODY_BYTES = 1_000_000
 
 
+class TokenRateLimiter:
+    def __init__(self, limit: int, window_seconds: float):
+        self.limit = max(1, int(limit))
+        self.window_seconds = max(0.001, float(window_seconds))
+        self._lock = threading.Lock()
+        self._hits: dict[str, deque[float]] = {}
+
+    def check(self, token: str) -> tuple[bool, int]:
+        now = time.monotonic()
+        with self._lock:
+            hits = self._hits.setdefault(token, deque())
+            cutoff = now - self.window_seconds
+            while hits and hits[0] <= cutoff:
+                hits.popleft()
+            if len(hits) >= self.limit:
+                retry_after = max(1, int(math.ceil(hits[0] + self.window_seconds - now)))
+                return False, retry_after
+            hits.append(now)
+            return True, 0
+
+
 class AskWfmHttpServer(ThreadingHTTPServer):
     allow_reuse_address = True
     daemon_threads = True
 
     def __init__(self, address: tuple[str, int], application: AskWfmApplication):
         self.application = application
+        self.api_token = (os.environ.get("WFM_API_TOKEN") or "").strip()
+        rate_limit = int(os.environ.get("WFM_API_RATE_LIMIT", "120"))
+        rate_window = float(os.environ.get("WFM_API_RATE_WINDOW_SECONDS", "60"))
+        self.rate_limiter = TokenRateLimiter(rate_limit, rate_window)
         super().__init__(address, AskWfmRequestHandler)
 
 
@@ -69,6 +101,29 @@ class AskWfmRequestHandler(BaseHTTPRequestHandler):
         if not session_token:
             return None, None
         return self.server.application.auth.validate_session(session_token) or (None, None)
+
+    def _require_api_token(self) -> str | None:
+        expected = self.server.api_token
+        header = self.headers.get("Authorization") or ""
+        presented = header[7:].strip() if header.startswith("Bearer ") else ""
+        if not expected or not presented or not hmac.compare_digest(presented, expected):
+            self._send_json(
+                HTTPStatus.UNAUTHORIZED,
+                {"error": "unauthorized", "message": "A valid Bearer API token is required."},
+            )
+            return None
+        return presented
+
+    def _enforce_api_rate_limit(self, token: str) -> bool:
+        allowed, retry_after = self.server.rate_limiter.check(token)
+        if not allowed:
+            self._send_json(
+                HTTPStatus.TOO_MANY_REQUESTS,
+                {"error": "rate_limited", "message": "API rate limit exceeded for this token."},
+                extra_headers=[("Retry-After", str(retry_after))],
+            )
+            return False
+        return True
 
     def _require_auth(self) -> tuple[User, Session] | None:
         user, session = self._get_authenticated_user()
@@ -107,8 +162,16 @@ class AskWfmRequestHandler(BaseHTTPRequestHandler):
         return user, session
 
     def _verify_csrf(self, session: Session | None, path: str) -> bool:
+        headers: Mapping[str, str] = self.headers
+        auth_header = self.headers.get("Authorization") or ""
+        presented = auth_header[7:].strip() if auth_header.startswith("Bearer ") else ""
+        expected = self.server.api_token
+        if session is not None and presented and expected and hmac.compare_digest(presented, expected):
+            # The API bearer token gates POST routes but must not disable the
+            # CSRF defense for an accompanying browser session cookie.
+            headers = {k: v for k, v in self.headers.items() if k.lower() != "authorization"}
         try:
-            validate_csrf(self.command, self.headers, session, path)
+            validate_csrf(self.command, headers, session, path)
             return True
         except CsrfValidationError as exc:
             self._send_json(HTTPStatus.FORBIDDEN, {"error": "csrf_validation_failed", "message": str(exc)})
@@ -414,6 +477,11 @@ class AskWfmRequestHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:  # noqa: N802 - stdlib handler API
         path = urlparse(self.path).path
+        api_token = self._require_api_token()
+        if api_token is None:
+            return
+        if not self._enforce_api_rate_limit(api_token):
+            return
         try:
             payload = self._read_json()
 

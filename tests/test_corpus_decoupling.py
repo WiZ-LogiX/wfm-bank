@@ -22,6 +22,7 @@ class CorpusDecouplingTests(unittest.TestCase):
         self.tempdir = tempfile.TemporaryDirectory()
         root = Path(self.tempdir.name)
         os.environ["WFM_ADMIN_INITIAL_PASSWORD"] = ADMIN_PASSWORD
+        os.environ["WFM_API_TOKEN"] = "decoupling-test-api-token"
         os.environ.pop("WFM_CORPUS_PATH", None)
         os.environ.pop("WFM_KNOWLEDGE_JSON", None)
         os.environ["WFM_CORPUS_ROOT"] = str(root / "corpora")
@@ -36,6 +37,7 @@ class CorpusDecouplingTests(unittest.TestCase):
         self.server.shutdown()
         self.server.server_close()
         os.environ.pop("WFM_ADMIN_INITIAL_PASSWORD", None)
+        os.environ.pop("WFM_API_TOKEN", None)
         os.environ.pop("WFM_CORPUS_ROOT", None)
         os.environ.pop("WFM_CORPUS_VERSION", None)
         self.tempdir.cleanup()
