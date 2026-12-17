@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wfm-bank"
+version = "0.1.0"
+description = "WFM deterministic calculation engine and knowledge API"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+wfm-ask = "wfm_ask.server:main"
+
+[tool.setuptools.packages.find]
+include = ["wfm_*"]
+
+[tool.setuptools.package-data]
+wfm_ask = ["static/*"]
