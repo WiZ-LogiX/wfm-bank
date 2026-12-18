@@ -596,6 +596,18 @@ class AskWfmRequestHandler(BaseHTTPRequestHandler):
                     })
                 return
 
+            if path == "/v1/ask":
+                try:
+                    response = self.server.application.ask_v1(payload)
+                except (ValueError, TypeError) as exc:
+                    self._send_json(HTTPStatus.UNPROCESSABLE_ENTITY, {
+                        "error": "invalid_request",
+                        "message": str(exc),
+                    })
+                    return
+                self._send_json(HTTPStatus.OK, response)
+                return
+
             if path == "/v1/capacity/plan":
                 try:
                     response = self.server.application.plan_capacity(payload)

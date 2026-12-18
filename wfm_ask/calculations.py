@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import inspect
 import re
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from typing import Any, Mapping
@@ -51,13 +52,23 @@ class CalculationEngine:
     """Run only explicitly supported calculations linked to approved formula records."""
 
     @staticmethod
+    def _registry_entry(key: str) -> Mapping[str, Any] | None:
+        try:
+            from wfm_calculations import REGISTRY
+        except Exception:
+            return None
+        return REGISTRY.get(key)
+
+    @staticmethod
     def calculation_key(record: Mapping[str, Any]) -> str | None:
         content = record.get("content") or {}
         key = content.get("calculation_key") or record.get("calculation_key")
         if not isinstance(key, str):
             return None
         key = key.strip().casefold()
-        return key if key in SUPPORTED_CALCULATIONS else None
+        if key in SUPPORTED_CALCULATIONS:
+            return key
+        return key if CalculationEngine._registry_entry(key) is not None else None
 
     @staticmethod
     def is_calculation_question(question: str) -> bool:
@@ -93,10 +104,35 @@ class CalculationEngine:
             }
 
         content = formula_record.get("content") or {}
-        required = tuple(content.get("required_inputs") or SUPPORTED_CALCULATIONS[key]["required_inputs"])
-        values = self.extract_inputs(question)
+        registry = None if key in SUPPORTED_CALCULATIONS else self._registry_entry(key)
+        if registry is None:
+            default_required = tuple(SUPPORTED_CALCULATIONS[key]["required_inputs"])
+            result_unit = SUPPORTED_CALCULATIONS[key]["result_unit"]
+            allowed_names = set(default_required)
+        else:
+            signature = inspect.signature(registry["function"])
+            default_required = tuple(
+                name
+                for name, param in signature.parameters.items()
+                if param.default is inspect.Parameter.empty
+                and param.kind
+                not in (inspect.Parameter.VAR_POSITIONAL, inspect.Parameter.VAR_KEYWORD)
+            )
+            result_unit = str(content.get("result_unit") or "value")
+            allowed_names = set(signature.parameters)
+        required = tuple(content.get("required_inputs") or default_required)
+        values: dict[str, Any] = self.extract_inputs(question)
+        if registry is not None:
+            values = {name: value for name, value in values.items() if name in allowed_names}
         try:
-            values.update(self._normalize_supplied_inputs(supplied_inputs or {}))
+            if registry is None:
+                values.update(self._normalize_supplied_inputs(supplied_inputs or {}))
+            else:
+                for raw_name, raw_value in (supplied_inputs or {}).items():
+                    name = str(raw_name).strip().casefold()
+                    if name not in allowed_names:
+                        raise CalculationError(f"unsupported calculation input: {raw_name}")
+                    values[name] = raw_value
         except CalculationError as exc:
             formula = str(
                 content.get("formula_expression")
@@ -116,7 +152,7 @@ class CalculationEngine:
                 "steps": [],
                 "errors": [str(exc)],
                 "result": None,
-                "result_unit": SUPPORTED_CALCULATIONS[key]["result_unit"],
+                "result_unit": result_unit,
             }
         missing = [name for name in required if name not in values]
         formula = str(
@@ -125,11 +161,15 @@ class CalculationEngine:
             or formula_record.get("normalized_content")
             or ""
         ).strip()
+
+        def display(value: Any) -> Any:
+            return _format_decimal(value) if isinstance(value, Decimal) else value
+
         base = {
             "calculation_key": key,
             "formula": formula,
             "required_inputs": list(required),
-            "inputs": {name: _format_decimal(values[name]) for name in values},
+            "inputs": {name: display(values[name]) for name in values},
             "missing_inputs": missing,
             "source_knowledge_version_id": formula_record.get("knowledge_version_id"),
             "steps": [],
@@ -141,20 +181,38 @@ class CalculationEngine:
                     "status": "INPUTS_REQUIRED",
                     "message": "The approved formula was found, but more inputs are required.",
                     "result": None,
-                    "result_unit": SUPPORTED_CALCULATIONS[key]["result_unit"],
+                    "result_unit": result_unit,
                 }
             )
             return base
         try:
-            self._validate_inputs(key, values)
-            result, steps = self._run(key, values)
+            if registry is None:
+                self._validate_inputs(key, values)
+                result, steps = self._run(key, values)
+            else:
+                from wfm_calculations import (
+                    CalculationError as RegistryCalculationError,
+                    CalculationValidationError as RegistryValidationError,
+                    execute_calculation,
+                )
+
+                try:
+                    calc_result = execute_calculation(key, **values)
+                except (RegistryCalculationError, RegistryValidationError) as exc:
+                    raise CalculationError(str(exc)) from exc
+                result = calc_result.result
+                steps = [
+                    f"{name} = {display(value)}"
+                    for name, value in calc_result.outputs.items()
+                    if not isinstance(value, (list, dict))
+                ]
         except CalculationError as exc:
             base.update(
                 {
                     "status": "INVALID_INPUTS",
                     "message": str(exc),
                     "result": None,
-                    "result_unit": SUPPORTED_CALCULATIONS[key]["result_unit"],
+                    "result_unit": result_unit,
                     "errors": [str(exc)],
                 }
             )
@@ -163,8 +221,8 @@ class CalculationEngine:
             {
                 "status": "CALCULATED",
                 "message": "Calculation completed using the approved formula and validated inputs.",
-                "result": _format_decimal(result),
-                "result_unit": SUPPORTED_CALCULATIONS[key]["result_unit"],
+                "result": _format_decimal(result) if isinstance(result, Decimal) else str(result),
+                "result_unit": result_unit,
                 "steps": steps,
             }
         )

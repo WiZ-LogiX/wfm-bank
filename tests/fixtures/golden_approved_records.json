@@ -1,0 +1,1356 @@
+[
+  {
+    "approval_status": "APPROVED",
+    "authority_class": "GLOBAL_STANDARD",
+    "canonical_key": "definition.erlang_c",
+    "category": "definition",
+    "claims": [
+      {
+        "answerable": false,
+        "claim_id": "claim_cd2010a0b7c30f6b5ae2fd580f93417a",
+        "claim_text": "Erlang C: an automated mathematical formula used to calculate the availability rate based on\npredefined project objectives, such as service level and service time. It is typically used for realtime transactions with a single-queue setup.\no",
+        "claim_type": "DEFINITION",
+        "displayable": false
+      }
+    ],
+    "content": {
+      "heading_path": [
+        "of workstations"
+      ],
+      "signals": [
+        "definition"
+      ],
+      "source_metadata": {
+        "block_kind": "paragraph",
+        "line_end": 2553,
+        "line_start": 2551,
+        "table": null
+      }
+    },
+    "content_hash": "e522da9c541d0c951bac1c1d1436f877",
+    "knowledge_item_id": "knowledge_item_71c9e9a26a309665696599dd3e182748",
+    "knowledge_type": "DEFINITION",
+    "knowledge_version_id": "knowledge_version_538f1de7523ea44373f09720460b7f58",
+    "lifecycle_status": "APPROVED",
+    "normalized_content": "Erlang C: an automated mathematical formula used to calculate the availability rate based on\npredefined project objectives, such as service level and service time. It is typically used for realtime transactions with a single-queue setup.\no",
+    "original_content": "Erlang C: an automated mathematical formula used to calculate the availability rate based on\npredefined project objectives, such as service level and service time. It is typically used for realtime transactions with a single-queue setup.\no",
+    "primary_topic": "routing-and-multiskill",
+    "scope": {
+      "display_name": "Global WFM scope (source inferred; review required)",
+      "scope_key": "GLOBAL",
+      "scope_type": "GLOBAL"
+    },
+    "sensitivity": "NORMAL_USER",
+    "source_quality_flags": [],
+    "source_references": [
+      {
+        "locator": {
+          "line_end": 2553,
+          "line_start": 2551,
+          "locator_type": "MARKDOWN_LINE",
+          "section_path": "of workstations"
+        },
+        "relationship_type": "DIRECT",
+        "source_document_id": "source_document_ac092aa0213603769fd530ef0d7e7c88",
+        "source_file": "wfm-reference-24.md",
+        "source_location_id": "source_location_ca4484dcca29f27881617acc4df396a6",
+        "source_revision_id": "source_revision_a1e646b092a6aa1aaa1449fc2abce40e",
+        "source_type": "MARKDOWN"
+      }
+    ],
+    "tags": [
+      "definition",
+      "formula-untested",
+      "global-standard",
+      "markdown-derived",
+      "normal-user",
+      "percentage"
+    ],
+    "title": "Erlang C",
+    "version_label": "extracted-1.0"
+  },
+  {
+    "approval_status": "APPROVED",
+    "authority_class": "GLOBAL_STANDARD",
+    "canonical_key": "concept.2_2_4_in_office_and_out_office_shrinkage_categories",
+    "category": "concept",
+    "claims": [
+      {
+        "answerable": false,
+        "claim_id": "claim_1822ec69d76922b624f27c02300de49b",
+        "claim_text": "2.2.4 In-office and Out-office Shrinkage Categories\nDepending on the specificity of the Client, there can be numerous types of in-office and out-office\nshrinkage statuses. While we recommend keeping these to a minimum, it is crucial for the entire\ncompany to try to consistently group them using standardized categories presented below:",
+        "claim_type": "CONCEPT",
+        "displayable": false
+      }
+    ],
+    "content": {
+      "heading_path": [],
+      "signals": [
+        "wfm-content"
+      ],
+      "source_metadata": {
+        "block_kind": "paragraph",
+        "line_end": 1273,
+        "line_start": 1270,
+        "table": null
+      }
+    },
+    "content_hash": "f4c867afb14b9ad8fa7ddea7e3dc6429",
+    "knowledge_item_id": "knowledge_item_92a3c52a841503fe37d60a6f70645972",
+    "knowledge_type": "CONCEPT",
+    "knowledge_version_id": "knowledge_version_7c0a374a20ea1ab31f6e2598250d2e66",
+    "lifecycle_status": "APPROVED",
+    "normalized_content": "2.2.4 In-office and Out-office Shrinkage Categories\nDepending on the specificity of the Client, there can be numerous types of in-office and out-office\nshrinkage statuses. While we recommend keeping these to a minimum, it is crucial for the entire\ncompany to try to consistently group them using standardized categories presented below:",
+    "original_content": "2.2.4 In-office and Out-office Shrinkage Categories\nDepending on the specificity of the Client, there can be numerous types of in-office and out-office\nshrinkage statuses. While we recommend keeping these to a minimum, it is crucial for the entire\ncompany to try to consistently group them using standardized categories presented below:",
+    "primary_topic": "workload-and-contact-metrics",
+    "scope": {
+      "display_name": "Global WFM scope (source inferred; review required)",
+      "scope_key": "GLOBAL",
+      "scope_type": "GLOBAL"
+    },
+    "sensitivity": "NORMAL_USER",
+    "source_quality_flags": [],
+    "source_references": [
+      {
+        "locator": {
+          "line_end": 1273,
+          "line_start": 1270,
+          "locator_type": "MARKDOWN_LINE",
+          "section_path": ""
+        },
+        "relationship_type": "DIRECT",
+        "source_document_id": "source_document_ac092aa0213603769fd530ef0d7e7c88",
+        "source_file": "wfm-reference-24.md",
+        "source_location_id": "source_location_f883df84460c4309d86481b68685ace0",
+        "source_revision_id": "source_revision_a1e646b092a6aa1aaa1449fc2abce40e",
+        "source_type": "MARKDOWN"
+      }
+    ],
+    "tags": [
+      "concept",
+      "global-standard",
+      "markdown-derived",
+      "normal-user"
+    ],
+    "title": "2.2.4 In-office and Out-office Shrinkage Categories",
+    "version_label": "extracted-1.0"
+  },
+  {
+    "approval_status": "APPROVED",
+    "authority_class": "GLOBAL_STANDARD",
+    "canonical_key": "definition.note",
+    "category": "definition",
+    "claims": [
+      {
+        "answerable": false,
+        "claim_id": "claim_eef0bdb73d2f2d8f1da969c7a64aec6e",
+        "claim_text": "Note: In some tools, this metric is calculated as Transaction Hours /\nProduction Hours. According to the BEST WFM Standard, however, this\nformula is classified as Occupancy rather than Utilization.",
+        "claim_type": "DEFINITION",
+        "displayable": false
+      }
+    ],
+    "content": {
+      "heading_path": [],
+      "signals": [
+        "definition"
+      ],
+      "source_metadata": {
+        "block_kind": "paragraph",
+        "line_end": 788,
+        "line_start": 786,
+        "table": null
+      }
+    },
+    "content_hash": "9b19d8c2536dacc9ec764dcb413e8be2",
+    "knowledge_item_id": "knowledge_item_39f304b5d97d8d8fd58bde2098280b83",
+    "knowledge_type": "DEFINITION",
+    "knowledge_version_id": "knowledge_version_182b2ee21a11e762d413eda6be6c68ea",
+    "lifecycle_status": "APPROVED",
+    "normalized_content": "Note: In some tools, this metric is calculated as Transaction Hours /\nProduction Hours. According to the BEST WFM Standard, however, this\nformula is classified as Occupancy rather than Utilization.",
+    "original_content": "Note: In some tools, this metric is calculated as Transaction Hours /\nProduction Hours. According to the BEST WFM Standard, however, this\nformula is classified as Occupancy rather than Utilization.",
+    "primary_topic": "workload-and-contact-metrics",
+    "scope": {
+      "display_name": "Global WFM scope (source inferred; review required)",
+      "scope_key": "GLOBAL",
+      "scope_type": "GLOBAL"
+    },
+    "sensitivity": "NORMAL_USER",
+    "source_quality_flags": [],
+    "source_references": [
+      {
+        "locator": {
+          "line_end": 788,
+          "line_start": 786,
+          "locator_type": "MARKDOWN_LINE",
+          "section_path": ""
+        },
+        "relationship_type": "DIRECT",
+        "source_document_id": "source_document_ac092aa0213603769fd530ef0d7e7c88",
+        "source_file": "wfm-reference-24.md",
+        "source_location_id": "source_location_c136d44f78ecd8f46193b10e9912c3fb",
+        "source_revision_id": "source_revision_a1e646b092a6aa1aaa1449fc2abce40e",
+        "source_type": "MARKDOWN"
+      }
+    ],
+    "tags": [
+      "definition",
+      "formula-untested",
+      "global-standard",
+      "markdown-derived",
+      "normal-user"
+    ],
+    "title": "Note",
+    "version_label": "extracted-1.0"
+  },
+  {
+    "approval_status": "APPROVED",
+    "authority_class": "GLOBAL_STANDARD",
+    "canonical_key": "concept.like_the_single_aht_definition",
+    "category": "concept",
+    "claims": [
+      {
+        "answerable": false,
+        "claim_id": "claim_0ff890b661f1429c969553cf89b962cb",
+        "claim_text": "Like the “Single AHT” definition\nbut divided by the concurrency\nrate\nThe sum of hours spent directly\non handling transactions",
+        "claim_type": "CONCEPT",
+        "displayable": false
+      }
+    ],
+    "content": {
+      "heading_path": [],
+      "signals": [
+        "wfm-content"
+      ],
+      "source_metadata": {
+        "block_kind": "paragraph",
+        "line_end": 1044,
+        "line_start": 1040,
+        "table": null
+      }
+    },
+    "content_hash": "aa2fbae1294f8151b1035a5b89856fb4",
+    "knowledge_item_id": "knowledge_item_3798e6f23169fa0c06cbaabe935b06f2",
+    "knowledge_type": "CONCEPT",
+    "knowledge_version_id": "knowledge_version_11d07e30dc2494ad1068e23a63a955b0",
+    "lifecycle_status": "APPROVED",
+    "normalized_content": "Like the “Single AHT” definition\nbut divided by the concurrency\nrate\nThe sum of hours spent directly\non handling transactions",
+    "original_content": "Like the “Single AHT” definition\nbut divided by the concurrency\nrate\nThe sum of hours spent directly\non handling transactions",
+    "primary_topic": "workload-and-contact-metrics",
+    "scope": {
+      "display_name": "Global WFM scope (source inferred; review required)",
+      "scope_key": "GLOBAL",
+      "scope_type": "GLOBAL"
+    },
+    "sensitivity": "NORMAL_USER",
+    "source_quality_flags": [],
+    "source_references": [
+      {
+        "locator": {
+          "line_end": 1044,
+          "line_start": 1040,
+          "locator_type": "MARKDOWN_LINE",
+          "section_path": ""
+        },
+        "relationship_type": "DIRECT",
+        "source_document_id": "source_document_ac092aa0213603769fd530ef0d7e7c88",
+        "source_file": "wfm-reference-24.md",
+        "source_location_id": "source_location_6ec06135075e2bc34ff333ae1b6d956b",
+        "source_revision_id": "source_revision_a1e646b092a6aa1aaa1449fc2abce40e",
+        "source_type": "MARKDOWN"
+      }
+    ],
+    "tags": [
+      "concept",
+      "global-standard",
+      "markdown-derived",
+      "normal-user",
+      "percentage"
+    ],
+    "title": "Like the “Single AHT” definition",
+    "version_label": "extracted-1.0"
+  },
+  {
+    "approval_status": "APPROVED",
+    "authority_class": "GLOBAL_STANDARD",
+    "canonical_key": "definition.simulation_historical_data_analysis",
+    "category": "definition",
+    "claims": [
+      {
+        "answerable": false,
+        "claim_id": "claim_25db9fc00ccc41a039a99a131ada54bc",
+        "claim_text": "Simulation / historical data analysis: involves analyzing historical data to determine optimal\navailability rate for meeting service level objectives, suitable for projects with multiple queues and\nchannels where the availability rate can be optimized through multi-skilling.\no",
+        "claim_type": "DEFINITION",
+        "displayable": false
+      }
+    ],
+    "content": {
+      "heading_path": [
+        "of workstations"
+      ],
+      "signals": [
+        "definition"
+      ],
+      "source_metadata": {
+        "block_kind": "paragraph",
+        "line_end": 2595,
+        "line_start": 2592,
+        "table": null
+      }
+    },
+    "content_hash": "9d766c780f449689aeb1cb939e0c7607",
+    "knowledge_item_id": "knowledge_item_859a56bf390a006c25b6e7a80e935419",
+    "knowledge_type": "DEFINITION",
+    "knowledge_version_id": "knowledge_version_7def944552f8b77d39345c456c1326a7",
+    "lifecycle_status": "APPROVED",
+    "normalized_content": "Simulation / historical data analysis: involves analyzing historical data to determine optimal\navailability rate for meeting service level objectives, suitable for projects with multiple queues and\nchannels where the availability rate can be optimized through multi-skilling.\no",
+    "original_content": "Simulation / historical data analysis: involves analyzing historical data to determine optimal\navailability rate for meeting service level objectives, suitable for projects with multiple queues and\nchannels where the availability rate can be optimized through multi-skilling.\no",
+    "primary_topic": "routing-and-multiskill",
+    "scope": {
+      "display_name": "Global WFM scope (source inferred; review required)",
+      "scope_key": "GLOBAL",
+      "scope_type": "GLOBAL"
+    },
+    "sensitivity": "NORMAL_USER",
+    "source_quality_flags": [],
+    "source_references": [
+      {
+        "locator": {
+          "line_end": 2595,
+          "line_start": 2592,
+          "locator_type": "MARKDOWN_LINE",
+          "section_path": "of workstations"
+        },
+        "relationship_type": "DIRECT",
+        "source_document_id": "source_document_ac092aa0213603769fd530ef0d7e7c88",
+        "source_file": "wfm-reference-24.md",
+        "source_location_id": "source_location_8158e2a69bbb7e0949af19f20591f4d2",
+        "source_revision_id": "source_revision_a1e646b092a6aa1aaa1449fc2abce40e",
+        "source_type": "MARKDOWN"
+      }
+    ],
+    "tags": [
+      "definition",
+      "global-standard",
+      "markdown-derived",
+      "normal-user",
+      "percentage"
+    ],
+    "title": "Simulation / historical data analysis",
+    "version_label": "extracted-1.0"
+  },
+  {
+    "approval_status": "APPROVED",
+    "authority_class": "GLOBAL_STANDARD",
+    "canonical_key": "definition.geographical_routing",
+    "category": "definition",
+    "claims": [
+      {
+        "answerable": false,
+        "claim_id": "claim_db49fce668503146de96c5bc554755c1",
+        "claim_text": "Geographical routing: route calls based on the customer’s geographical location to Customer\nExperts in the same region or with knowledge of local regulations and customs.",
+        "claim_type": "DEFINITION",
+        "displayable": false
+      }
+    ],
+    "content": {
+      "heading_path": [
+        "of workstations"
+      ],
+      "signals": [
+        "definition"
+      ],
+      "source_metadata": {
+        "block_kind": "paragraph",
+        "line_end": 5253,
+        "line_start": 5252,
+        "table": null
+      }
+    },
+    "content_hash": "44999a0f4685cd42dddcba2015ff57d2",
+    "knowledge_item_id": "knowledge_item_4b9b607573e13fe9aa666afffc72145e",
+    "knowledge_type": "DEFINITION",
+    "knowledge_version_id": "knowledge_version_ecc8a3724693854c3c27df617a71da0a",
+    "lifecycle_status": "APPROVED",
+    "normalized_content": "Geographical routing: route calls based on the customer’s geographical location to Customer\nExperts in the same region or with knowledge of local regulations and customs.",
+    "original_content": "Geographical routing: route calls based on the customer’s geographical location to Customer\nExperts in the same region or with knowledge of local regulations and customs.",
+    "primary_topic": "routing-and-multiskill",
+    "scope": {
+      "display_name": "Global WFM scope (source inferred; review required)",
+      "scope_key": "GLOBAL",
+      "scope_type": "GLOBAL"
+    },
+    "sensitivity": "NORMAL_USER",
+    "source_quality_flags": [],
+    "source_references": [
+      {
+        "locator": {
+          "line_end": 5253,
+          "line_start": 5252,
+          "locator_type": "MARKDOWN_LINE",
+          "section_path": "of workstations"
+        },
+        "relationship_type": "DIRECT",
+        "source_document_id": "source_document_ac092aa0213603769fd530ef0d7e7c88",
+        "source_file": "wfm-reference-24.md",
+        "source_location_id": "source_location_03de9222ec068df00ea8a3c643d0b86e",
+        "source_revision_id": "source_revision_a1e646b092a6aa1aaa1449fc2abce40e",
+        "source_type": "MARKDOWN"
+      }
+    ],
+    "tags": [
+      "definition",
+      "global-standard",
+      "markdown-derived",
+      "normal-user"
+    ],
+    "title": "Geographical routing",
+    "version_label": "extracted-1.0"
+  },
+  {
+    "approval_status": "APPROVED",
+    "authority_class": "GLOBAL_STANDARD",
+    "canonical_key": "definition.issue_severity_based_routing",
+    "category": "definition",
+    "claims": [
+      {
+        "answerable": false,
+        "claim_id": "claim_6f921d073b6a00cddb37de0c8a315d1c",
+        "claim_text": "Issue severity-based routing: prioritize interactions based on issue severity. Critical issues, like\nservice outages, are directed to specialized, dedicated teams for prompt resolution.",
+        "claim_type": "DEFINITION",
+        "displayable": false
+      }
+    ],
+    "content": {
+      "heading_path": [
+        "of workstations"
+      ],
+      "signals": [
+        "definition"
+      ],
+      "source_metadata": {
+        "block_kind": "paragraph",
+        "line_end": 5229,
+        "line_start": 5228,
+        "table": null
+      }
+    },
+    "content_hash": "06c95a5d9ff171790f2c667229f183ef",
+    "knowledge_item_id": "knowledge_item_9e25bf664c502dfe912eebbb8c7fd43e",
+    "knowledge_type": "DEFINITION",
+    "knowledge_version_id": "knowledge_version_e79d7e1f5c50369a5a7c298cb8b1e84d",
+    "lifecycle_status": "APPROVED",
+    "normalized_content": "Issue severity-based routing: prioritize interactions based on issue severity. Critical issues, like\nservice outages, are directed to specialized, dedicated teams for prompt resolution.",
+    "original_content": "Issue severity-based routing: prioritize interactions based on issue severity. Critical issues, like\nservice outages, are directed to specialized, dedicated teams for prompt resolution.",
+    "primary_topic": "routing-and-multiskill",
+    "scope": {
+      "display_name": "Global WFM scope (source inferred; review required)",
+      "scope_key": "GLOBAL",
+      "scope_type": "GLOBAL"
+    },
+    "sensitivity": "NORMAL_USER",
+    "source_quality_flags": [],
+    "source_references": [
+      {
+        "locator": {
+          "line_end": 5229,
+          "line_start": 5228,
+          "locator_type": "MARKDOWN_LINE",
+          "section_path": "of workstations"
+        },
+        "relationship_type": "DIRECT",
+        "source_document_id": "source_document_ac092aa0213603769fd530ef0d7e7c88",
+        "source_file": "wfm-reference-24.md",
+        "source_location_id": "source_location_e6869caa7d34f954baf40aeb55b33dca",
+        "source_revision_id": "source_revision_a1e646b092a6aa1aaa1449fc2abce40e",
+        "source_type": "MARKDOWN"
+      }
+    ],
+    "tags": [
+      "definition",
+      "global-standard",
+      "markdown-derived",
+      "normal-user"
+    ],
+    "title": "Issue severity-based routing",
+    "version_label": "extracted-1.0"
+  },
+  {
+    "approval_status": "APPROVED",
+    "authority_class": "GLOBAL_STANDARD",
+    "canonical_key": "procedure.of_workstations",
+    "category": "procedure",
+    "claims": [
+      {
+        "answerable": false,
+        "claim_id": "claim_f70f9d7d3513e68181baf83e451b0637",
+        "claim_text": "3.6 Vacation Planning\nOrganizing vacations by providing employees with a fair, transparent, and responsive vacation\nplanning process. This approach promotes employee well-being and job satisfaction while ensuring\nthat operational efficiency and business needs are maintained.\nThis chapter outlines the recommended approach, which should be followed once the global tool is\ndeployed or unless restricted by local regulations.",
+        "claim_type": "PROCEDURE",
+        "displayable": false
+      }
+    ],
+    "content": {
+      "heading_path": [
+        "of workstations"
+      ],
+      "signals": [
+        "procedure"
+      ],
+      "source_metadata": {
+        "block_kind": "paragraph",
+        "line_end": 5277,
+        "line_start": 5272,
+        "table": null
+      }
+    },
+    "content_hash": "3fc3d50643edfb2197906e8b1da85318",
+    "knowledge_item_id": "knowledge_item_55ba9f18901df0aa78d6948caa128fd7",
+    "knowledge_type": "PROCEDURE",
+    "knowledge_version_id": "knowledge_version_2bbff386304fd430333f0be80c8871cc",
+    "lifecycle_status": "APPROVED",
+    "normalized_content": "3.6 Vacation Planning\nOrganizing vacations by providing employees with a fair, transparent, and responsive vacation\nplanning process. This approach promotes employee well-being and job satisfaction while ensuring\nthat operational efficiency and business needs are maintained.\nThis chapter outlines the recommended approach, which should be followed once the global tool is\ndeployed or unless restricted by local regulations.",
+    "original_content": "3.6 Vacation Planning\nOrganizing vacations by providing employees with a fair, transparent, and responsive vacation\nplanning process. This approach promotes employee well-being and job satisfaction while ensuring\nthat operational efficiency and business needs are maintained.\nThis chapter outlines the recommended approach, which should be followed once the global tool is\ndeployed or unless restricted by local regulations.",
+    "primary_topic": "vacation-and-timeoff",
+    "scope": {
+      "display_name": "Global WFM scope (source inferred; review required)",
+      "scope_key": "GLOBAL",
+      "scope_type": "GLOBAL"
+    },
+    "sensitivity": "NORMAL_USER",
+    "source_quality_flags": [],
+    "source_references": [
+      {
+        "locator": {
+          "line_end": 5277,
+          "line_start": 5272,
+          "locator_type": "MARKDOWN_LINE",
+          "section_path": "of workstations"
+        },
+        "relationship_type": "DIRECT",
+        "source_document_id": "source_document_ac092aa0213603769fd530ef0d7e7c88",
+        "source_file": "wfm-reference-24.md",
+        "source_location_id": "source_location_7ebe49c10e76680c97a16567796a0eb7",
+        "source_revision_id": "source_revision_a1e646b092a6aa1aaa1449fc2abce40e",
+        "source_type": "MARKDOWN"
+      }
+    ],
+    "tags": [
+      "global-standard",
+      "markdown-derived",
+      "normal-user",
+      "procedure"
+    ],
+    "title": "of workstations",
+    "version_label": "extracted-1.0"
+  },
+  {
+    "approval_status": "APPROVED",
+    "authority_class": "GLOBAL_STANDARD",
+    "canonical_key": "definition.4_real_time_management",
+    "category": "definition",
+    "claims": [
+      {
+        "answerable": false,
+        "claim_id": "claim_064b0fd062fd899e038a87dba05ac824",
+        "claim_text": "4. Real-time management: enhances cost and revenue optimization through immediate corrective",
+        "claim_type": "DEFINITION",
+        "displayable": false
+      }
+    ],
+    "content": {
+      "heading_path": [],
+      "signals": [
+        "definition"
+      ],
+      "source_metadata": {
+        "block_kind": "ordered_list",
+        "line_end": 273,
+        "line_start": 273,
+        "table": null
+      }
+    },
+    "content_hash": "57bcbc5c49930cd27579e2339cb6ba6f",
+    "knowledge_item_id": "knowledge_item_27e8232681b1ebbd93cbf506bbaeb4b1",
+    "knowledge_type": "DEFINITION",
+    "knowledge_version_id": "knowledge_version_f1e38a2285a49180e3b860ad6cc876d5",
+    "lifecycle_status": "APPROVED",
+    "normalized_content": "4. Real-time management: enhances cost and revenue optimization through immediate corrective",
+    "original_content": "4. Real-time management: enhances cost and revenue optimization through immediate corrective",
+    "primary_topic": "financial-and-commercial-wfm",
+    "scope": {
+      "display_name": "Global WFM scope (source inferred; review required)",
+      "scope_key": "GLOBAL",
+      "scope_type": "GLOBAL"
+    },
+    "sensitivity": "NORMAL_USER",
+    "source_quality_flags": [],
+    "source_references": [
+      {
+        "locator": {
+          "line_end": 273,
+          "line_start": 273,
+          "locator_type": "MARKDOWN_LINE",
+          "section_path": ""
+        },
+        "relationship_type": "DIRECT",
+        "source_document_id": "source_document_ac092aa0213603769fd530ef0d7e7c88",
+        "source_file": "wfm-reference-24.md",
+        "source_location_id": "source_location_d6300692f600fe441c9ec4c6fa1bca3d",
+        "source_revision_id": "source_revision_a1e646b092a6aa1aaa1449fc2abce40e",
+        "source_type": "MARKDOWN"
+      }
+    ],
+    "tags": [
+      "definition",
+      "global-standard",
+      "markdown-derived",
+      "normal-user"
+    ],
+    "title": "4. Real-time management",
+    "version_label": "extracted-1.0"
+  },
+  {
+    "approval_status": "APPROVED",
+    "authority_class": "GLOBAL_STANDARD",
+    "canonical_key": "definition.5_effective_routing_queues_and_skills_management",
+    "category": "definition",
+    "claims": [
+      {
+        "answerable": false,
+        "claim_id": "claim_0246447e75db73ce9e28af96fae44bc9",
+        "claim_text": "5. Effective routing (queues and skills management): combined with a multi-skilling strategy, ensures",
+        "claim_type": "DEFINITION",
+        "displayable": false
+      }
+    ],
+    "content": {
+      "heading_path": [],
+      "signals": [
+        "definition"
+      ],
+      "source_metadata": {
+        "block_kind": "ordered_list",
+        "line_end": 275,
+        "line_start": 275,
+        "table": null
+      }
+    },
+    "content_hash": "6abaee23f50a627b5996fc2a6f72024d",
+    "knowledge_item_id": "knowledge_item_8c47072b734b7579d62fd8d6003067f8",
+    "knowledge_type": "DEFINITION",
+    "knowledge_version_id": "knowledge_version_4bcbe862c9b083a36b0af5f4ec68700d",
+    "lifecycle_status": "APPROVED",
+    "normalized_content": "5. Effective routing (queues and skills management): combined with a multi-skilling strategy, ensures",
+    "original_content": "5. Effective routing (queues and skills management): combined with a multi-skilling strategy, ensures",
+    "primary_topic": "routing-and-multiskill",
+    "scope": {
+      "display_name": "Global WFM scope (source inferred; review required)",
+      "scope_key": "GLOBAL",
+      "scope_type": "GLOBAL"
+    },
+    "sensitivity": "NORMAL_USER",
+    "source_quality_flags": [],
+    "source_references": [
+      {
+        "locator": {
+          "line_end": 275,
+          "line_start": 275,
+          "locator_type": "MARKDOWN_LINE",
+          "section_path": ""
+        },
+        "relationship_type": "DIRECT",
+        "source_document_id": "source_document_ac092aa0213603769fd530ef0d7e7c88",
+        "source_file": "wfm-reference-24.md",
+        "source_location_id": "source_location_c4e79cda8ff19e21ee8ae5264c0ed07c",
+        "source_revision_id": "source_revision_a1e646b092a6aa1aaa1449fc2abce40e",
+        "source_type": "MARKDOWN"
+      }
+    ],
+    "tags": [
+      "definition",
+      "global-standard",
+      "markdown-derived",
+      "normal-user",
+      "percentage"
+    ],
+    "title": "5. Effective routing (queues and skills management)",
+    "version_label": "extracted-1.0"
+  },
+  {
+    "approval_status": "APPROVED",
+    "authority_class": "GLOBAL_STANDARD",
+    "canonical_key": "definition.7_estimating_the_optimized_gross_margin_gm",
+    "category": "definition",
+    "claims": [
+      {
+        "answerable": false,
+        "claim_id": "claim_fb7f82b014f331ca6b92932953796464",
+        "claim_text": "7. Estimating the optimized gross margin (GM): ensures that the assumptions utilized at different",
+        "claim_type": "DEFINITION",
+        "displayable": false
+      }
+    ],
+    "content": {
+      "heading_path": [],
+      "signals": [
+        "definition"
+      ],
+      "source_metadata": {
+        "block_kind": "ordered_list",
+        "line_end": 279,
+        "line_start": 279,
+        "table": null
+      }
+    },
+    "content_hash": "7187091f237b36a97d1ecdd582445817",
+    "knowledge_item_id": "knowledge_item_30e34c8fe7c012cafcfa9b908c548a71",
+    "knowledge_type": "DEFINITION",
+    "knowledge_version_id": "knowledge_version_ecd44274e9e25ee15393d3d928b8a000",
+    "lifecycle_status": "APPROVED",
+    "normalized_content": "7. Estimating the optimized gross margin (GM): ensures that the assumptions utilized at different",
+    "original_content": "7. Estimating the optimized gross margin (GM): ensures that the assumptions utilized at different",
+    "primary_topic": "financial-and-commercial-wfm",
+    "scope": {
+      "display_name": "Global WFM scope (source inferred; review required)",
+      "scope_key": "GLOBAL",
+      "scope_type": "GLOBAL"
+    },
+    "sensitivity": "NORMAL_USER",
+    "source_quality_flags": [],
+    "source_references": [
+      {
+        "locator": {
+          "line_end": 279,
+          "line_start": 279,
+          "locator_type": "MARKDOWN_LINE",
+          "section_path": ""
+        },
+        "relationship_type": "DIRECT",
+        "source_document_id": "source_document_ac092aa0213603769fd530ef0d7e7c88",
+        "source_file": "wfm-reference-24.md",
+        "source_location_id": "source_location_d2f595e0593c07846db07346c5d2be53",
+        "source_revision_id": "source_revision_a1e646b092a6aa1aaa1449fc2abce40e",
+        "source_type": "MARKDOWN"
+      }
+    ],
+    "tags": [
+      "definition",
+      "global-standard",
+      "markdown-derived",
+      "normal-user"
+    ],
+    "title": "7. Estimating the optimized gross margin (GM)",
+    "version_label": "extracted-1.0"
+  },
+  {
+    "approval_status": "APPROVED",
+    "authority_class": "GLOBAL_STANDARD",
+    "canonical_key": "definition.1_nice_iex",
+    "category": "definition",
+    "claims": [
+      {
+        "answerable": false,
+        "claim_id": "claim_b74573341ea2d073a3faf0fd1feae85c",
+        "claim_text": "1. NICE IEX: The preferred, standard global WFM Teleperformance scheduling tool.",
+        "claim_type": "DEFINITION",
+        "displayable": false
+      }
+    ],
+    "content": {
+      "heading_path": [
+        "of workstations"
+      ],
+      "signals": [
+        "definition"
+      ],
+      "source_metadata": {
+        "block_kind": "ordered_list",
+        "line_end": 4450,
+        "line_start": 4450,
+        "table": null
+      }
+    },
+    "content_hash": "3cf492939fe17582728d9517bccfac05",
+    "knowledge_item_id": "knowledge_item_a95aeffe6092cadf9bd45ccf30ce429d",
+    "knowledge_type": "DEFINITION",
+    "knowledge_version_id": "knowledge_version_a732d74c42c8c53aa188401e544c0127",
+    "lifecycle_status": "APPROVED",
+    "normalized_content": "1. NICE IEX: The preferred, standard global WFM Teleperformance scheduling tool.",
+    "original_content": "1. NICE IEX: The preferred, standard global WFM Teleperformance scheduling tool.",
+    "primary_topic": "scheduling-and-employee-convenience",
+    "scope": {
+      "display_name": "Global WFM scope (source inferred; review required)",
+      "scope_key": "GLOBAL",
+      "scope_type": "GLOBAL"
+    },
+    "sensitivity": "NORMAL_USER",
+    "source_quality_flags": [],
+    "source_references": [
+      {
+        "locator": {
+          "line_end": 4450,
+          "line_start": 4450,
+          "locator_type": "MARKDOWN_LINE",
+          "section_path": "of workstations"
+        },
+        "relationship_type": "DIRECT",
+        "source_document_id": "source_document_ac092aa0213603769fd530ef0d7e7c88",
+        "source_file": "wfm-reference-24.md",
+        "source_location_id": "source_location_385164ee828f522baff38754559235ab",
+        "source_revision_id": "source_revision_a1e646b092a6aa1aaa1449fc2abce40e",
+        "source_type": "MARKDOWN"
+      }
+    ],
+    "tags": [
+      "definition",
+      "global-standard",
+      "markdown-derived",
+      "normal-user"
+    ],
+    "title": "1. NICE IEX",
+    "version_label": "extracted-1.0"
+  },
+  {
+    "approval_status": "APPROVED",
+    "authority_class": "GLOBAL_STANDARD",
+    "canonical_key": "definition.new_hire_training_th",
+    "category": "definition",
+    "claims": [
+      {
+        "answerable": false,
+        "claim_id": "claim_55421915f6ce41cff7eced4a4d74f59a",
+        "claim_text": "New Hire Training. This term refers to the initial training period for newly\nhired Customer Experts.",
+        "claim_type": "DEFINITION",
+        "displayable": false
+      }
+    ],
+    "content": {
+      "heading_path": [],
+      "signals": [
+        "definition"
+      ],
+      "source_metadata": {
+        "block_kind": "paragraph",
+        "line_end": 768,
+        "line_start": 767,
+        "table": null
+      }
+    },
+    "content_hash": "618103ef59d13cad872d8163e31e72fd",
+    "knowledge_item_id": "knowledge_item_55fdf22ae56db8b190c5a8c64a1742d4",
+    "knowledge_type": "DEFINITION",
+    "knowledge_version_id": "knowledge_version_c9a5016ee41e340f06f20805437a7749",
+    "lifecycle_status": "APPROVED",
+    "normalized_content": "New Hire Training. This term refers to the initial training period for newly\nhired Customer Experts.",
+    "original_content": "New Hire Training. This term refers to the initial training period for newly\nhired Customer Experts.",
+    "primary_topic": "staffing-and-training",
+    "scope": {
+      "display_name": "Global WFM scope (source inferred; review required)",
+      "scope_key": "GLOBAL",
+      "scope_type": "GLOBAL"
+    },
+    "sensitivity": "NORMAL_USER",
+    "source_quality_flags": [],
+    "source_references": [
+      {
+        "locator": {
+          "line_end": 768,
+          "line_start": 767,
+          "locator_type": "MARKDOWN_LINE",
+          "section_path": ""
+        },
+        "relationship_type": "DIRECT",
+        "source_document_id": "source_document_ac092aa0213603769fd530ef0d7e7c88",
+        "source_file": "wfm-reference-24.md",
+        "source_location_id": "source_location_0559307cb18bb58b7590588cc246dfbf",
+        "source_revision_id": "source_revision_a1e646b092a6aa1aaa1449fc2abce40e",
+        "source_type": "MARKDOWN"
+      }
+    ],
+    "tags": [
+      "definition",
+      "global-standard",
+      "markdown-derived",
+      "normal-user"
+    ],
+    "title": "New Hire Training. Th",
+    "version_label": "extracted-1.0"
+  },
+  {
+    "approval_status": "APPROVED",
+    "authority_class": "GLOBAL_STANDARD",
+    "canonical_key": "concept.paid_hours_ph_represent_the_paid_portion_of_the_scheduled_hours_gross",
+    "category": "concept",
+    "claims": [
+      {
+        "answerable": false,
+        "claim_id": "claim_f2ee7b7ea4cdba1197a40aebef9f0412",
+        "claim_text": "Paid Hours (PH) represent the paid portion of the scheduled hours gross.",
+        "claim_type": "CONCEPT",
+        "displayable": false
+      }
+    ],
+    "content": {
+      "heading_path": [],
+      "signals": [
+        "wfm-content"
+      ],
+      "source_metadata": {
+        "block_kind": "paragraph",
+        "line_end": 1175,
+        "line_start": 1175,
+        "table": null
+      }
+    },
+    "content_hash": "819c0a1df373cef31c6815934545bbec",
+    "knowledge_item_id": "knowledge_item_f15fc55249fb769ea5c17b9d9c380887",
+    "knowledge_type": "CONCEPT",
+    "knowledge_version_id": "knowledge_version_ca19f2ba380d13eb2998947036a1fc9a",
+    "lifecycle_status": "APPROVED",
+    "normalized_content": "Paid Hours (PH) represent the paid portion of the scheduled hours gross.",
+    "original_content": "Paid Hours (PH) represent the paid portion of the scheduled hours gross.",
+    "primary_topic": "scheduling-and-employee-convenience",
+    "scope": {
+      "display_name": "Global WFM scope (source inferred; review required)",
+      "scope_key": "GLOBAL",
+      "scope_type": "GLOBAL"
+    },
+    "sensitivity": "NORMAL_USER",
+    "source_quality_flags": [],
+    "source_references": [
+      {
+        "locator": {
+          "line_end": 1175,
+          "line_start": 1175,
+          "locator_type": "MARKDOWN_LINE",
+          "section_path": ""
+        },
+        "relationship_type": "DIRECT",
+        "source_document_id": "source_document_ac092aa0213603769fd530ef0d7e7c88",
+        "source_file": "wfm-reference-24.md",
+        "source_location_id": "source_location_d0aa0102f30744e8c16845fc796f16d1",
+        "source_revision_id": "source_revision_a1e646b092a6aa1aaa1449fc2abce40e",
+        "source_type": "MARKDOWN"
+      }
+    ],
+    "tags": [
+      "concept",
+      "global-standard",
+      "markdown-derived",
+      "normal-user"
+    ],
+    "title": "Paid Hours (PH) represent the paid portion of the scheduled hours gross.",
+    "version_label": "extracted-1.0"
+  },
+  {
+    "approval_status": "APPROVED",
+    "authority_class": "GLOBAL_STANDARD",
+    "canonical_key": "definition.acceptable_interval_threshold",
+    "category": "definition",
+    "claims": [
+      {
+        "answerable": false,
+        "claim_id": "claim_5d694d5d8523e9b188fe554aa5b32c7b",
+        "claim_text": "Acceptable interval threshold: interval coverage: ± X% (This means that the hours\nscheduled within each interval should be between X% and X% of the required hours for\nthat interval.).",
+        "claim_type": "DEFINITION",
+        "displayable": false
+      }
+    ],
+    "content": {
+      "heading_path": [
+        "of workstations"
+      ],
+      "signals": [
+        "definition"
+      ],
+      "source_metadata": {
+        "block_kind": "paragraph",
+        "line_end": 4050,
+        "line_start": 4048,
+        "table": null
+      }
+    },
+    "content_hash": "834d1dec431ebe648a80bfd8a48ffe8f",
+    "knowledge_item_id": "knowledge_item_2ff6bf396de9f4df20b0383084fdf6da",
+    "knowledge_type": "DEFINITION",
+    "knowledge_version_id": "knowledge_version_f1c561ddbf0b7765615443293c0c27ba",
+    "lifecycle_status": "APPROVED",
+    "normalized_content": "Acceptable interval threshold: interval coverage: ± X% (This means that the hours\nscheduled within each interval should be between X% and X% of the required hours for\nthat interval.).",
+    "original_content": "Acceptable interval threshold: interval coverage: ± X% (This means that the hours\nscheduled within each interval should be between X% and X% of the required hours for\nthat interval.).",
+    "primary_topic": "scheduling-and-employee-convenience",
+    "scope": {
+      "display_name": "Global WFM scope (source inferred; review required)",
+      "scope_key": "GLOBAL",
+      "scope_type": "GLOBAL"
+    },
+    "sensitivity": "NORMAL_USER",
+    "source_quality_flags": [],
+    "source_references": [
+      {
+        "locator": {
+          "line_end": 4050,
+          "line_start": 4048,
+          "locator_type": "MARKDOWN_LINE",
+          "section_path": "of workstations"
+        },
+        "relationship_type": "DIRECT",
+        "source_document_id": "source_document_ac092aa0213603769fd530ef0d7e7c88",
+        "source_file": "wfm-reference-24.md",
+        "source_location_id": "source_location_e05578bf217de34b5a2de1011e75cc06",
+        "source_revision_id": "source_revision_a1e646b092a6aa1aaa1449fc2abce40e",
+        "source_type": "MARKDOWN"
+      }
+    ],
+    "tags": [
+      "definition",
+      "global-standard",
+      "interval",
+      "markdown-derived",
+      "normal-user",
+      "percentage"
+    ],
+    "title": "Acceptable interval threshold",
+    "version_label": "extracted-1.0"
+  },
+  {
+    "approval_status": "APPROVED",
+    "authority_class": "GLOBAL_STANDARD",
+    "canonical_key": "formula.of_workstations",
+    "category": "formula",
+    "claims": [
+      {
+        "answerable": false,
+        "claim_id": "claim_3d4573c463a35f4803e393bcd9943f6f",
+        "claim_text": "Requirement coverage rate\nA metric representing the capacity/requirement (CAP/REQ) ratio.\nIt is required to measure a Requirement Coverage Rate on a Production hours level.\nDepending on the business model, requirement coverage rates on a different level might be tracked\nas well.\nRequirement breakdown",
+        "claim_type": "FORMULA",
+        "displayable": false
+      }
+    ],
+    "content": {
+      "heading_path": [
+        "of workstations"
+      ],
+      "signals": [
+        "formula"
+      ],
+      "source_metadata": {
+        "block_kind": "paragraph",
+        "line_end": 3262,
+        "line_start": 3257,
+        "table": null
+      }
+    },
+    "content_hash": "28d6dfec8a562df26f53f47d74aa686f",
+    "knowledge_item_id": "knowledge_item_eec5cb7ef94f0ed3ff2babbc7a909ed8",
+    "knowledge_type": "FORMULA",
+    "knowledge_version_id": "knowledge_version_84b9ed8bbb8b92c864f05d8943c31568",
+    "lifecycle_status": "APPROVED",
+    "normalized_content": "Requirement coverage rate\nA metric representing the capacity/requirement (CAP/REQ) ratio.\nIt is required to measure a Requirement Coverage Rate on a Production hours level.\nDepending on the business model, requirement coverage rates on a different level might be tracked\nas well.\nRequirement breakdown",
+    "original_content": "Requirement coverage rate\nA metric representing the capacity/requirement (CAP/REQ) ratio.\nIt is required to measure a Requirement Coverage Rate on a Production hours level.\nDepending on the business model, requirement coverage rates on a different level might be tracked\nas well.\nRequirement breakdown",
+    "primary_topic": "capacity-planning",
+    "scope": {
+      "display_name": "Global WFM scope (source inferred; review required)",
+      "scope_key": "GLOBAL",
+      "scope_type": "GLOBAL"
+    },
+    "sensitivity": "NORMAL_USER",
+    "source_quality_flags": [],
+    "source_references": [
+      {
+        "locator": {
+          "line_end": 3262,
+          "line_start": 3257,
+          "locator_type": "MARKDOWN_LINE",
+          "section_path": "of workstations"
+        },
+        "relationship_type": "DIRECT",
+        "source_document_id": "source_document_ac092aa0213603769fd530ef0d7e7c88",
+        "source_file": "wfm-reference-24.md",
+        "source_location_id": "source_location_59a3f43d9b7f0940194457d909bc4dae",
+        "source_revision_id": "source_revision_a1e646b092a6aa1aaa1449fc2abce40e",
+        "source_type": "MARKDOWN"
+      }
+    ],
+    "tags": [
+      "formula",
+      "formula-untested",
+      "global-standard",
+      "markdown-derived",
+      "normal-user",
+      "percentage"
+    ],
+    "title": "of workstations",
+    "version_label": "extracted-1.0"
+  },
+  {
+    "approval_status": "APPROVED",
+    "authority_class": "GLOBAL_STANDARD",
+    "canonical_key": "definition.benchmarking",
+    "category": "definition",
+    "claims": [
+      {
+        "answerable": false,
+        "claim_id": "claim_e924d4b339431c10395661e3c02a5254",
+        "claim_text": "Benchmarking: facilitates easy comparison with industry standards.",
+        "claim_type": "DEFINITION",
+        "displayable": false
+      }
+    ],
+    "content": {
+      "heading_path": [
+        "of workstations"
+      ],
+      "signals": [
+        "definition"
+      ],
+      "source_metadata": {
+        "block_kind": "paragraph",
+        "line_end": 2572,
+        "line_start": 2572,
+        "table": null
+      }
+    },
+    "content_hash": "01540b7cb72efb812a61d5fc7cb564e8",
+    "knowledge_item_id": "knowledge_item_3588d08d1dfa4f83539f501e6e763574",
+    "knowledge_type": "DEFINITION",
+    "knowledge_version_id": "knowledge_version_a0d73c255dc1902c94c718cb435310d1",
+    "lifecycle_status": "APPROVED",
+    "normalized_content": "Benchmarking: facilitates easy comparison with industry standards.",
+    "original_content": "Benchmarking: facilitates easy comparison with industry standards.",
+    "primary_topic": "wfm-foundations",
+    "scope": {
+      "display_name": "Global WFM scope (source inferred; review required)",
+      "scope_key": "GLOBAL",
+      "scope_type": "GLOBAL"
+    },
+    "sensitivity": "NORMAL_USER",
+    "source_quality_flags": [],
+    "source_references": [
+      {
+        "locator": {
+          "line_end": 2572,
+          "line_start": 2572,
+          "locator_type": "MARKDOWN_LINE",
+          "section_path": "of workstations"
+        },
+        "relationship_type": "DIRECT",
+        "source_document_id": "source_document_ac092aa0213603769fd530ef0d7e7c88",
+        "source_file": "wfm-reference-24.md",
+        "source_location_id": "source_location_caf9eceaab61999685a53e0436a22eaa",
+        "source_revision_id": "source_revision_a1e646b092a6aa1aaa1449fc2abce40e",
+        "source_type": "MARKDOWN"
+      }
+    ],
+    "tags": [
+      "definition",
+      "global-standard",
+      "markdown-derived",
+      "normal-user"
+    ],
+    "title": "Benchmarking",
+    "version_label": "extracted-1.0"
+  },
+  {
+    "approval_status": "APPROVED",
+    "authority_class": "GLOBAL_STANDARD",
+    "canonical_key": "definition.adaptability",
+    "category": "definition",
+    "claims": [
+      {
+        "answerable": false,
+        "claim_id": "claim_618be3f42a8bf32e83ed25edc08292e8",
+        "claim_text": "Adaptability: reveals trends and patterns over time from historical data.",
+        "claim_type": "DEFINITION",
+        "displayable": false
+      }
+    ],
+    "content": {
+      "heading_path": [
+        "of workstations"
+      ],
+      "signals": [
+        "definition"
+      ],
+      "source_metadata": {
+        "block_kind": "paragraph",
+        "line_end": 2610,
+        "line_start": 2610,
+        "table": null
+      }
+    },
+    "content_hash": "6d8a1cd4e7d2d8c2f2673bdc4292d681",
+    "knowledge_item_id": "knowledge_item_c395bfcc28eee6cb7531b6e7009bbfd3",
+    "knowledge_type": "DEFINITION",
+    "knowledge_version_id": "knowledge_version_8db2398c0c98c28831b46807f3cf8629",
+    "lifecycle_status": "APPROVED",
+    "normalized_content": "Adaptability: reveals trends and patterns over time from historical data.",
+    "original_content": "Adaptability: reveals trends and patterns over time from historical data.",
+    "primary_topic": "operational-data-and-tools",
+    "scope": {
+      "display_name": "Global WFM scope (source inferred; review required)",
+      "scope_key": "GLOBAL",
+      "scope_type": "GLOBAL"
+    },
+    "sensitivity": "NORMAL_USER",
+    "source_quality_flags": [],
+    "source_references": [
+      {
+        "locator": {
+          "line_end": 2610,
+          "line_start": 2610,
+          "locator_type": "MARKDOWN_LINE",
+          "section_path": "of workstations"
+        },
+        "relationship_type": "DIRECT",
+        "source_document_id": "source_document_ac092aa0213603769fd530ef0d7e7c88",
+        "source_file": "wfm-reference-24.md",
+        "source_location_id": "source_location_9a358488707400aa9f68b9f08d7e6df9",
+        "source_revision_id": "source_revision_a1e646b092a6aa1aaa1449fc2abce40e",
+        "source_type": "MARKDOWN"
+      }
+    ],
+    "tags": [
+      "definition",
+      "global-standard",
+      "markdown-derived",
+      "normal-user"
+    ],
+    "title": "Adaptability",
+    "version_label": "extracted-1.0"
+  },
+  {
+    "approval_status": "APPROVED",
+    "authority_class": "GLOBAL_STANDARD",
+    "canonical_key": "definition.2_consider_critical_leavers_periods_in_the_forecast",
+    "category": "definition",
+    "claims": [
+      {
+        "answerable": false,
+        "claim_id": "claim_030503b1bacf50afbb1d16751755c7fc",
+        "claim_text": "2. Consider critical leavers periods in the forecast: understand what the contract end dates are, and",
+        "claim_type": "DEFINITION",
+        "displayable": false
+      }
+    ],
+    "content": {
+      "heading_path": [
+        "of workstations"
+      ],
+      "signals": [
+        "definition"
+      ],
+      "source_metadata": {
+        "block_kind": "ordered_list",
+        "line_end": 2697,
+        "line_start": 2697,
+        "table": null
+      }
+    },
+    "content_hash": "22c44d87ff6eaab1331248ff048a5afd",
+    "knowledge_item_id": "knowledge_item_8ad5a43b52a587a54ed2601c358c0455",
+    "knowledge_type": "DEFINITION",
+    "knowledge_version_id": "knowledge_version_4c380d938d7b4a3432982363e043e82e",
+    "lifecycle_status": "APPROVED",
+    "normalized_content": "2. Consider critical leavers periods in the forecast: understand what the contract end dates are, and",
+    "original_content": "2. Consider critical leavers periods in the forecast: understand what the contract end dates are, and",
+    "primary_topic": "vacation-and-timeoff",
+    "scope": {
+      "display_name": "Global WFM scope (source inferred; review required)",
+      "scope_key": "GLOBAL",
+      "scope_type": "GLOBAL"
+    },
+    "sensitivity": "NORMAL_USER",
+    "source_quality_flags": [],
+    "source_references": [
+      {
+        "locator": {
+          "line_end": 2697,
+          "line_start": 2697,
+          "locator_type": "MARKDOWN_LINE",
+          "section_path": "of workstations"
+        },
+        "relationship_type": "DIRECT",
+        "source_document_id": "source_document_ac092aa0213603769fd530ef0d7e7c88",
+        "source_file": "wfm-reference-24.md",
+        "source_location_id": "source_location_b5550daf9d314929a0ae6f7db26ce553",
+        "source_revision_id": "source_revision_a1e646b092a6aa1aaa1449fc2abce40e",
+        "source_type": "MARKDOWN"
+      }
+    ],
+    "tags": [
+      "definition",
+      "global-standard",
+      "markdown-derived",
+      "normal-user"
+    ],
+    "title": "2. Consider critical leavers periods in the forecast",
+    "version_label": "extracted-1.0"
+  },
+  {
+    "approval_status": "APPROVED",
+    "authority_class": "GLOBAL_STANDARD",
+    "canonical_key": "definition.yearly_commitment_budget",
+    "category": "definition",
+    "claims": [
+      {
+        "answerable": false,
+        "claim_id": "claim_e32599c540bd5d98376a1cebaac031a2",
+        "claim_text": "Yearly commitment (budget): September/October for the next full year.",
+        "claim_type": "DEFINITION",
+        "displayable": false
+      }
+    ],
+    "content": {
+      "heading_path": [
+        "of workstations"
+      ],
+      "signals": [
+        "definition"
+      ],
+      "source_metadata": {
+        "block_kind": "paragraph",
+        "line_end": 2106,
+        "line_start": 2106,
+        "table": null
+      }
+    },
+    "content_hash": "8ab416f73c684b8ce0a07dc5ab96a611",
+    "knowledge_item_id": "knowledge_item_03ec503bed72897fa7a779d168d665d4",
+    "knowledge_type": "DEFINITION",
+    "knowledge_version_id": "knowledge_version_e41c7b4c50ef2d61959837ad9f2d8229",
+    "lifecycle_status": "APPROVED",
+    "normalized_content": "Yearly commitment (budget): September/October for the next full year.",
+    "original_content": "Yearly commitment (budget): September/October for the next full year.",
+    "primary_topic": "wfm-foundations",
+    "scope": {
+      "display_name": "Global WFM scope (source inferred; review required)",
+      "scope_key": "GLOBAL",
+      "scope_type": "GLOBAL"
+    },
+    "sensitivity": "NORMAL_USER",
+    "source_quality_flags": [],
+    "source_references": [
+      {
+        "locator": {
+          "line_end": 2106,
+          "line_start": 2106,
+          "locator_type": "MARKDOWN_LINE",
+          "section_path": "of workstations"
+        },
+        "relationship_type": "DIRECT",
+        "source_document_id": "source_document_ac092aa0213603769fd530ef0d7e7c88",
+        "source_file": "wfm-reference-24.md",
+        "source_location_id": "source_location_3f513806c3c41a0f3fe5ff6a26d7cc56",
+        "source_revision_id": "source_revision_a1e646b092a6aa1aaa1449fc2abce40e",
+        "source_type": "MARKDOWN"
+      }
+    ],
+    "tags": [
+      "definition",
+      "global-standard",
+      "markdown-derived",
+      "normal-user"
+    ],
+    "title": "Yearly commitment (budget)",
+    "version_label": "extracted-1.0"
+  }
+]

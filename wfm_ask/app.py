@@ -16,6 +16,7 @@ from wfm_quiz import QuizService, QuizStore
 from wfm_curation import KnowledgeCurationService, KnowledgeCurationStore
 from wfm_auth import AuthService, AuthStore, UserRole, UserStatus
 
+from .model_status import annotate_ask_response
 from .service import AskWfmService
 from .store import ConversationStore
 
@@ -121,6 +122,9 @@ class AskWfmApplication:
 
     def ask(self, payload: dict) -> dict:
         return self.service.ask(payload)
+
+    def ask_v1(self, payload: dict) -> dict:
+        return annotate_ask_response(self.service.ask(payload))
 
     def conversation(self, conversation_id: str) -> dict | None:
         if self.service.store is None:
