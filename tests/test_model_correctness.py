@@ -9,13 +9,11 @@ External reference
 ------------------
 Erlang C values are checked against `callsiq-erlang-c` v1.0.0 (MIT),
 published on npm: https://www.npmjs.com/package/callsiq-erlang-c
-(verified against https://registry.npmjs.org/callsiq-erlang-c/-/callsiq-erlang-c-1.0.0.tgz,
-sha256 of dist tarball as published by the registry).
-The package implements the textbook recursion (Erlang B via
-B(n) = A*B(n-1)/(n + A*B(n-1)), C = n*B/(n - A*(1 - B)),
-SL(t) = 1 - C*exp(-(n - A)*t/AHT), ASA = C*AHT/(n - A)),
-which is the standard M/M/m formulation (e.g. Erlang, 1917; Kleinrock,
-"Queueing Systems Vol. 1", 1975, eq. 3.42a-b for M/M/m delay probability).
+(tarball: https://registry.npmjs.org/callsiq-erlang-c/-/callsiq-erlang-c-1.0.0.tgz).
+Its source implements the textbook stable recursion — Erlang B via
+B(0) = 1; B(n) = A·B(n-1)/(n + A·B(n-1)), C(n) = n·B(n)/(n − A·(1 − B(n))),
+SL(t) = 1 − C·exp(−(n − A)·t/AHT), ASA = C·AHT/(n − A) — the standard M/M/m
+delay formulation (Erlang, 1917).
 
 Reference values (computed with the package's `calcular` at commit of
 record for v1.0.0):

@@ -1,7 +1,7 @@
 # MODELS.md — Verification status of the deterministic calculator registry
 
-Scope: the 25 keys in `wfm_calculations.REGISTRY` (exposed via `POST /v1/calculators/{key}`
-and the registry listing). "Externally verified" means a test in
+Scope: the 25 keys in `wfm_calculations.REGISTRY` (served by the server at
+`POST /api/calculators/{key}/calculate`). "Externally verified" means a test in
 `tests/test_model_correctness.py` pins the model's output to values computed by
 something outside this codebase. "Internally consistent" means the arithmetic
 identities between related models hold for every valid input (same test file),
@@ -14,7 +14,8 @@ Last updated: 2026-12-17, commit at time of writing (feat/api-v1 branch).
 
 | Key | Implementation | Status | Reason |
 |---|---|---|---|
-| `erlang_c_staffing` | `wfm_calculations/erlang_c.py::calculate_erlang_c_staffing` | **verified against external source** | Pinned in `tests/test_model_correctness.py::TestErlangCExternalReference` to values from `callsiq-erlang-c` v1.0.0 (MIT, npm: https://www.npmjs.com/package/callsiq-erlang-c): agents required (56 and 33), probability of wait, service level, ASA and occupancy for two standard cases, matched to 10 decimal places. The upstream package implements the standard M/M/m recursion (Erlang 1917; Kleinrock 1975 eq. 3.42a-b). |
+| `erlang_c_staffing` | `wfm_calculations/erlang_c.py::calculate_erlang_c_staffing` | **verified against external source** | Pinned in `tests/test_model_correctness.py::TestErlangCExternalReference` to values from `callsiq-erlang-c` v1.0.0 (MIT, npm: https://www.npmjs.com/package/callsiq-erlang-c): agents required (56 and 33), probability of wait, service level, ASA and occupancy for two standard cases, matched to 10 decimal places. The upstream package implements the standard
+stable M/M/m Erlang B/C recursion (Erlang, 1917; see its source, lines 8–29). |
 
 `calculate_erlang_c_metrics` shares `erlang_c_probability` /
 `erlang_c_service_level` / `erlang_c_asa` with the verified staffing solver, and
