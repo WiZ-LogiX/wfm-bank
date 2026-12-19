@@ -23,7 +23,7 @@ input:focus, select:focus, .question-form textarea:focus { border-color: var(--t
 .empty-state { padding: 28px 18px; color: var(--muted); font-size: 13px; text-align: center; }
 .generation-box { display: grid; gap: 11px; margin: 15px; padding: 14px; border: 1px solid #cde3e0; border-radius: 12px; background: #f8fcfb; }
 .generation-box h3 { font-size: 14px; }
-.generation-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 9px; }
+.generation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 .generation-grid label { display: grid; gap: 5px; color: var(--muted); font-size: 10px; font-weight: 800; }
 .generation-grid input, .generation-grid select { padding: 8px 9px; font-size: 11px; }
 .generation-note { line-height: 1.4; }

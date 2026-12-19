@@ -54,10 +54,18 @@ class CalculationEngine:
     def calculation_key(record: Mapping[str, Any]) -> str | None:
         content = record.get("content") or {}
         key = content.get("calculation_key") or record.get("calculation_key")
-        if not isinstance(key, str):
-            return None
-        key = key.strip().casefold()
-        return key if key in SUPPORTED_CALCULATIONS else None
+        if isinstance(key, str):
+            k = key.strip().casefold()
+            if k in SUPPORTED_CALCULATIONS:
+                return k
+        related = (record.get("related_calculators") or []) + (content.get("related_calculators") or [])
+        for item in related:
+            item_clean = str(item).strip().casefold()
+            if item_clean in SUPPORTED_CALCULATIONS:
+                return item_clean
+            if item_clean == "apply_shrinkage":
+                return "shrinkage_adjustment"
+        return None
 
     @staticmethod
     def is_calculation_question(question: str) -> bool:

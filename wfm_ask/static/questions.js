@@ -141,19 +141,121 @@
     } catch (error) { setMessage(error.message, true); }
   }
 
+  let cachedTaxonomy = null;
+
+  async function loadTaxonomy() {
+    try {
+      const data = await json("/api/knowledge?page_size=1");
+      if (data && data.taxonomy && data.taxonomy.domains) {
+        cachedTaxonomy = data.taxonomy;
+        populateTaxonomyControls(data.taxonomy);
+      }
+    } catch (e) {
+      console.warn("Could not load taxonomy:", e);
+    }
+  }
+
+  function populateTaxonomyControls(taxonomy) {
+    const domainSelect = $("generation-domain");
+    const filterTopic = $("filter-topic");
+    if (!domainSelect) return;
+
+    domainSelect.replaceChildren();
+    const allDomOpt = make("option", "", "All Playbook Domains");
+    allDomOpt.value = "";
+    domainSelect.append(allDomOpt);
+
+    taxonomy.domains.forEach((d) => {
+      const opt = make("option", "", `${d.domain_name} (${d.record_count})`);
+      opt.value = d.domain_key;
+      domainSelect.append(opt);
+    });
+
+    updateGenerationTopics();
+
+    if (filterTopic) {
+      filterTopic.replaceChildren();
+      const allOpt = make("option", "", "All topics");
+      allOpt.value = "";
+      filterTopic.append(allOpt);
+
+      const canonicalTopics = [
+        ["capacity-planning", "Capacity Planning"],
+        ["financial-and-commercial-wfm", "Financial & Commercial WFM"],
+        ["forecasting", "Forecasting"],
+        ["governance-reporting-and-audit", "Governance, Reporting & Audit"],
+        ["operational-data-and-tools", "Operational Data & Tools"],
+        ["real-time-management", "Real-Time Management"],
+        ["routing-and-multiskill", "Routing & Multi-Skilling"],
+        ["scheduling-and-employee-convenience", "Scheduling & Employee Convenience"],
+        ["staffing-and-training", "Staffing & Training"],
+        ["vacation-and-timeoff", "Vacation & Time-Off"],
+        ["wfm-foundations", "WFM Foundations"],
+        ["workload-and-contact-metrics", "Workload & Contact Metrics"],
+      ];
+      canonicalTopics.forEach(([k, label]) => {
+        const opt = make("option", "", label);
+        opt.value = k;
+        filterTopic.append(opt);
+      });
+    }
+  }
+
+  function updateGenerationTopics() {
+    const domainSelect = $("generation-domain");
+    const topicSelect = $("generation-topic");
+    if (!domainSelect || !topicSelect || !cachedTaxonomy) return;
+
+    const selectedDomain = domainSelect.value;
+    topicSelect.replaceChildren();
+
+    const defaultOpt = make("option", "", selectedDomain ? "All Topics in Domain" : "All Topics");
+    defaultOpt.value = "";
+    topicSelect.append(defaultOpt);
+
+    const domains = selectedDomain
+      ? cachedTaxonomy.domains.filter((d) => d.domain_key === selectedDomain)
+      : cachedTaxonomy.domains;
+
+    domains.forEach((d) => {
+      if (!selectedDomain && d.topics && d.topics.length > 0) {
+        const group = document.createElement("optgroup");
+        group.label = d.domain_name;
+        d.topics.forEach((t) => {
+          const opt = make("option", "", `${t.topic_name} (${t.record_count})`);
+          opt.value = t.topic_key;
+          group.append(opt);
+        });
+        topicSelect.append(group);
+      } else if (selectedDomain && d.topics) {
+        d.topics.forEach((t) => {
+          const opt = make("option", "", `${t.topic_name} (${t.record_count})`);
+          opt.value = t.topic_key;
+          topicSelect.append(opt);
+        });
+      }
+    });
+  }
+
   async function generateQuestions() {
     const createdBy = $("created-by").value.trim();
     if (!createdBy) { setMessage("Enter Created by before generating draft questions.", true); $("created-by").focus(); return; }
     const button = $("generate-questions"); button.disabled = true; setMessage("Generating draft questions from approved knowledge…");
     try {
+      const domainVal = $("generation-domain") ? $("generation-domain").value : "";
+      const topicVal = $("generation-topic") ? $("generation-topic").value : "";
+      const keywordVal = $("generation-keyword") ? $("generation-keyword").value.trim() : "";
+      const resolvedTopic = topicVal || keywordVal || "";
       const response = await json("/api/admin/questions/generate", {
         method: "POST",
         body: JSON.stringify({
-          topic: $("generation-topic").value,
+          domain: domainVal,
+          topic: resolvedTopic,
           difficulty: $("generation-difficulty").value,
           question_type: $("generation-type").value,
           number: Number($("generation-number").value),
           created_by: createdBy,
+          seed: Date.now(),
         }),
       });
       await loadList();
@@ -253,6 +355,9 @@
     }
   }
 
+  const genDom = $("generation-domain");
+  if (genDom) genDom.addEventListener("change", updateGenerationTopics);
+
   fields.forEach((id) => $(id).addEventListener("input", renderPreview));
   $("question-form").addEventListener("submit", save); $("new-question").addEventListener("click", resetForm); $("find-sources").addEventListener("click", findSources);
   $("generate-questions").addEventListener("click", generateQuestions);
@@ -265,7 +370,12 @@
 
   ["filter-query", "filter-status", "filter-type", "filter-cognitive-level", "filter-difficulty", "filter-topic"].forEach((id) => {
     const el = $(id);
-    if (el) el.addEventListener("input", () => loadList().catch((error) => setMessage(error.message, true)));
+    if (el) {
+      el.addEventListener("input", () => loadList().catch((error) => setMessage(error.message, true)));
+      el.addEventListener("change", () => loadList().catch((error) => setMessage(error.message, true)));
+    }
   });
-  resetForm(); loadList().catch((error) => setMessage(error.message, true));
+  resetForm();
+  loadTaxonomy();
+  loadList().catch((error) => setMessage(error.message, true));
 })();

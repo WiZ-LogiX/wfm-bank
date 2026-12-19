@@ -68,6 +68,20 @@ class QuestionGenerationTests(unittest.TestCase):
             lifecycle="DRAFT",
             approval="NOT_STARTED",
         )
+        self.formula_with_related_calcs = _record(
+            "formula-related",
+            "FORMULA",
+            "Raw Fragment Title",
+            "Net FTE is adjusted by 1 minus shrinkage to get gross scheduled FTE.",
+            topic="capacity-planning",
+        )
+        self.formula_with_related_calcs["related_calculators"] = ["apply_shrinkage"]
+        self.formula_with_related_calcs["domain"] = "DOM_CAPACITY"
+        self.formula_with_related_calcs["domain_name"] = "Capacity Planning & Resource Supply"
+        self.formula_with_related_calcs["topic_name"] = "Requirement Waterfall"
+        self.formula_with_related_calcs["subtopic"] = "gross-fte-inflation"
+        self.formula_with_related_calcs["display_title"] = "Gross FTE Inflation Operational Standard"
+
         self.tempdir = tempfile.TemporaryDirectory()
         self.store = QuestionBankStore(Path(self.tempdir.name) / "questions.sqlite3")
         self.catalog = KnowledgeSourceCatalog([
@@ -75,6 +89,7 @@ class QuestionGenerationTests(unittest.TestCase):
             self.definition_two,
             self.definition_three,
             self.formula,
+            self.formula_with_related_calcs,
             self.draft,
         ])
         self.bank = QuestionBankService(self.store, self.catalog)
@@ -169,6 +184,70 @@ class QuestionGenerationTests(unittest.TestCase):
             self.generator.generate({"difficulty": "BEGINNER", "question_type": "SHORT_ANSWER", "number": 1, "created_by": ""})
         response = self.generator.generate({"topic": "capacity-planning", "difficulty": "BEGINNER", "question_type": "TRUE_FALSE", "number": 3, "created_by": "tester"})
         self.assertEqual(response["generated"], 3)
+
+    def test_calculation_via_related_calculators(self) -> None:
+        """Verify that records with related_calculators (e.g. apply_shrinkage) generate verified calculations."""
+        response = self.generator.generate({
+            "domain": "DOM_CAPACITY",
+            "difficulty": "INTERMEDIATE",
+            "question_type": "CALCULATION",
+            "number": 1,
+            "created_by": "tester",
+        })
+        self.assertEqual(response["generated"], 1)
+        question = response["questions"][0]
+        self.assertEqual(question["status"], "DRAFT")
+        self.assertIn("Gross FTE Inflation Operational Standard", question["question_text"])
+        self.assertNotIn("Raw Fragment Title", question["question_text"])
+        self.assertEqual(question["subtopic"], "Requirement Waterfall")
+        self.assertEqual(question["correct_answer"], "106.6667 FTE")
+        calc = question["generation_metadata"]["calculation"]
+        self.assertEqual(calc["verification_status"], "VERIFIED")
+        self.assertEqual(calc["calculation_key"], "shrinkage_adjustment")
+
+    def test_domain_filtering_positive_and_negative(self) -> None:
+        """Verify that domain filtering successfully scopes to domain or raises error on zero matches."""
+        # Positive match by domain key
+        resp = self.generator.generate({
+            "domain": "DOM_CAPACITY",
+            "question_type": "CALCULATION",
+            "number": 1,
+            "created_by": "tester",
+        })
+        self.assertEqual(resp["generated"], 1)
+
+        # Positive match by domain name substring
+        resp2 = self.generator.generate({
+            "domain": "Capacity Planning",
+            "question_type": "CALCULATION",
+            "number": 1,
+            "created_by": "tester",
+        })
+        self.assertEqual(resp2["generated"], 1)
+
+        # Negative match raises QuestionGenerationError
+        with self.assertRaises(QuestionGenerationError) as ctx:
+            self.generator.generate({
+                "domain": "DOM_NONEXISTENT",
+                "question_type": "SHORT_ANSWER",
+                "number": 1,
+                "created_by": "tester",
+            })
+        self.assertIn("no approved knowledge is available", str(ctx.exception))
+
+    def test_display_title_used_for_all_grounded_types(self) -> None:
+        """Verify that display_title is preferred over raw title in generated question text."""
+        for q_type in ("SHORT_ANSWER", "TRUE_FALSE", "MULTIPLE_CHOICE"):
+            resp = self.generator.generate({
+                "domain": "DOM_CAPACITY",
+                "question_type": q_type,
+                "number": 1,
+                "created_by": "tester",
+            })
+            q = resp["questions"][0]
+            self.assertIn("Gross FTE Inflation Operational Standard", q["question_text"])
+            self.assertNotIn("Raw Fragment Title", q["question_text"])
+            self.assertEqual(q["generation_metadata"]["display_title"], "Gross FTE Inflation Operational Standard")
 
 
 if __name__ == "__main__":

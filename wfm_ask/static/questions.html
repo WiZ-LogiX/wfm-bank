@@ -39,18 +39,30 @@
         <label>Type<select id="filter-type" aria-label="Filter by question type"><option value="">All types</option><option value="MULTIPLE_CHOICE">Multiple choice</option><option value="TRUE_FALSE">True / false</option><option value="SCENARIO">Scenario</option><option value="CALCULATION">Calculation</option><option value="SHORT_ANSWER">Short answer</option></select></label>
         <label>Cognitive<select id="filter-cognitive-level" aria-label="Filter by cognitive level"><option value="">All levels</option><option>RECALL</option><option>UNDERSTAND</option><option>APPLY</option><option>ANALYZE</option><option>DECIDE</option></select></label>
         <label>Difficulty<select id="filter-difficulty" aria-label="Filter by difficulty"><option value="">All difficulties</option><option>BEGINNER</option><option>INTERMEDIATE</option><option>ADVANCED</option><option>EXPERT</option></select></label>
-        <label>Topic<input id="filter-topic" type="text" aria-label="Filter by topic" placeholder="Topic"></label>
+        <label>Topic<select id="filter-topic" aria-label="Filter by topic"><option value="">All topics</option></select></label>
       </div>
       <div class="generation-box">
         <div class="source-box-heading"><div><p class="eyebrow">Approved knowledge only</p><h3>Generate draft questions</h3></div><span class="field-hint">Human review required</span></div>
         <div class="generation-grid">
-          <label>Topic <span class="field-hint">optional</span><input id="generation-topic" type="text" aria-label="Generation topic" placeholder="e.g. capacity planning"></label>
-          <label>Difficulty<select id="generation-difficulty" aria-label="Generation difficulty"><option>BEGINNER</option><option selected>INTERMEDIATE</option><option>ADVANCED</option><option>EXPERT</option></select></label>
+          <label>Playbook Section / Domain
+            <select id="generation-domain" aria-label="Generation domain / section">
+              <option value="">All Playbook Domains</option>
+            </select>
+          </label>
+          <label>Topic / Capability
+            <select id="generation-topic" aria-label="Generation topic">
+              <option value="">All Topics in Domain</option>
+            </select>
+          </label>
           <label>Question type<select id="generation-type" aria-label="Generation question type"><option value="SHORT_ANSWER">Short answer</option><option value="MULTIPLE_CHOICE">Multiple choice</option><option value="TRUE_FALSE">True / false</option><option value="SCENARIO">Scenario</option><option value="CALCULATION">Calculation</option></select></label>
+          <label>Difficulty<select id="generation-difficulty" aria-label="Generation difficulty"><option>BEGINNER</option><option selected>INTERMEDIATE</option><option>ADVANCED</option><option>EXPERT</option></select></label>
           <label>Number<select id="generation-number" aria-label="Number of questions to generate"><option>1</option><option>2</option><option>3</option><option>5</option><option>10</option></select></label>
+          <label>Keyword filter <span class="field-hint">optional</span>
+            <input id="generation-keyword" type="text" aria-label="Generation keyword filter" placeholder="e.g. shrinkage, erlang">
+          </label>
         </div>
         <button id="generate-questions" class="primary-button" type="button">Generate drafts</button>
-        <p class="field-hint generation-note">Questions are created as DRAFT and can never be published automatically.</p>
+        <p class="field-hint generation-note">Questions are created as DRAFT against approved standards and require human review.</p>
       </div>
       <div id="question-list" class="question-list" aria-live="polite"></div>
       <p id="list-empty" class="empty-state" hidden>No questions match these filters.</p>

@@ -34,6 +34,8 @@ class GenerationRequest:
     created_by: str
     cognitive_level: str = "RECALL"
     scenario_type: str | None = None
+    domain: str | None = None
+    seed: int | None = None
 
     @classmethod
     def from_payload(cls, payload: Mapping[str, Any]) -> "GenerationRequest":
@@ -46,6 +48,15 @@ class GenerationRequest:
         cognitive_level = str(payload.get("cognitive_level", "RECALL")).strip().upper()
         raw_scen = payload.get("scenario_type")
         scenario_type = str(raw_scen).strip().upper() if raw_scen else None
+        domain_raw = payload.get("domain")
+        domain = str(domain_raw).strip() if domain_raw else None
+        seed_raw = payload.get("seed")
+        seed: int | None = None
+        if seed_raw is not None:
+            try:
+                seed = int(seed_raw)
+            except (TypeError, ValueError):
+                seed = None
 
         try:
             number = int(payload.get("number", 1))
@@ -54,6 +65,8 @@ class GenerationRequest:
         errors: list[str] = []
         if len(topic) > 160:
             errors.append("topic must be 160 characters or fewer")
+        if domain and len(domain) > 160:
+            errors.append("domain must be 160 characters or fewer")
         if difficulty not in DIFFICULTIES:
             errors.append(f"difficulty must be one of: {', '.join(sorted(DIFFICULTIES))}")
         if question_type not in QUESTION_TYPES:
@@ -76,6 +89,8 @@ class GenerationRequest:
             created_by=created_by,
             cognitive_level=cognitive_level,
             scenario_type=scenario_type,
+            domain=domain,
+            seed=seed,
         )
 
 
@@ -143,12 +158,13 @@ class DeterministicGroundedProvider:
         request: GenerationRequest,
         alternatives: Sequence[Mapping[str, Any]],
     ) -> Mapping[str, Any]:
-        title = _one_line(source.get("title") or "the approved WFM concept", 180)
+        display_title = str(source.get("display_title") or source.get("title") or "the approved WFM concept").strip()
+        title = _one_line(display_title, 180)
         excerpt = _source_content(source)
         if not excerpt:
             raise QuestionGenerationError(f"source has no usable normalized content: {source.get('knowledge_version_id')}")
-        topic = str(source.get("primary_topic") or request.topic or "WFM").strip()
-        subtopic = str(source.get("category") or source.get("knowledge_type") or title).strip()
+        topic = str(source.get("primary_topic") or source.get("topic") or request.topic or "WFM").strip()
+        subtopic = str(source.get("topic_name") or source.get("subtopic") or source.get("category") or title).strip()
         base = {
             "question_type": request.question_type,
             "topic": topic,
@@ -161,6 +177,12 @@ class DeterministicGroundedProvider:
                 "generated": True,
                 "provider": self.name,
                 "source_knowledge_version_ids": [source.get("knowledge_version_id")],
+                "domain": source.get("domain"),
+                "domain_name": source.get("domain_name"),
+                "topic": topic,
+                "topic_name": source.get("topic_name"),
+                "subtopic": subtopic,
+                "display_title": display_title,
             },
         }
         if request.question_type == "SHORT_ANSWER":
@@ -207,11 +229,30 @@ class DeterministicGroundedProvider:
         if request.question_type == "MULTIPLE_CHOICE":
             choices: list[str] = []
             refs = _source_refs(source)
-            for alternative in alternatives:
+            chosen_alts: list[Mapping[str, Any]] = []
+
+            # Prioritize distractors: same topic first, then same domain, then others
+            src_top = str(source.get("topic") or source.get("primary_topic") or "").strip().lower()
+            src_dom = str(source.get("domain") or "").strip().lower()
+
+            def alt_rank(candidate: Mapping[str, Any]) -> tuple[int, str]:
+                c_top = str(candidate.get("topic") or candidate.get("primary_topic") or "").strip().lower()
+                c_dom = str(candidate.get("domain") or "").strip().lower()
+                if src_top and c_top == src_top:
+                    tier = 0
+                elif src_dom and c_dom == src_dom:
+                    tier = 1
+                else:
+                    tier = 2
+                return (tier, str(candidate.get("knowledge_version_id", "")))
+
+            sorted_alts = sorted(alternatives, key=alt_rank)
+            for alternative in sorted_alts:
                 alternative_excerpt = _source_content(alternative)
                 if alternative_excerpt and canonical_text(alternative_excerpt) != canonical_text(excerpt):
                     choices.append(alternative_excerpt)
                     refs.extend(_source_refs(alternative))
+                    chosen_alts.append(alternative)
                 if len(choices) == 2:
                     break
             if len(choices) < 2:
@@ -222,10 +263,13 @@ class DeterministicGroundedProvider:
                 "correct_answer": excerpt,
                 "distractors": choices,
                 "source_references": refs,
-                "generation_metadata": {**base["generation_metadata"], "source_knowledge_version_ids": [
-                    source.get("knowledge_version_id"),
-                    *[alternative.get("knowledge_version_id") for alternative in alternatives[:2]],
-                ]},
+                "generation_metadata": {
+                    **base["generation_metadata"],
+                    "source_knowledge_version_ids": [
+                        source.get("knowledge_version_id"),
+                        *[alternative.get("knowledge_version_id") for alternative in chosen_alts],
+                    ],
+                },
                 "explanation": f"The correct option is supported by the source for {title}: {excerpt}",
             }
         if request.question_type == "CALCULATION":
@@ -502,30 +546,55 @@ class QuestionGenerationService:
         )
 
     @staticmethod
+    def _matches_domain(record: Mapping[str, Any], domain: str | None) -> bool:
+        if not domain:
+            return True
+        needle = canonical_text(domain)
+        d_key = canonical_text(str(record.get("domain", "")))
+        d_name = canonical_text(str(record.get("domain_name", "")))
+        return needle == d_key or needle in d_name or needle in d_key
+
+    @staticmethod
     def _matches_topic(record: Mapping[str, Any], topic: str) -> bool:
         if not topic:
             return True
         needle = canonical_text(topic)
         searchable = canonical_text(" ".join((
+            str(record.get("domain", "")),
+            str(record.get("domain_name", "")),
             str(record.get("primary_topic", "")),
+            str(record.get("topic", "")),
+            str(record.get("topic_name", "")),
+            str(record.get("subtopic", "")),
             str(record.get("category", "")),
+            str(record.get("display_title", "")),
             str(record.get("title", "")),
             " ".join(str(tag) for tag in record.get("tags", [])),
         )))
         return needle in searchable
 
     def _select_sources(self, request: GenerationRequest) -> list[dict[str, Any]]:
-        records = [record for record in self.source_catalog.records if self._eligible(record) and self._matches_topic(record, request.topic)]
+        records = [
+            record for record in self.source_catalog.records
+            if self._eligible(record)
+            and self._matches_domain(record, request.domain)
+            and self._matches_topic(record, request.topic)
+        ]
         if request.question_type == "CALCULATION":
             records = [record for record in records if CalculationEngine.calculation_key(record) in DeterministicGroundedProvider._CALCULATION_INPUTS]
+        if not records:
+            raise QuestionGenerationError("no approved knowledge is available for this generation request")
         records.sort(key=lambda record: (
-            canonical_text(record.get("primary_topic", "")),
-            canonical_text(record.get("title", "")),
+            canonical_text(str(record.get("domain", ""))),
+            canonical_text(str(record.get("primary_topic", "") or record.get("topic", ""))),
+            canonical_text(str(record.get("display_title", "") or record.get("title", ""))),
             str(record.get("knowledge_version_id", "")),
         ))
+        if request.seed is not None:
+            import random
+            rng = random.Random(request.seed)
+            rng.shuffle(records)
         if len(records) < request.number:
-            if not records:
-                raise QuestionGenerationError("no approved knowledge is available for this generation request")
             raise QuestionGenerationError(f"only {len(records)} distinct approved source records match; {request.number} requested")
         return records[: request.number]
 
