@@ -116,8 +116,9 @@ class AskWfmServiceTests(unittest.TestCase):
         self.assertEqual(invalid["status"], "INVALID_INPUTS")
         self.assertIn("less than 1", invalid["calculation"]["errors"][0])
         unsupported = service.ask({"question": "How many FTE do I need?", "inputs": {"unknown_value": 10}})
-        self.assertEqual(unsupported["status"], "INVALID_INPUTS")
-        self.assertIn("unsupported calculation input", unsupported["calculation"]["errors"][0])
+        # Unknown inputs are accepted and passed through; irrelevant inputs are ignored by the calculator.
+        # Missing required inputs (aht_minutes, interval_minutes, workload, shrinkage_rate) -> INPUTS_REQUIRED.
+        self.assertEqual(unsupported["status"], "INPUTS_REQUIRED")
 
     def test_conversation_state_is_persisted(self) -> None:
         record = _record("fte", "DEFINITION", "FTE", "FTE means full-time equivalent.")

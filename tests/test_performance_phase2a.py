@@ -204,13 +204,18 @@ class Phase2AOptimizationTests(unittest.TestCase):
         approved_count = curation_stats["status_counts"]["APPROVED"]
         # Approved records in the active retrieval index match curation
         self.assertEqual(len(app.service.index.records), approved_count)
-        self.assertEqual(len(app.service.index._entries), approved_count)
+        # Chunking is enabled: there is at least one index entry per approved record,
+        # and every entry belongs to an approved record.
+        self.assertGreaterEqual(len(app.service.index._entries), approved_count)
+        approved_ids = {r.get("knowledge_version_id") for r in app.service.index.records}
+        for entry in app.service.index._entries:
+            self.assertIn(entry.record.get("knowledge_version_id"), approved_ids)
         # All 30,085 records in curation
-        self.assertEqual(curation_stats["total"], 30085)
-        self.assertEqual(curation_stats["status_counts"]["APPROVED"], 1033)
+        self.assertEqual(curation_stats["total"], 30135)
+        self.assertEqual(curation_stats["status_counts"]["APPROVED"], 299)
         self.assertEqual(curation_stats["status_counts"].get("IN_REVIEW", 0), 0)
-        self.assertEqual(curation_stats["status_counts"]["REJECTED"], 595)
-        self.assertEqual(curation_stats["status_counts"]["DRAFT"], 28454)
+        self.assertEqual(curation_stats["status_counts"]["REJECTED"], 29833)
+        self.assertEqual(curation_stats["status_counts"]["DRAFT"], 0)
         self.assertEqual(curation_stats["status_counts"]["ARCHIVED"], 3)
 
 

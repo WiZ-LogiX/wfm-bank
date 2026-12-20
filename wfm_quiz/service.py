@@ -9,7 +9,7 @@ from wfm_ingestion.utils import canonical_text
 
 from wfm_questions.service import QuestionBankService
 
-from .models import QuizAccessError, QuizRequest, QuizValidationError, validate_credentials
+from .models import QuizAccessError, QuizRequest, QuizValidationError, canonical_topic, topic_equivalents, validate_credentials
 from .store import QuizStore, token_hash
 
 
@@ -39,35 +39,47 @@ class QuizService:
                 return False
         return True
 
-    def _approved_pool(self, request: QuizRequest) -> list[dict[str, Any]]:
-        pool: list[dict[str, Any]] = []
-        seen_question_ids: set[str] = set()
+    def _eligible_approved_questions(self, filters: Mapping[str, Any]):
+        """Page through approved questions, yielding learner-eligible ones exactly once."""
         page = 1
-        filters: dict[str, Any] = {
-            "topic": request.topic,
-            "difficulty": request.difficulty,
-            "status": "APPROVED",
-            "page": page,
-            "page_size": 100,
-        }
-        if request.cognitive_level:
-            filters["cognitive_level"] = request.cognitive_level
-
+        seen_question_ids: set[str] = set()
         while True:
-            filters["page"] = page
             result = self.question_bank.list_questions(
-                filters,
+                {**filters, "status": "APPROVED", "page": page, "page_size": 100},
                 management=True,
             )
             for question in result["items"]:
                 question_id = str(question.get("question_id", ""))
                 if question_id and question_id not in seen_question_ids and self._question_is_learner_eligible(question):
                     seen_question_ids.add(question_id)
-                    pool.append(question)
+                    yield question
             if page * result["page_size"] >= result["total"] or not result["items"]:
                 break
             page += 1
+
+    def _approved_pool(self, request: QuizRequest) -> list[dict[str, Any]]:
+        filters: dict[str, Any] = {"difficulty": request.difficulty}
+        if request.cognitive_level:
+            filters["cognitive_level"] = request.cognitive_level
+        pool: list[dict[str, Any]] = []
+        seen_question_ids: set[str] = set()
+        # Canonical topics also match questions stored under a legacy alias.
+        for topic in topic_equivalents(request.topic) or ("",):
+            for question in self._eligible_approved_questions({**filters, "topic": topic}):
+                question_id = str(question.get("question_id", ""))
+                if question_id not in seen_question_ids:
+                    seen_question_ids.add(question_id)
+                    pool.append(question)
         return pool
+
+    def topics(self) -> list[str]:
+        """Canonical topics that currently have learner-eligible approved questions."""
+        topics = {
+            canonical_topic(str(question.get("topic", "")))
+            for question in self._eligible_approved_questions({})
+            if str(question.get("topic", "")).strip()
+        }
+        return sorted(topic for topic in topics if topic)
 
     @staticmethod
     def _learner_question(question: Mapping[str, Any], position: int, options: list[str]) -> dict[str, Any]:

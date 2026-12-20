@@ -68,6 +68,7 @@ class AskWfmApplication:
                 conflicts=self._conflicts,
                 blocked_source_document_ids=self._blocked_source_document_ids,
                 approved_only=True,
+                chunk_enabled=True,
             )
             self.service.index = new_index
             new_catalog = KnowledgeSourceCatalog.from_index(new_index)
@@ -350,10 +351,26 @@ class AskWfmApplication:
 
         normalized = dict(inputs)
 
-        # Aliases mapping (alias -> canonical parameter name)
-        alias_map = {
+        # Signature-aware aliases: map a supplied alias to its canonical parameter only
+        # when the calculator actually accepts the target and not the alias itself.
+        # This keeps calculate_workload(offered_volume) working while letting
+        # calculate_traffic_intensity(offered_calls -> volume) resolve correctly.
+        conditional_aliases = {
             "offered_volume": "volume",
             "offered_calls": "volume",
+            "scheduled_minutes": "scheduled_work_minutes",
+        }
+        for alias, target in conditional_aliases.items():
+            if (
+                alias in normalized
+                and target in param_names
+                and alias not in param_names
+                and target not in normalized
+            ):
+                normalized[target] = normalized.pop(alias)
+
+        # Aliases mapping (alias -> canonical parameter name).
+        alias_map = {
             "interval_duration_minutes": "interval_minutes",
             "weekly_paid_hours": "contract_hours_per_week",
             "standard_weekly_fte_hours": "standard_fte_weekly_hours",
@@ -368,6 +385,9 @@ class AskWfmApplication:
             "wrap_up_seconds": "acw_time",
             "num_agents": "agents",
             "paid_present_hours_excl_nht": "paid_present_hours",
+            "present_hours_excl_nht": "present_hours",
+            "in_adherence_minutes": "adherent_minutes",
+            "total_delivered_minutes": "actual_work_minutes",
             "billable_revenue": "net_revenue",
             "base_revenue": "baseline_revenue",
         }
@@ -513,15 +533,47 @@ def create_application(
 
     payload = json.loads(resolved_knowledge_path.read_text(encoding="utf-8"))
     all_records = payload if isinstance(payload, list) else payload.get("knowledge_records", [])
-    conflicts = payload.get("conflicts", []) if isinstance(payload, Mapping) else []
+    conflicts: list[dict[str, Any]] = []
     blocked_ids: set[str] = set()
-    if isinstance(payload, Mapping):
-        for source in payload.get("sources", []):
-            flags = {flag.get("code") for flag in source.get("quality_flags", [])}
+
+    # --- Blocked source detection ---
+    # 1. Scan records for source_quality_flags with BLOCKED_SOURCE_FLAGS, extract source_document_id.
+    for record in all_records:
+        for ref in record.get("source_references", []):
+            flags = {flag.get("code") for flag in ref.get("quality_flags", []) or []}
             if flags & BLOCKED_SOURCE_FLAGS:
-                document_id = source.get("source_document", {}).get("source_document_id")
-                if document_id:
-                    blocked_ids.add(document_id)
+                doc_id = ref.get("source_document_id")
+                if doc_id:
+                    blocked_ids.add(doc_id)
+
+    # 2. If the payload is a report envelope (has "sources"), also check source-level flags.
+    if isinstance(payload, Mapping):
+        conflicts = payload.get("conflicts", [])
+        for source in payload.get("sources", []):
+            flags = {flag.get("code") for flag in source.get("quality_flags", []) or []}
+            if flags & BLOCKED_SOURCE_FLAGS:
+                doc_id = source.get("source_document", {}).get("source_document_id")
+                if doc_id:
+                    blocked_ids.add(doc_id)
+
+    # 3. Try to load conflicts from ingestion_report.json if available (flat-list knowledge JSON
+    #    does not carry conflicts; the ingestion report does).
+    report_path = resolved_knowledge_path.parent / "ingestion_report.json"
+    if not conflicts and report_path.exists():
+        try:
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            report_conflicts = report.get("conflicts", [])
+            if isinstance(report_conflicts, list):
+                conflicts = report_conflicts
+            # Also merge any source-level blocked IDs from the report
+            for source in report.get("sources", []):
+                flags = {flag.get("code") for flag in source.get("quality_flags", []) or []}
+                if flags & BLOCKED_SOURCE_FLAGS:
+                    doc_id = source.get("source_document", {}).get("source_document_id")
+                    if doc_id:
+                        blocked_ids.add(doc_id)
+        except (OSError, json.JSONDecodeError):
+            pass
 
     curation_store = KnowledgeCurationStore(resolved_database_path)
     curation = KnowledgeCurationService(all_records, curation_store)
@@ -535,6 +587,7 @@ def create_application(
         conflicts=conflicts,
         blocked_source_document_ids=blocked_ids,
         approved_only=True,
+        chunk_enabled=True,
     )
 
     store = ConversationStore(resolved_database_path)

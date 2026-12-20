@@ -336,7 +336,7 @@ class TestProductIntegration(unittest.TestCase):
 
     def test_calculator_execute_erlang_c_staffing_valid(self) -> None:
         payload = {
-            "offered_volume": 200,
+            "volume": 200,
             "aht_seconds": 180.0,
             "interval_seconds": 1800.0,
             "target_service_level": 0.80,

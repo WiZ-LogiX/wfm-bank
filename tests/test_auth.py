@@ -470,7 +470,9 @@ class TestCSRFValidation(unittest.TestCase):
             last_activity_at=now_iso,
             csrf_token="csrf_expected",
         )
-        validate_csrf("POST", headers, session, "/api/quizzes")
+        # Bearer token no longer bypasses CSRF; missing X-CSRF-Token should raise.
+        with self.assertRaises(CsrfValidationError):
+            validate_csrf("POST", headers, session, "/api/quizzes")
 
     def test_browser_session_enforces_csrf(self) -> None:
         now_iso = datetime.now(timezone.utc).isoformat()
@@ -857,12 +859,15 @@ class TestAuthHttpIntegration(unittest.TestCase):
         self.assertEqual(status, HTTPStatus.OK)
         self.assertEqual(me["user"]["username"], "admin")
 
-        # Mutating request with Bearer token is exempt from CSRF
+        # Bearer-authenticated mutating requests still require CSRF token
         status, q_res, _ = self._request(
             "POST",
             "/api/ask",
             {"question": "What is shrinkage?"},
-            headers={"Authorization": f"Bearer {session_token}"},
+            headers={
+                "Authorization": f"Bearer {session_token}",
+                "X-CSRF-Token": admin_csrf,
+            },
         )
         self.assertEqual(status, HTTPStatus.OK)
 

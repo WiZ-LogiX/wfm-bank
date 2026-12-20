@@ -1,5 +1,6 @@
 (() => {
   const state = { attemptId: null, accessToken: null, userId: null, questions: [] };
+  const CANONICAL_TOPICS = ["capacity-planning", "financial-and-commercial-wfm", "forecasting", "governance-reporting-and-audit", "operational-data-and-tools", "real-time-management", "routing-and-multiskill", "scheduling-and-employee-convenience", "staffing-and-training", "vacation-and-timeoff", "wfm-foundations", "workload-and-contact-metrics"];
   const $ = (id) => document.getElementById(id);
   const make = (tag, className, value) => { const node = document.createElement(tag); if (className) node.className = className; if (value !== undefined) node.textContent = value; return node; };
   const text = (value) => String(value ?? "");
@@ -71,6 +72,23 @@
     loadHistory().catch(() => {});
   }
 
+  function renderTopicOptions(topics) {
+    const datalist = $("topic-options");
+    if (!datalist) return;
+    datalist.replaceChildren();
+    topics.forEach((topic) => { const option = document.createElement("option"); option.value = topic; datalist.append(option); });
+  }
+
+  async function loadTopics() {
+    try {
+      const body = await json("/api/quiz-topics");
+      const topics = Array.isArray(body.topics) ? body.topics : (body.items || []);
+      renderTopicOptions(topics.length ? topics : CANONICAL_TOPICS);
+    } catch {
+      renderTopicOptions(CANONICAL_TOPICS);
+    }
+  }
+
   async function start(event) {
     event.preventDefault(); message("start-message", "Starting quiz…", true);
     try {
@@ -106,5 +124,6 @@
     $("quiz-topic").value = topicParam;
   }
 
+  loadTopics().catch(() => renderTopicOptions(CANONICAL_TOPICS));
   loadHistory().catch(() => {});
 })();

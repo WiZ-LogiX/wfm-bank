@@ -54,10 +54,51 @@ class AskWfmService:
         }
 
         if not packet.sufficient:
+            if packet.status == "CONFLICT_WARNING" and packet.conflict_ids:
+                # Build conflict-aware answer showing the competing conventions
+                conflict_parts: list[str] = []
+                for conflict_id in packet.conflict_ids:
+                    conflict = self.index.get_conflict_details(conflict_id)
+                    if not conflict:
+                        continue
+                    version_ids = conflict.get("knowledge_version_ids", [])
+                    # Find the records for these version IDs
+                    conflict_records = []
+                    for result in packet.results:
+                        if result.knowledge_version_id in version_ids:
+                            conflict_records.append(result)
+                    # Deduplicate by version_id
+                    seen_vids = set()
+                    unique_records = []
+                    for r in conflict_records:
+                        if r.knowledge_version_id not in seen_vids:
+                            seen_vids.add(r.knowledge_version_id)
+                            unique_records.append(r)
+                    # Build scope-aware alternatives
+                    for rec in unique_records[:4]:
+                        scope = rec.record.get("scope", {})
+                        scope_display = str(scope.get("display_name", scope.get("scope_key", "unknown")))
+                        authority = rec.record.get("authority_class", "unknown")
+                        content = str(rec.record.get("normalized_content", ""))[:200]
+                        conflict_parts.append(
+                            f"• {authority} ({scope_display}): {content}"
+                        )
+                if conflict_parts:
+                    answer = (
+                        "There are competing approved conventions for this topic. "
+                        "The platform cannot treat one as universal — select the applicable scope before using it.\n\n"
+                        + "\n".join(conflict_parts)
+                    )
+                else:
+                    answer = INSUFFICIENT_APPROVED_KNOWLEDGE
+            else:
+                answer = INSUFFICIENT_APPROVED_KNOWLEDGE
+
             response = AskResponse(
                 status=packet.status,
-                answer=INSUFFICIENT_APPROVED_KNOWLEDGE,
+                answer=answer,
                 citations=citations if packet.status == "CONFLICT_WARNING" else [],
+                ai_output_sources=self._build_ai_output_sources(packet.results, answer),
                 conversation_id=conversation_id,
                 grounded=False,
                 retrieval=base_retrieval,
@@ -73,6 +114,7 @@ class AskWfmService:
                 response = AskResponse(
                     status="INSUFFICIENT_APPROVED_KNOWLEDGE",
                     answer=INSUFFICIENT_APPROVED_KNOWLEDGE,
+                    ai_output_sources=self._build_ai_output_sources(packet.results),
                     conversation_id=conversation_id,
                     grounded=False,
                     retrieval={**base_retrieval, "reason": "No approved deterministic formula evidence was selected."},
@@ -125,6 +167,7 @@ class AskWfmService:
             explanation=explanation,
             formula=self._formula_text(packet.results),
             citations=active_citations,
+            ai_output_sources=self._build_ai_output_sources(packet.results, answer),
             related_knowledge=related,
             related_questions=self._related_questions(packet.results + related),
             conversation_id=conversation_id,
@@ -207,6 +250,7 @@ class AskWfmService:
             formula=formula,
             calculation=calculation,
             citations=citations,
+            ai_output_sources=self._build_ai_output_sources(packet.results, answer),
             related_knowledge=related,
             related_questions=self._related_questions(packet.results + related),
             conversation_id=conversation_id,
@@ -234,6 +278,47 @@ class AskWfmService:
                     citations.append(citation)
                     seen.add(citation["citation_id"])
         return citations
+
+    def _build_ai_output_sources(
+        self,
+        results: list[RetrievalResult],
+        answer_text: str | None = None,
+    ) -> list[dict[str, Any]]:
+        """Build AIOutputSource entries from evidence results.
+
+        Each entry records the provenance chain:
+        knowledge_version_id → source_revision_id → source_location_id → source file.
+        This freezes the evidence used at generation time so later source changes
+        do not rewrite historical answers (ARCHITECTURE.md §9.2, RAG_ARCHITECTURE.md §13.4).
+        """
+        sources: list[dict[str, Any]] = []
+        seen: set[str] = set()
+        for order, result in enumerate(results):
+            record = result.record
+            version_id = str(record.get("knowledge_version_id", ""))
+            for source_ref in record.get("source_references", []):
+                location_id = source_ref.get("source_location_id")
+                dedupe_key = f"{version_id}:{location_id or source_ref.get('source_document_id', '')}"
+                if dedupe_key in seen:
+                    continue
+                seen.add(dedupe_key)
+                locator = source_ref.get("locator") or {}
+                sources.append(
+                    {
+                        "knowledge_version_id": version_id,
+                        "claim_id": None,
+                        "source_location_id": location_id,
+                        "source_document_id": source_ref.get("source_document_id"),
+                        "source_revision_id": source_ref.get("source_revision_id"),
+                        "citation_order": order,
+                        "support_type": "DIRECT",
+                        "approved_at_generation": True,
+                        "source_file": source_ref.get("source_file"),
+                        "locator": locator,
+                        "relationship_type": source_ref.get("relationship_type", "DIRECT"),
+                    }
+                )
+        return sources
 
     def _related_knowledge(
         self,

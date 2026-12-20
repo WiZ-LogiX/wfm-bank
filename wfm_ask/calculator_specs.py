@@ -108,7 +108,7 @@ CALCULATOR_SPECS: list[dict[str, Any]] = [
         "description": "Compute probability of wait, Service Level %, ASA, and occupancy for specified agent staffing.",
         "formula": "Erlang C M/M/c queuing formulation",
         "inputs": [
-            {"id": "offered_volume", "label": "Offered Calls", "unit": "calls", "default": 200, "step": 10, "min": 1},
+            {"id": "volume", "label": "Offered Calls", "unit": "calls", "default": 200, "step": 10, "min": 1},
             {"id": "aht_seconds", "label": "AHT", "unit": "seconds", "default": 180.0, "step": 5, "min": 1},
             {"id": "interval_seconds", "label": "Interval Duration", "unit": "seconds", "default": 1800.0, "step": 60, "min": 1},
             {"id": "target_seconds", "label": "Service Level Threshold", "unit": "seconds", "default": 20.0, "step": 1, "min": 1},
@@ -123,7 +123,7 @@ CALCULATOR_SPECS: list[dict[str, Any]] = [
         "description": "Find minimum agents to satisfy target Service Level and stay below max occupancy.",
         "formula": "Deterministic search for min agents c satisfying SL ≥ target and Occ ≤ max",
         "inputs": [
-            {"id": "offered_volume", "label": "Offered Calls", "unit": "calls", "default": 200, "step": 10, "min": 1},
+            {"id": "volume", "label": "Offered Calls", "unit": "calls", "default": 200, "step": 10, "min": 1},
             {"id": "aht_seconds", "label": "AHT", "unit": "seconds", "default": 180.0, "step": 5, "min": 1},
             {"id": "interval_seconds", "label": "Interval Duration", "unit": "seconds", "default": 1800.0, "step": 60, "min": 1},
             {"id": "target_service_level", "label": "Target Service Level", "unit": "ratio (e.g. 0.80)", "default": 0.80, "step": 0.05, "min": 0.1, "max": 0.99},
@@ -178,7 +178,7 @@ CALCULATOR_SPECS: list[dict[str, Any]] = [
         "formula": "Utilization = Production Hours / Present Hours (excl. NHT)",
         "inputs": [
             {"id": "production_hours", "label": "Production Hours", "unit": "hours", "default": 34.0, "step": 0.5, "min": 0},
-            {"id": "present_hours_excl_nht", "label": "Present Hours (excl. NHT)", "unit": "hours", "default": 40.0, "step": 0.5, "min": 0.1},
+            {"id": "present_hours", "label": "Present Hours (excl. NHT)", "unit": "hours", "default": 40.0, "step": 0.5, "min": 0.1},
         ],
         "notes": "Distinct from Occupancy: includes break, coaching, and meeting shrinkage in the denominator.",
     },
@@ -189,7 +189,7 @@ CALCULATOR_SPECS: list[dict[str, Any]] = [
         "description": "Measure exact temporal alignment of actual agent states to scheduled activity.",
         "formula": "Adherence = In-Adherence Minutes / Scheduled Minutes",
         "inputs": [
-            {"id": "in_adherence_minutes", "label": "In-Adherence Time", "unit": "minutes", "default": 430.0, "step": 1, "min": 0},
+            {"id": "adherent_minutes", "label": "In-Adherence Time", "unit": "minutes", "default": 430.0, "step": 1, "min": 0},
             {"id": "scheduled_minutes", "label": "Scheduled Time", "unit": "minutes", "default": 480.0, "step": 1, "min": 1},
         ],
         "notes": "Evaluates whether agents were in the right state at the right time.",
@@ -201,7 +201,7 @@ CALCULATOR_SPECS: list[dict[str, Any]] = [
         "description": "Measure total delivered hours volume relative to scheduled hours regardless of timing.",
         "formula": "Conformance = Delivered Minutes / Scheduled Minutes",
         "inputs": [
-            {"id": "total_delivered_minutes", "label": "Delivered Time", "unit": "minutes", "default": 475.0, "step": 1, "min": 0},
+            {"id": "actual_work_minutes", "label": "Delivered Time", "unit": "minutes", "default": 475.0, "step": 1, "min": 0},
             {"id": "scheduled_minutes", "label": "Scheduled Time", "unit": "minutes", "default": 480.0, "step": 1, "min": 1},
         ],
         "notes": "Measures total volume delivered vs scheduled; complements temporal Adherence.",
@@ -228,7 +228,7 @@ CALCULATOR_SPECS: list[dict[str, Any]] = [
         "description": "Calculate pure traffic intensity u in Erlangs.",
         "formula": "Erlangs = (Offered Volume × AHT Seconds) / Interval Seconds",
         "inputs": [
-            {"id": "offered_calls", "label": "Offered Calls", "unit": "calls", "default": 500, "step": 10, "min": 1},
+            {"id": "volume", "label": "Offered Calls", "unit": "calls", "default": 500, "step": 10, "min": 1},
             {"id": "aht_seconds", "label": "Average Handle Time (AHT)", "unit": "seconds", "default": 180.0, "step": 5, "min": 1},
             {"id": "interval_seconds", "label": "Interval Duration", "unit": "seconds", "default": 1800.0, "step": 60, "min": 1},
         ],

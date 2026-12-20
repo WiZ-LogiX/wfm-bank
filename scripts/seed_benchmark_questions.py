@@ -31,7 +31,7 @@ def load_catalog_and_records():
         records = json.load(f)
 
     c_store = KnowledgeCurationStore("ask_wfm.sqlite3")
-    c_store.apply_to_records(records)
+    records = c_store.apply_to_records(records)
     catalog = KnowledgeSourceCatalog(records)
     return catalog, records
 

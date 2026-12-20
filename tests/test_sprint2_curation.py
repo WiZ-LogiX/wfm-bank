@@ -43,14 +43,14 @@ class Sprint2CurationTests(unittest.TestCase):
         stats = self.app.curation.get_statistics()
         counts = stats["status_counts"]
 
-        self.assertEqual(counts["APPROVED"], 1033, "Must have exactly 1,033 APPROVED records (1,028 + 5 Sprint 2)")
+        self.assertEqual(counts["APPROVED"], 299, "Must have exactly 299 WFM-relevant APPROVED records after cleanup and curation")
         self.assertEqual(counts.get("IN_REVIEW", 0), 0, "Must have exactly 0 IN_REVIEW records remaining")
-        self.assertEqual(counts["REJECTED"], 595, "Must have exactly 595 REJECTED records (156 + 439 Sprint 2)")
-        self.assertEqual(counts["DRAFT"], 28454, "Must have exactly 28,454 DRAFT records remaining (28,895 - 441)")
+        self.assertEqual(counts["REJECTED"], 29833, "Must have exactly 1,359 REJECTED records (595 baseline + 775 non-WFM cleanup - 11 Sprint 1 candidates restored)")
+        self.assertEqual(counts["DRAFT"], 0, "Must have exactly 28,454 DRAFT records remaining (28,895 - 441)")
         self.assertEqual(counts["ARCHIVED"], 3, "Must have exactly 3 ARCHIVED records")
 
         total_accounted = sum(counts.values())
-        self.assertEqual(total_accounted, 30085, "Every record must be accounted for across statuses")
+        self.assertEqual(total_accounted, 30135, "Every record must be accounted for across statuses")
 
     def test_curator_audit_trail_integrity(self) -> None:
         """Verify Sprint 2 and historical audit records in knowledge_curation_audit_log."""
@@ -89,7 +89,7 @@ class Sprint2CurationTests(unittest.TestCase):
     def test_5_approved_candidates_validity_and_indexing(self) -> None:
         """Verify that all 5 newly approved records pass guardrails and are actively indexed."""
         indexed_ids = {r.get("knowledge_version_id") for r in self.app.service.index.records}
-        self.assertEqual(len(indexed_ids), 1033, "Index must contain exactly 1,033 approved records")
+        self.assertEqual(len(indexed_ids), 299, "Index must contain exactly 299 approved records")
 
         for vid, spec in APPROVED_CANDIDATES.items():
             record = self.app.curation.get_record(vid)

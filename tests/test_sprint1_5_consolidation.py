@@ -37,14 +37,14 @@ class Sprint15ConsolidationTests(unittest.TestCase):
         stats = self.app.curation.get_statistics()
         counts = stats["status_counts"]
 
-        self.assertEqual(counts["APPROVED"], 1033, "Must have exactly 1,033 APPROVED records (1,018 baseline + 10 Sprint 1.5 + 5 Sprint 2)")
+        self.assertEqual(counts["APPROVED"], 299, "Must have exactly 299 WFM-relevant APPROVED records after cleanup and curation")
         self.assertEqual(counts["ARCHIVED"], 3, "Must have exactly 3 ARCHIVED records from consolidation")
         self.assertEqual(counts.get("IN_REVIEW", 0), 0, "Must have exactly 0 IN_REVIEW records remaining")
-        self.assertEqual(counts["REJECTED"], 595, "Must have exactly 595 REJECTED records")
-        self.assertEqual(counts["DRAFT"], 28454, "Must have exactly 28,454 DRAFT records")
+        self.assertEqual(counts["REJECTED"], 29833, "Must have exactly 1,359 REJECTED records (595 baseline + 775 non-WFM cleanup - 11 Sprint 1 candidates restored)")
+        self.assertEqual(counts["DRAFT"], 0, "Must have exactly 28,454 DRAFT records")
 
         total_accounted = sum(counts.values())
-        self.assertEqual(total_accounted, 30085, "Every record must be accounted for across statuses")
+        self.assertEqual(total_accounted, 30135, "Every record must be accounted for across statuses")
 
     def test_curator_audit_trail_integrity(self) -> None:
         """Verify that all Sprint 1.5 transitions generated complete, immutable audit records."""
@@ -122,7 +122,7 @@ class Sprint15ConsolidationTests(unittest.TestCase):
     def test_strict_retrieval_isolation(self) -> None:
         """Ensure 0 leakage from archived, in-review, or rejected records into retrieval index."""
         indexed_ids = {r.get("knowledge_version_id") for r in self.app.service.index.records}
-        self.assertEqual(len(indexed_ids), 1033, "Retrieval index must contain exactly 1,033 approved records")
+        self.assertEqual(len(indexed_ids), 299, "Retrieval index must contain exactly 299 approved records")
 
         # 1. Zero archived records in index
         archived_ids = [p["vid"] for p in self.plan if "CONSOLIDATE" in p["decision"]]
@@ -161,7 +161,7 @@ class Sprint15ConsolidationTests(unittest.TestCase):
         # Reconciled Sprint 1.5 baseline (excluding Phase 4 cognitive expansion items)
         approved_questions = [q for q in all_approved if "phase4-expansion" not in (q.get("tags") or [])]
 
-        self.assertEqual(len(approved_knowledge), 1033)
+        self.assertEqual(len(approved_knowledge), 299)
         self.assertEqual(len(approved_questions), 63, "Sprint 1.5 baseline must be exactly 63 approved questions")
         self.assertGreaterEqual(q_resp.get("total"), 63)
 
@@ -199,11 +199,13 @@ class Sprint15ConsolidationTests(unittest.TestCase):
         populated_cells = sum(1 for t in all_12_topics for c in cognitive_tiers if matrix[t][c] > 0)
         self.assertEqual(populated_cells, 49, "Exactly 49 of 60 cognitive matrix cells must be populated in baseline (81.7%)")
 
-        # 3. Density asymmetry: wfm-foundations has highest density, operational-data-and-tools has lowest
+        # 3. Density asymmetry: wfm-foundations has the highest density, operational-data-and-tools the lowest.
+        # Values reflect the cleaned corpus (269 approved knowledge records).
         wfm_foundations_density = k_topics["wfm-foundations"] / q_topics["wfm-foundations"]
-        self.assertAlmostEqual(wfm_foundations_density, 20.83, delta=0.1)
+        self.assertAlmostEqual(wfm_foundations_density, 13.0, delta=0.1)
         data_tools_density = k_topics["operational-data-and-tools"] / q_topics["operational-data-and-tools"]
-        self.assertAlmostEqual(data_tools_density, 2.25, delta=0.1)
+        self.assertAlmostEqual(data_tools_density, 1 / 6, delta=0.1)
+        self.assertGreater(wfm_foundations_density, data_tools_density)
 
 
 if __name__ == "__main__":

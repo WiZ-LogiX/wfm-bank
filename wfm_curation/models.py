@@ -95,12 +95,24 @@ class CurationFilter:
             status = None
 
         try:
-            page = max(1, int(data.get("page", 1)))
+            if "page" in data:
+                page = max(1, int(data.get("page", 1)))
+            elif "offset" in data:
+                # Defensive compatibility: derive the page from an offset.
+                size = max(1, int(data.get("limit") or data.get("page_size") or 50))
+                page = max(1, int(data.get("offset") or 0) // size + 1)
+            else:
+                page = 1
         except (ValueError, TypeError):
             page = 1
 
         try:
-            page_size = max(1, min(int(data.get("page_size", 50)), 500))
+            if "page_size" in data:
+                page_size = max(1, min(int(data.get("page_size", 50)), 500))
+            elif "limit" in data:
+                page_size = max(1, min(int(data.get("limit") or 50), 500))
+            else:
+                page_size = 50
         except (ValueError, TypeError):
             page_size = 50
 

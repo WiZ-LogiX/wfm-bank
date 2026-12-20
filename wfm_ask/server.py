@@ -33,6 +33,9 @@ from wfm_auth import (
 
 STATIC_ROOT = Path(__file__).with_name("static").resolve()
 MAX_BODY_BYTES = 1_000_000
+# Only trust X-Forwarded-For from these reverse proxies. Direct client IPs are always used
+# unless the immediate connection comes from a trusted proxy.
+TRUSTED_PROXIES = {"127.0.0.1", "::1", "localhost"}
 
 
 class AskWfmHttpServer(ThreadingHTTPServer):
@@ -48,6 +51,26 @@ class AskWfmRequestHandler(BaseHTTPRequestHandler):
     server: AskWfmHttpServer
 
     # --- Authentication & Session Extraction ---
+
+    def _is_secure_request(self) -> bool:
+        """Return True when the request arrived over HTTPS (directly or via a trusted TLS proxy)."""
+        import ssl
+
+        if isinstance(getattr(self, "connection", None), ssl.SSLSocket):
+            return True
+        direct_ip = self.client_address[0] if self.client_address else "127.0.0.1"
+        forwarded_proto = (self.headers.get("X-Forwarded-Proto") or "").strip().lower()
+        if forwarded_proto and direct_ip in TRUSTED_PROXIES:
+            return forwarded_proto == "https"
+        return False
+
+    def _session_cookie_attrs(self) -> str:
+        """Cookie attributes shared by the session and CSRF cookies.
+
+        `Secure` is set only for HTTPS requests so the session still works on a
+        plain-HTTP localhost deployment while remaining protected in production.
+        """
+        return "; Secure" if self._is_secure_request() else ""
 
     def _get_cookies(self) -> dict[str, str]:
         cookie_header = self.headers.get("Cookie") or ""
@@ -115,10 +138,14 @@ class AskWfmRequestHandler(BaseHTTPRequestHandler):
             return False
 
     def _client_ip(self) -> str:
+        direct_ip = self.client_address[0] if self.client_address else "127.0.0.1"
         forwarded = self.headers.get("X-Forwarded-For")
-        if forwarded:
-            return forwarded.split(",")[0].strip()
-        return self.client_address[0] if self.client_address else "127.0.0.1"
+        if forwarded and direct_ip in TRUSTED_PROXIES:
+            # Use the rightmost untrusted entry added by the immediate proxy.
+            entries = [entry.strip() for entry in forwarded.split(",") if entry.strip()]
+            return entries[0]
+        # Direct connection or untrusted proxy: never honor X-Forwarded-For.
+        return direct_ip
 
     # --- HTTP Request Handlers ---
 
@@ -220,6 +247,14 @@ class AskWfmRequestHandler(BaseHTTPRequestHandler):
                 self._send_json(HTTPStatus.NOT_FOUND, {"error": "question_not_found"})
             else:
                 self._send_json(HTTPStatus.OK, question)
+            return
+
+        if path == "/api/quiz-topics":
+            auth_res = self._require_auth()
+            if auth_res is None:
+                return
+            topics = self.server.application.quiz.topics()
+            self._send_json(HTTPStatus.OK, {"items": topics, "topics": topics, "total": len(topics)})
             return
 
         if path.startswith("/api/quizzes/"):
@@ -429,9 +464,10 @@ class AskWfmRequestHandler(BaseHTTPRequestHandler):
                     self._send_json(HTTPStatus.UNAUTHORIZED, {"error": "unauthorized", "message": str(exc)})
                     return
 
+                secure_attr = self._session_cookie_attrs()
                 cookies = [
-                    f"wfm_session={session.session_id}; Path=/; HttpOnly; SameSite=Lax",
-                    f"wfm_csrf={session.csrf_token}; Path=/; SameSite=Lax",
+                    f"wfm_session={session.session_id}; Path=/; HttpOnly; SameSite=Lax{secure_attr}",
+                    f"wfm_csrf={session.csrf_token}; Path=/; SameSite=Lax{secure_attr}",
                 ]
                 extra_headers = [("Set-Cookie", c) for c in cookies]
                 self._send_json(
@@ -450,9 +486,10 @@ class AskWfmRequestHandler(BaseHTTPRequestHandler):
                 user_session = self._get_authenticated_user()
                 if user_session[1] is not None:
                     self.server.application.auth.logout(user_session[1].session_id, ip_address=self._client_ip())
+                secure_attr = self._session_cookie_attrs()
                 cookies = [
-                    "wfm_session=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax",
-                    "wfm_csrf=; Path=/; Max-Age=0; SameSite=Lax",
+                    f"wfm_session=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax{secure_attr}",
+                    f"wfm_csrf=; Path=/; Max-Age=0; SameSite=Lax{secure_attr}",
                 ]
                 extra_headers = [("Set-Cookie", c) for c in cookies]
                 self._send_json(HTTPStatus.OK, {"status": "logged_out"}, extra_headers=extra_headers)
@@ -686,8 +723,7 @@ class AskWfmRequestHandler(BaseHTTPRequestHandler):
             return
 
     def do_PUT(self) -> None:  # noqa: N802 - stdlib handler API
-        # Route PUT directly through do_POST logic
-        self.do_POST()
+        self._send_json(HTTPStatus.METHOD_NOT_ALLOWED, {"error": "method_not_allowed", "message": "PUT is not supported. Use POST for state-changing requests."})
 
     @staticmethod
     def _parts(path: str) -> list[str]:
@@ -789,7 +825,7 @@ class AskWfmRequestHandler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "no-referrer")
         self.send_header("X-Frame-Options", "DENY")
-        self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'")
+        self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'")
         if extra_headers:
             for k, v in extra_headers:
                 self.send_header(k, v)

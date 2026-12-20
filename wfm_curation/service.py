@@ -31,9 +31,10 @@ class KnowledgeCurationService:
         self.records = records
         self.store = store
         self.by_version: dict[str, dict[str, Any]] = {}
-        self._rebuild_lookup()
         # Apply any previously stored curation decisions upon initialization
-        self.store.apply_to_records(self.records)
+        self.records = self.store.apply_to_records(self.records)
+        # Rebuild lookup from the curated records
+        self._rebuild_lookup()
 
     def _rebuild_lookup(self) -> None:
         self.by_version = {

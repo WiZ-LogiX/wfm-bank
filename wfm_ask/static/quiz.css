@@ -42,3 +42,6 @@
 .incorrect-card .correct { color: var(--teal-dark); }
 @media (max-width: 850px) { .quiz-layout { grid-template-columns: 1fr; } .quiz-panel, .results-panel { grid-column: auto; } }
 @media (max-width: 620px) { .quiz-layout, .footer { width: calc(100% - 24px); } .quiz-card { padding: 20px 16px; } }
+
+/* The hidden attribute must always win over class-based display rules */
+[hidden] { display: none !important; }

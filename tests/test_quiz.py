@@ -8,6 +8,7 @@ from pathlib import Path
 from tests.test_ask_wfm import _record
 from wfm_questions import KnowledgeSourceCatalog, QuestionBankService, QuestionBankStore
 from wfm_quiz import QuizAccessError, QuizService, QuizStore, QuizValidationError
+from wfm_quiz.models import CANONICAL_TOPICS, TOPIC_ALIASES
 
 
 class QuizEngineTests(unittest.TestCase):
@@ -140,6 +141,77 @@ class QuizEngineTests(unittest.TestCase):
             "Occupancy is forecast workload.",
             "Occupancy is planned schedule adherence.",
         })
+
+    def test_canonical_topic_reaches_questions_stored_under_a_legacy_topic(self) -> None:
+        self.add_standard_questions()
+        attempt = self.quiz.start({"user_id": "employee-4", "topic": "real-time-management", "number": 1})
+        self.assertEqual(attempt["topic"], "real-time-management")
+        self.assertEqual(attempt["questions"][0]["topic"], "intraday-management")
+
+
+class QuizTopicResolutionTests(unittest.TestCase):
+    """Regression coverage for topic picker/alias mismatch (UI offered topics with 0 questions)."""
+
+    def setUp(self) -> None:
+        self.sources = [
+            _record(
+                f"topic-source-{index}",
+                "DEFINITION",
+                f"Topic source {index}",
+                f"Reference content for {topic}.",
+                topic=topic,
+            )
+            for index, topic in enumerate(CANONICAL_TOPICS)
+        ]
+        self.tempdir = tempfile.TemporaryDirectory()
+        database = Path(self.tempdir.name) / "quiz-topics.sqlite3"
+        bank = QuestionBankService(QuestionBankStore(database), KnowledgeSourceCatalog(self.sources))
+        self.quiz = QuizService(QuizStore(database), bank)
+        for index, topic in enumerate(CANONICAL_TOPICS):
+            source = self.sources[index]
+            source_ref = source["source_references"][0]
+            draft = bank.create({
+                "question_type": "TRUE_FALSE",
+                "topic": topic,
+                "subtopic": "Practice",
+                "difficulty": "BEGINNER",
+                "question_text": f"Is {topic} a WFM topic?",
+                "correct_answer": True,
+                "explanation": f"Approved explanation for {topic}.",
+                "created_by": "author",
+                "source_references": [{
+                    "knowledge_version_id": source["knowledge_version_id"],
+                    "source_location_id": source_ref["source_location_id"],
+                }],
+            })
+            bank.submit_for_review(draft["question_version_id"], "author")
+            bank.review(draft["question_version_id"], "APPROVE", "reviewer")
+
+    def tearDown(self) -> None:
+        self.tempdir.cleanup()
+
+    def test_every_topic_offered_by_the_ui_resolves_to_an_approved_question(self) -> None:
+        offered = self.quiz.topics()
+        self.assertTrue(offered)
+        for topic in offered:
+            with self.subTest(topic=topic):
+                attempt = self.quiz.start({"user_id": "employee-topics", "topic": topic, "number": 1})
+                self.assertEqual(len(attempt["questions"]), 1)
+
+    def test_a_quiz_starts_for_each_canonical_topic(self) -> None:
+        for topic in CANONICAL_TOPICS:
+            with self.subTest(topic=topic):
+                attempt = self.quiz.start({"user_id": "employee-topics", "topic": topic, "number": 1})
+                self.assertEqual(attempt["topic"], topic)
+                self.assertEqual(len(attempt["questions"]), 1)
+                self.assertEqual(attempt["questions"][0]["topic"], topic)
+
+    def test_legacy_topic_aliases_start_quizzes(self) -> None:
+        for alias, canonical in TOPIC_ALIASES.items():
+            with self.subTest(alias=alias):
+                attempt = self.quiz.start({"user_id": "employee-topics", "topic": alias, "number": 1})
+                self.assertEqual(attempt["topic"], canonical)
+                self.assertEqual(attempt["questions"][0]["topic"], canonical)
 
 
 if __name__ == "__main__":

@@ -29,11 +29,6 @@ def validate_csrf(
     if path in {"/api/auth/login", "/api/health"}:
         return
 
-    # Non-browser API clients using explicit Bearer authorization header are not vulnerable to CSRF
-    auth_header = headers.get("Authorization") or headers.get("authorization") or ""
-    if auth_header.strip().startswith("Bearer "):
-        return
-
     # If request has an active session, verify CSRF token
     if session is not None:
         header_token = headers.get("X-CSRF-Token") or headers.get("x-csrf-token")

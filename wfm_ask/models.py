@@ -51,6 +51,7 @@ class AskResponse:
     related_questions: list[str] = field(default_factory=list)
     conversation_id: str | None = None
     message_id: str | None = None
+    ai_output_sources: list[dict[str, Any]] = field(default_factory=list)
     grounded: bool = False
     retrieval: dict[str, Any] = field(default_factory=dict)
     mode: str = "EXTRACTIVE"
@@ -71,6 +72,7 @@ class AskResponse:
             "related_questions": self.related_questions,
             "conversation_id": self.conversation_id,
             "message_id": self.message_id,
+            "ai_output_sources": self.ai_output_sources,
             "grounded": self.grounded,
             "retrieval": self.retrieval,
             "mode": self.mode,

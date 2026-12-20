@@ -29,6 +29,10 @@ class RetrievalFilters:
     sheet_names: tuple[str, ...] = ()
     section_contains: str = ""
     scope_keys: tuple[str, ...] = ()
+    user_role: str = "LEARNER"
+    sensitivity_ceiling: str = "NORMAL_USER"
+    effective_from: str | None = None
+    effective_to: str | None = None
     top_k: int = 5
     min_score: float = 0.30
     include_unapproved: bool = False
@@ -67,6 +71,10 @@ class RetrievalFilters:
             sheet_names=values("sheet_names"),
             section_contains=str(value.get("section_contains", "") or ""),
             scope_keys=values("scope_keys"),
+            user_role=str(value.get("user_role", "LEARNER") or "LEARNER"),
+            sensitivity_ceiling=str(value.get("sensitivity_ceiling", "NORMAL_USER") or "NORMAL_USER"),
+            effective_from=value.get("effective_from"),
+            effective_to=value.get("effective_to"),
             top_k=top_k,
             min_score=min_score,
             include_unapproved=bool(value.get("include_unapproved", False)),
@@ -84,6 +92,10 @@ class RetrievalFilters:
             "sheet_names": list(self.sheet_names),
             "section_contains": self.section_contains,
             "scope_keys": list(self.scope_keys),
+            "user_role": self.user_role,
+            "sensitivity_ceiling": self.sensitivity_ceiling,
+            "effective_from": self.effective_from,
+            "effective_to": self.effective_to,
             "top_k": self.top_k,
             "min_score": self.min_score,
             "include_unapproved": self.include_unapproved,

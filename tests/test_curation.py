@@ -103,7 +103,7 @@ class KnowledgeCurationStoreTests(unittest.TestCase):
             _make_record("v1", "DEFINITION", "Shrinkage", "Shrinkage content", lifecycle="DRAFT"),
             _make_record("v2", "FORMULA", "Erlang C", "Erlang C formula", lifecycle="DRAFT"),
         ]
-        self.store.apply_to_records(fresh_records)
+        fresh_records = self.store.apply_to_records(fresh_records)
         self.assertEqual(fresh_records[0]["lifecycle_status"], "APPROVED")
         self.assertEqual(fresh_records[0]["approval_status"], "APPROVED")
         self.assertEqual(fresh_records[1]["lifecycle_status"], "DRAFT")
@@ -206,6 +206,20 @@ class KnowledgeCurationServiceTests(unittest.TestCase):
         local_rec = self.service.get_record("rec_unverified")
         self.assertEqual(excel_rec["lifecycle_status"], "DRAFT")
         self.assertEqual(local_rec["lifecycle_status"], "DRAFT")
+
+    def test_curation_pagination_offset_limit_aliases(self) -> None:
+        """offset/limit must resolve to the same slice as page/page_size."""
+        legacy = self.service.list_records({"offset": 1, "limit": 2})
+        canonical = self.service.list_records({"page": 1, "page_size": 2})
+        self.assertEqual(legacy["page"], canonical["page"])
+        self.assertEqual(legacy["page_size"], canonical["page_size"])
+        self.assertEqual(
+            [r["knowledge_version_id"] for r in legacy["items"]],
+            [r["knowledge_version_id"] for r in canonical["items"]],
+        )
+        second = self.service.list_records({"offset": 2, "limit": 2})
+        self.assertEqual(second["page"], 2)
+        self.assertEqual(second["page_size"], 2)
 
     def test_curation_status_exhaustive_accounting(self) -> None:
         """Verify that all records are exhaustively accounted for in status distribution."""

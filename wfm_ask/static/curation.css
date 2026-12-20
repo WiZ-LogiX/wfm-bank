@@ -771,3 +771,6 @@
     width: 100%;
   }
 }
+
+/* The hidden attribute must always win over class-based display rules */
+[hidden] { display: none !important; }

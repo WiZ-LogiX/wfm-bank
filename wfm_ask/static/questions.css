@@ -53,3 +53,6 @@ input:focus, select:focus, .question-form textarea:focus { border-color: var(--t
 .preview-source { padding-top: 8px; border-top: 1px solid var(--line); }
 @media (max-width: 1050px) { .question-layout { grid-template-columns: 1fr; } .question-list-panel { min-height: 0; } }
 @media (max-width: 620px) { .question-layout, .footer { width: calc(100% - 24px); } .question-editor-panel { padding: 20px 16px; } .two-column, .filters, .generation-grid { grid-template-columns: 1fr; } .filters label:first-child { grid-column: auto; } .nav-link { display: none; } }
+
+/* The hidden attribute must always win over class-based display rules */
+[hidden] { display: none !important; }

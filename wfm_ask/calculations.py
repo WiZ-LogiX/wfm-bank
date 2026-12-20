@@ -77,9 +77,11 @@ class CalculationEngine:
                 "calculation",
                 "how many fte",
                 "how much staffing",
-                "what is the fte",
-                "coverage rate",
+                "how many agents",
+                "how many employees",
                 "adjust for shrinkage",
+                "what is the fte formula",
+                "compute",
             )
         )
 
@@ -192,18 +194,15 @@ class CalculationEngine:
             if name in aliases:
                 target, multiplier = aliases[name]
                 output[target] = _clean_number(raw_value, name) * multiplier
-            elif name in {
-                "workload",
-                "aht_minutes",
-                "interval_minutes",
-                "shrinkage_rate",
-                "net_fte",
-                "capacity",
-                "requirement",
-            }:
-                output[name] = _clean_number(raw_value, name)
             else:
-                raise CalculationError(f"unsupported calculation input: {raw_name}")
+                # Accept any input name and pass it through to the calculator.
+                # The calculator's own clean_* validators reject invalid values
+                # and missing required parameters. This avoids rejecting valid
+                # calculator-specific inputs (agents, traffic_intensity, volume,
+                # target_seconds, direct_costs, net_revenue, baseline_revenue,
+                # talk_time, hold_time, acw_time, concurrency, abandonment_rate,
+                # transaction_hours, production_hours, present_hours, etc.).
+                output[name] = _clean_number(raw_value, name)
         return output
 
     def extract_inputs(self, question: str) -> dict[str, Decimal]:

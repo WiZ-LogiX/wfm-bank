@@ -246,22 +246,28 @@ class KnowledgeCurationStore:
         if transitions:
             self.record_bulk_decisions(transitions, action="INITIAL_IMPORT", actor=actor, reason="Initial import")
 
-    def apply_to_records(self, records: Iterable[dict[str, Any]]) -> int:
-        """Apply persisted curation decisions to in-memory knowledge record dictionaries."""
+    def apply_to_records(self, records: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
+        """Apply persisted curation decisions to knowledge records.
+
+        Returns a new list of record dictionaries with curation decisions applied.
+        Does NOT mutate the input records in-place, preventing silent approval-state
+        changes that could bypass the retrieval approval gate.
+        """
         curations = self.get_all_curations()
         if not curations:
-            return 0
+            return [dict(r) for r in records]
 
-        count = 0
+        result: list[dict[str, Any]] = []
         for record in records:
+            new_record = dict(record)
             version_id = str(record.get("knowledge_version_id", ""))
             if version_id in curations:
                 decision = curations[version_id]
                 status = decision["status"]
-                record["lifecycle_status"] = status
-                record["approval_status"] = status
-                record["reviewed_by"] = decision["reviewed_by"]
-                record["review_timestamp"] = decision["review_timestamp"]
-                record["review_comment"] = decision["review_comment"]
-                count += 1
-        return count
+                new_record["lifecycle_status"] = status
+                new_record["approval_status"] = status
+                new_record["reviewed_by"] = decision["reviewed_by"]
+                new_record["review_timestamp"] = decision["review_timestamp"]
+                new_record["review_comment"] = decision["review_comment"]
+            result.append(new_record)
+        return result

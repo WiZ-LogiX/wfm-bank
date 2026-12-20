@@ -141,9 +141,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (filterTopic.value.trim()) params.set('topic', filterTopic.value.trim());
     if (filterSource.value.trim()) params.set('source_file', filterSource.value.trim());
 
-    const offset = (state.page - 1) * state.limit;
-    params.set('offset', offset.toString());
-    params.set('limit', state.limit.toString());
+    params.set('page', state.page.toString());
+    params.set('page_size', state.limit.toString());
 
     try {
       const res = await fetch(`/api/admin/curation/records?${params.toString()}`);
@@ -250,43 +249,45 @@ document.addEventListener('DOMContentLoaded', () => {
     detailAuthorityTag.textContent = record.authority_class || 'LOCAL';
     detailSensitivityTag.textContent = record.sensitivity || 'NORMAL_USER';
 
-    detailStatement.textContent = record.statement || record.content || '';
+    detailStatement.textContent = record.normalized_content || record.summary || '';
 
-    if (record.formula || (record.metadata && record.metadata.formula)) {
+    const contentMeta = record.content_metadata || {};
+    if (record.formula || contentMeta.formula) {
       detailFormulaBlock.hidden = false;
-      detailFormula.textContent = record.formula || record.metadata.formula;
+      detailFormula.textContent = record.formula || contentMeta.formula;
     } else {
       detailFormulaBlock.hidden = true;
     }
 
-    if (record.context || record.explanation) {
+    if (record.explanation || contentMeta.explanation) {
       detailExplanationBlock.hidden = false;
-      detailExplanation.textContent = record.context || record.explanation;
+      detailExplanation.textContent = record.explanation || contentMeta.explanation;
     } else {
       detailExplanationBlock.hidden = true;
     }
 
-    // Provenance Display
-    const prov = record.provenance || {};
-    provSourcePath.textContent = prov.document_path || record.source_file || '--';
-    provSourceType.textContent = prov.file_type || (prov.document_path?.endsWith('.xlsx') ? 'Excel' : 'Markdown');
+    // Provenance Display: the API returns a list of source entries.
+    const provList = Array.isArray(record.provenance) ? record.provenance : [];
+    const prov = provList[0] || {};
+    provSourcePath.textContent = prov.source_file || '--';
+    provSourceType.textContent = prov.source_type || '--';
     provAuthority.textContent = record.authority_class || '--';
-    provHash.textContent = record.content_hash || '--';
+    provHash.textContent = record.content_hash || record.knowledge_version_id || '--';
 
-    if (prov.sheet_name || prov.cell_location || prov.document_path?.endsWith('.xlsx')) {
+    if (prov.source_type === 'XLSX' || prov.sheet_name || prov.range_reference || prov.cell_reference) {
       provMarkdownFields.hidden = true;
       provExcelFields.hidden = false;
       provSheet.textContent = prov.sheet_name || '--';
-      provCellRange.textContent = prov.cell_location || prov.table_name || '--';
+      provCellRange.textContent = prov.range_reference || prov.cell_reference || (prov.row_number ? `Row ${prov.row_number}` : '--');
     } else {
       provExcelFields.hidden = true;
       provMarkdownFields.hidden = false;
-      provHeading.textContent = prov.section_heading || prov.section || '--';
-      provLineRange.textContent = prov.line_start ? `Lines ${prov.line_start}-${prov.line_end}` : '--';
+      provHeading.textContent = prov.section_path || '--';
+      provLineRange.textContent = prov.line_start ? `Lines ${prov.line_start}-${prov.line_end ?? prov.line_start}` : '--';
     }
 
     // Quality Flags
-    const flags = record.source_quality_flags || [];
+    const flags = record.source_quality_flags || record.quality_flags || [];
     if (flags.length > 0) {
       detailQualityFlags.hidden = false;
       qualityFlagsList.innerHTML = flags.map(f => `<li>${escapeHtml(f)}</li>`).join('');

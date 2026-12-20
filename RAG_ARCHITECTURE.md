@@ -1413,3 +1413,53 @@ insufficient-approved-knowledge response.
 The included HTTP server is suitable for local/self-hosted use behind a TLS reverse proxy. It
 does not add authentication or internet search; authentication remains an explicit deployment
 boundary and all normal answers remain approval-gated.
+
+---
+
+## Appendix A. Implementation Status (Phase 0)
+
+This appendix records how the current codebase realizes the design above. The design sections
+remain the target; this table states what is actually implemented today so readers do not assume
+more than the code provides.
+
+| Area | Status | Notes |
+|---|---|---|
+| Invariant 1: approved evidence is the only answer authority | Implemented | Hard approval gate in `KnowledgeIndex._eligible`; extractive-only answer generator. |
+| Invariant 2: authorization-aware retrieval | Partial | `RetrievalFilters` carries `user_role` and `sensitivity_ceiling`; role/sensitivity filtering is enforced in `_eligible`. Per-account/site/LOB scope resolution from identity is not yet wired through the HTTP layer. |
+| Invariant 3: approval checked before ranking and before generation | Partial | Enforced before ranking; a pre-generation re-check is not yet implemented. |
+| Invariant 4: mandatory source provenance | Implemented | Records require `source_references`; citations emit document, revision, location, and locator. |
+| Invariant 5: source and knowledge layers distinct | Partial | Records carry both original and normalized content; no separate chunk projection table. |
+| Invariant 6: immutable versions after approval | Partial | Versioned records; immutability is not enforced in code. |
+| Invariant 7: explicit scope | Partial | Scope keys are filterable and GLOBAL scope is always visible; user-context scope resolution is incomplete. |
+| Invariant 8: conflicts preserved | Partial | Conflicts block on the primary evidence; graded blocking/non-blocking states and runtime status updates are incomplete. |
+| Invariant 9: duplicates linked, not deleted | Partial | Duplicates are retained; same-key different-content records are registered as open conflicts. |
+| Invariant 10: documents are untrusted input | Partial | Blocking quality flags, evidence delimiting, and injection-pattern detection during ingestion. |
+| Invariant 11: no hidden tool authority | Implemented | The answering path has no shell, filesystem, database, or network tool access. |
+| Invariant 12: explicit answer contract | Partial | `ANSWERED`, `INSUFFICIENT_APPROVED_KNOWLEDGE`, and `CONFLICT_WARNING` are distinguished; `EVIDENCE_BOUND`/`PARTIAL_EVIDENCE`/`BLOCKED` are not yet separate states. |
+| Invariant 13: retrieval quality measured separately | Not implemented | No golden retrieval evaluation set is wired into the pipeline yet. |
+| Invariant 14: derived indexes rebuildable | Partial | `refresh_index()` atomically rebuilds from curation records; index identity/versioning is minimal. |
+| §6.1 admission predicate (approval, effective dates, scope, sensitivity) | Partial | Approval, blocked-source, sensitivity, and effective-date gates are implemented (`effective_from`/`effective_to` supported on records and filters). Claim answerable/displayable and formula-test state are not yet enforced. |
+| §6.2 retrieval modes | Not implemented | A `mode` argument exists but does not change eligibility. |
+| §6.3 scope resolution | Partial | Scope can be filter-supplied; it is not resolved automatically from user identity. |
+| §7 retrieval strategy | Partial | Hybrid keyword + semantic ranking over an in-memory index with weighted fusion (not RRF); no PostgreSQL FTS/pgvector yet. |
+| §8 chunking strategy | Partial | `wfm_retrieval/chunking.py` splits records by content type (procedure steps, formula integrity, definitions, etc.). Chunk-level source locators and a chunking policy version are not yet stored. |
+| §9 embedding strategy | Partial | `SentenceTransformerAdapter` (all-MiniLM-L6-v2, 384-dim, cosine) with model identity metadata is available and used by default, degrading to deterministic hashing if the package is unavailable. Re-embedding triggers and index identity are not yet automated. |
+| §10 search index architecture | Not implemented | The current index is in-memory; PostgreSQL + pgvector + FTS is the target stack. |
+| §11 hybrid retrieval and evidence packet | Partial | Evidence packets exist with conflict IDs and diagnostics; RRF, claim-level dedup, and the context budget policy are incomplete. |
+| §12 grounding strategy | Partial | Closed-book refusal and conflict-aware alternative disclosure exist; claim-level validation and a structured generation result are incomplete. |
+| §13 citation strategy | Partial | Full document → revision → location citations are emitted and `AIOutputSource`-style evidence records are built per answer; sentence-level anchoring and persistence of the evidence records are incomplete. |
+| §14 metadata strategy | Partial | Most filter metadata is present; effective dates and sensitivity are now enforced. |
+| §15 prompt-injection defense | Partial | Ingestion flags, evidence delimiting, and output restrictions; retrieval-layer scanning and the dedicated `PROMPT_INJECTION_SUSPECTED` enum are incomplete. |
+| §16 conflict and duplicate handling | Partial | Conflict-aware answers show competing conventions; resolution workflow and runtime conflict updates are incomplete. |
+| §17-22 ingestion/index lifecycle, failure handling, observability | Partial | Source registration and curation audit exist; re-embedding triggers and filter-snapshot observability are incomplete. |
+| §21 evaluation strategy | Not implemented | No golden dataset or retrieval evaluation harness in the repository yet. |
+
+### Known architectural gaps before a production RAG release
+
+1. Authorization and scope resolution from user identity through the retrieval API.
+2. A retrieval evaluation set with recall@k / context-precision gates before changing embeddings or fusion policy.
+3. PostgreSQL + pgvector + full-text search as the system of record (the in-memory index is a Phase-0 implementation).
+4. Claim-level validation and persisted `AIOutputSource` evidence records.
+5. Graded conflict handling with a runtime resolution workflow.
+
+The calculation suite (`wfm_calculations/`) is validated separately and is not covered by this appendix.
