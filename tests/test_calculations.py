@@ -217,6 +217,17 @@ class ErlangCCalculationsTests(unittest.TestCase):
             1.0,
         )
 
+    def test_erlang_c_stability_boundary(self) -> None:
+        """m == u is unstable; the error names the minimum stable staffing, and m = u + 1 calculates."""
+        with self.assertRaises(CalculationValidationError) as ctx:
+            calculate_erlang_c_metrics(agents=20, traffic_intensity=20, aht_seconds=180)
+        message = str(ctx.exception)
+        self.assertIn("minimum stable staffing is 21 agents", message)
+
+        res = calculate_erlang_c_metrics(agents=21, traffic_intensity=20, aht_seconds=180)
+        self.assertEqual(res.status, CalculationStatus.CALCULATED)
+        self.assertEqual(res.outputs["minimum_stable_agents"], 21)
+
     def test_erlang_c_extreme_scale_numerical_stability(self) -> None:
         # High traffic: u = 500 Erlangs, m = 530 agents.
         # Direct formula would overflow float (500^530 > 10^1400); log-sum-exp must succeed without overflow.

@@ -60,6 +60,10 @@ def main(argv: list[str] | None = None) -> int:
     user.updated_at = now
     store.update_user(user)
     store.delete_user_sessions(user.id)
+    # Clear any login lockout so the new password works immediately.
+    with store._connect() as connection:
+        connection.execute("DELETE FROM failed_logins WHERE key LIKE ?;", (f"%{user.username}%",))
+        connection.commit()
     store.record_audit(
         AuthAuditEntry(
             audit_id=f"auth_audit_{uuid.uuid4().hex}",

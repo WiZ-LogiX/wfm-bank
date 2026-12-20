@@ -115,14 +115,19 @@ def calculate_erlang_c_metrics(
     t = float(t_dec)
 
     if m <= u:
+        minimum_stable = int(math.floor(u)) + 1
         raise CalculationValidationError(
-            f"Queue is mathematically unstable: agents ({m}) must be strictly greater than traffic intensity ({format_decimal(u_dec)} Erlangs)"
+            f"Queue is mathematically unstable: with {format_decimal(u_dec)} Erlangs of traffic "
+            f"the minimum stable staffing is {minimum_stable} agents "
+            f"(agents must be strictly greater than traffic intensity)."
         )
 
     pw = erlang_c_probability(m, u)
     sl = erlang_c_service_level(m, u, aht, t)
     asa = erlang_c_asa(m, u, aht)
     occupancy = u / m
+
+    minimum_stable = int(math.floor(u)) + 1
 
     pw_dec = Decimal(str(round(pw, 6)))
     sl_dec = Decimal(str(round(sl, 6)))
@@ -164,6 +169,7 @@ def calculate_erlang_c_metrics(
             "occupancy_rate": occ_dec,
             "occupancy_percentage": f"{format_decimal(occ_dec * Decimal('100'), 2)}%",
             "agents": m,
+            "minimum_stable_agents": minimum_stable,
             "traffic_intensity_erlangs": u_dec,
         },
         calculation_steps=steps,
